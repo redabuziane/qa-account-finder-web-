@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>QA Account Finder</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>QA Account Finder</h1>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Enter username, account number or employee ID">
+
+        <button onclick="searchAccount()">
+            Search
+        </button>
+
+    </div>
+
+    <div id="resultContainer">
+    </div>
+
+</div>
+
+<script src="/js/app.js"></script>
+
+</body>
+</html>
