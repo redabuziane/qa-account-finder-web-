@@ -1,32 +1,56 @@
 package com.team.accountfinder.service;
-
+import jakarta.annotation.PostConstruct;
 import java.nio.file.Path;
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import java.text.Normalizer;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
 
 import com.team.accountfinder.model.Account;
 import com.team.accountfinder.model.SearchCriteria;
 import com.team.accountfinder.repository.ExcelAccountRepository;
 
+@Service
 public class AccountService {
 
     private static final Logger LOGGER =
             LoggerFactory.getLogger(AccountService.class);
 
     private final ExcelAccountRepository accountRepository;
-    
-
+    private final ExcelFileService excelFileService;
     private List<Account> accounts = new ArrayList<>();
 
+
+    /*
+     * The repository is created here because this matches
+     * the current structure of the application.
+     */
     public AccountService() {
         this.accountRepository = new ExcelAccountRepository();
+        this.excelFileService = new ExcelFileService();
+    }
+    @PostConstruct
+    public void initializeAccounts() {
+
+        LOGGER.info("Initializing accounts from Excel...");
+
+        Path excelFile = excelFileService.getAccountFile();
+
+        loadAccounts(excelFile);
+
+        LOGGER.info(
+                "Account initialization completed. {} account(s) available.",
+                accounts.size()
+        );
     }
 
+    /*
+     * Load accounts from the Excel workbook.
+     */
     public void loadAccounts(Path excelFile) {
 
         accounts = accountRepository.loadAccounts(excelFile);
@@ -37,36 +61,38 @@ public class AccountService {
         );
     }
 
+
+    /*
+     * Return a defensive copy of all loaded accounts.
+     */
     public List<Account> getAllAccounts() {
+
         return new ArrayList<>(accounts);
     }
-    
-    
-    
-    
-    
+
+
+    /*
+     * Update one account in the Excel file,
+     * then reload the data.
+     */
     public void updateAccount(
             Path excelFile,
             Account account) {
 
-        ExcelAccountRepository repository =
-                new ExcelAccountRepository();
-
-        repository.updateAccount(
+        accountRepository.updateAccount(
                 excelFile,
                 account
         );
 
-        // Reload latest data after saving
         loadAccounts(excelFile);
     }
-    
-    
-    
-    
-    
-    
-    public List<Account> search(SearchCriteria criteria) {
+
+
+    /*
+     * Search method used by AccountApiController.
+     */
+    public List<Account> searchAccounts(
+            SearchCriteria criteria) {
 
         if (criteria == null) {
             return getAllAccounts();
@@ -74,7 +100,8 @@ public class AccountService {
 
         List<Account> results = accounts.stream()
                 .filter(account ->
-                        matches(account, criteria))
+                        matches(account, criteria)
+                )
                 .toList();
 
         LOGGER.info(
@@ -85,15 +112,35 @@ public class AccountService {
         return results;
     }
 
+
+    /*
+     * Optional compatibility method.
+     *
+     * This allows any older code that still calls
+     * search(criteria) to continue working.
+     */
+    public List<Account> search(
+            SearchCriteria criteria) {
+
+        return searchAccounts(criteria);
+    }
+
+
+    /*
+     * Check all search fields.
+     */
     private boolean matches(
             Account account,
             SearchCriteria criteria) {
 
-        return matchesRequiredServices(account, criteria)
+        return matchesRequiredServices(
+                    account,
+                    criteria
+                )
 
                 && matchesText(
-                        account.getAccountId(),
-                        criteria.getAccountId()
+                    account.getAccountId(),
+                    criteria.getAccountId()
                 )
 
                 && matchesText(
@@ -106,11 +153,10 @@ public class AccountService {
                     criteria.getResidentialAccountNumber()
                 )
 
-                && matchesProvince(
-                        account.getProvince(),
-                        criteria.getProvince()
+                && matchesExactOption(
+                    account.getStatus(),
+                    criteria.getStatus()
                 )
-                
 
                 && matchesText(
                     account.getAccountCharacteristics(),
@@ -182,15 +228,12 @@ public class AccountService {
                     criteria.getEmail()
                 )
 
-                && matchesExactOption(
+                && matchesProvince(
                     account.getProvince(),
                     criteria.getProvince()
                 )
 
-                && matchesExactOption(
-                    account.getAvailability(),
-                    criteria.getAvailability()
-                )
+                
 
                 && matchesGeneralKeyword(
                     account,
@@ -198,16 +241,15 @@ public class AccountService {
                 );
     }
 
+
     /*
-     * Text fields use partial matching.
+     * Text inputs use partial, case-insensitive matching.
      *
      * Example:
-     * Search = "internet"
+     * Search value: "john"
+     * Account value: "John.Smith"
      *
-     * Matches:
-     * "Internet"
-     * "Mobility / Internet"
-     * "Mobility / Internet / Television"
+     * Result: match
      */
     private boolean matchesText(
             String accountValue,
@@ -221,27 +263,105 @@ public class AccountService {
                 .contains(normalize(searchValue));
     }
 
+
     /*
-     * ComboBox fields use exact matching.
+     * Dropdown values use exact matching.
      *
-     * Blank or ALL means:
-     * do not apply this filter.
+     * An empty value or ALL means that the filter
+     * should not be applied.
      */
     private boolean matchesExactOption(
             String accountValue,
-            String searchValue) {
+            String selectedValue) {
 
-        if (isEmpty(searchValue)
+        if (isEmpty(selectedValue)
                 || "ALL".equalsIgnoreCase(
-                        searchValue.trim())) {
+                        selectedValue.trim()
+                )) {
 
             return true;
         }
 
         return normalize(accountValue)
-                .equals(normalize(searchValue));
+                .equals(normalize(selectedValue));
     }
 
+
+    /*
+     * Required-service filters.
+     *
+     * Both Service Category and Services are checked
+     * because Excel rows may store information in either field.
+     */
+    private boolean matchesRequiredServices(
+            Account account,
+            SearchCriteria criteria) {
+
+        String searchableServices = normalize(
+                safe(account.getServiceCategory())
+                        + " "
+                        + safe(account.getServices())
+        );
+
+        if (criteria.isInternetRequired()
+                && !containsAny(
+                        searchableServices,
+                        "internet",
+                        "int"
+                )) {
+
+            return false;
+        }
+
+        if (criteria.isTvRequired()
+                && !containsAny(
+                        searchableServices,
+                        "tv",
+                        "television"
+                )) {
+
+            return false;
+        }
+
+        if (criteria.isMobilityRequired()
+                && !containsAny(
+                        searchableServices,
+                        "mobility",
+                        "mobile",
+                        "wireless"
+                )) {
+
+            return false;
+        }
+
+        if (criteria.isPhoneRequired()
+                && !containsAny(
+                        searchableServices,
+                        "phone",
+                        "telephone",
+                        "home phone"
+                )) {
+
+            return false;
+        }
+
+        if (criteria.isSubscriptionRequired()
+                && !containsAny(
+                        searchableServices,
+                        "subscription",
+                        "subscriber"
+                )) {
+
+            return false;
+        }
+
+        return true;
+    }
+
+
+    /*
+     * Search multiple Account fields using one general keyword.
+     */
     private boolean matchesGeneralKeyword(
             Account account,
             String keyword) {
@@ -252,103 +372,92 @@ public class AccountService {
 
         String search = normalize(keyword);
 
-        return contains(account.getAccountId(), search)
-                || contains(account.getUsername(), search)
-                || contains(
-                        account.getResidentialAccountNumber(),
-                        search
+        return contains(
+                    account.getAccountId(),
+                    search
                 )
+
                 || contains(
-                        account.getMobilityAccountNumber(),
-                        search
+                    account.getUsername(),
+                    search
                 )
-                || contains(account.getInternetB1(), search)
-                || contains(account.getMobileNumber(), search)
-                || contains(account.getPhoneNumber(), search)
-                || contains(account.getEmail(), search)
-                || contains(account.getAddress(), search)
-                || contains(account.getServices(), search)
+
                 || contains(
-                        account.getAccountCharacteristics(),
-                        search
+                    account.getResidentialAccountNumber(),
+                    search
+                )
+
+                || contains(
+                    account.getMobilityAccountNumber(),
+                    search
+                )
+
+                || contains(
+                    account.getInternetB1(),
+                    search
+                )
+
+                || contains(
+                    account.getMobileNumber(),
+                    search
+                )
+
+                || contains(
+                    account.getPhoneNumber(),
+                    search
+                )
+
+                || contains(
+                    account.getEmail(),
+                    search
+                )
+
+                || contains(
+                    account.getAddress(),
+                    search
+                )
+
+                || contains(
+                    account.getServices(),
+                    search
+                )
+
+                || contains(
+                    account.getAccountCharacteristics(),
+                    search
                 );
     }
 
-    private boolean contains(
-            String value,
-            String normalizedSearch) {
 
-        return normalize(value)
-                .contains(normalizedSearch);
+    /*
+     * Province matching with normalization.
+     *
+     * Examples:
+     * Québec = QUEBEC = QC
+     * Ontario = ON
+     * New Brunswick = NB
+     */
+    private boolean matchesProvince(
+            String accountProvince,
+            String selectedProvince) {
+
+        if (isEmpty(selectedProvince)
+                || "ALL".equalsIgnoreCase(
+                        selectedProvince.trim()
+                )) {
+
+            return true;
+        }
+
+        return normalizeProvince(accountProvince)
+                .equals(
+                        normalizeProvince(selectedProvince)
+                );
     }
 
-    private boolean isEmpty(String value) {
 
-        return value == null
-                || value.trim().isEmpty();
-    }
-
-    private String normalize(String value) {
-
-        if (value == null) {
-            return "";
-        }
-
-        String normalized = Normalizer.normalize(
-                value.trim(),
-                Normalizer.Form.NFD
-        );
-
-        normalized = normalized.replaceAll(
-                "\\p{M}",
-                ""
-        );
-
-        return normalized.toLowerCase(
-                Locale.ROOT
-        );
-    }
-    private boolean matchesRequiredServices(
-            Account account,
-            SearchCriteria criteria) {
-
-        String category = normalize(
-                account.getServiceCategory()
-        );
-
-        if (criteria.isInternetRequired()
-                && !category.contains("internet")) {
-
-            return false;
-        }
-
-        if (criteria.isTvRequired()
-                && !category.contains("tv")) {
-
-            return false;
-        }
-
-        if (criteria.isMobilityRequired()
-                && !category.contains("mobility")) {
-
-            return false;
-        }
-
-        if (criteria.isPhoneRequired()
-                && !category.contains("phone")) {
-
-            return false;
-        }
-
-        if (criteria.isSubscriptionRequired()
-                && !category.contains("subscription")) {
-
-            return false;
-        }
-
-        return true;
-    }
-    private String normalizeProvince(String value) {
+    private String normalizeProvince(
+            String value) {
 
         String province = normalize(value);
 
@@ -372,7 +481,8 @@ public class AccountService {
             case "new brunswick",
                  "nb",
                  "nouveau brunswick",
-                 "nouveau-brunswick" ->
+                 "nouveau-brunswick",
+                 "moncton" ->
                     "new brunswick";
 
             case "saskatchewan",
@@ -384,22 +494,169 @@ public class AccountService {
                     province;
         };
     }
-    private boolean matchesProvince(
-            String accountProvince,
-            String selectedProvince) {
 
-        if (selectedProvince == null
-                || selectedProvince.isBlank()
-                || "ALL".equalsIgnoreCase(
-                        selectedProvince.trim()
-                )) {
 
-            return true;
+    private boolean contains(
+            String value,
+            String normalizedSearch) {
+
+        return normalize(value)
+                .contains(normalizedSearch);
+    }
+
+
+    private boolean containsAny(
+            String value,
+            String... expectedValues) {
+
+        for (String expectedValue : expectedValues) {
+
+            if (value.contains(
+                    normalize(expectedValue)
+            )) {
+
+                return true;
+            }
         }
 
-        return normalizeProvince(accountProvince)
-                .equals(
-                        normalizeProvince(selectedProvince)
+        return false;
+    }
+
+
+    private boolean isEmpty(
+            String value) {
+
+        return value == null
+                || value.trim().isEmpty();
+    }
+
+
+    private String safe(
+            String value) {
+
+        return value == null ? "" : value;
+    }
+
+
+    /*
+     * Remove accents, extra spaces, and letter-case differences.
+     *
+     * Example:
+     * Québec becomes quebec.
+     */
+    private String normalize(
+            String value) {
+
+        if (value == null) {
+            return "";
+        }
+
+        String normalized =
+                Normalizer.normalize(
+                        value.trim(),
+                        Normalizer.Form.NFD
                 );
+
+        normalized = normalized.replaceAll(
+                "\\p{M}",
+                ""
+        );
+
+        return normalized
+                .toLowerCase(Locale.ROOT);
+    }
+    public Account updateAvailability(
+            String accountId,
+            String newAvailability) {
+
+        if (accountId == null || accountId.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Account ID is required."
+            );
+        }
+
+        if (newAvailability == null
+                || newAvailability.isBlank()) {
+
+            throw new IllegalArgumentException(
+                    "Availability is required."
+            );
+        }
+
+        String normalizedAvailability =
+                newAvailability.trim().toUpperCase(Locale.ROOT);
+
+        if (!normalizedAvailability.equals("AVAILABLE")
+                && !normalizedAvailability.equals("RESERVED")) {
+
+            throw new IllegalArgumentException(
+                    "Availability must be AVAILABLE or RESERVED."
+            );
+        }
+
+        Account account = accounts.stream()
+                .filter(existingAccount ->
+                        existingAccount.getAccountId() != null
+                        && existingAccount
+                                .getAccountId()
+                                .equalsIgnoreCase(accountId)
+                )
+                .findFirst()
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                                "Account not found: " + accountId
+                        )
+                );
+
+        String currentAvailability = normalize(
+                account.getAvailability()
+        );
+
+        /*
+         * Only AVAILABLE accounts can be reserved.
+         */
+        if (normalizedAvailability.equals("RESERVED")
+                && !currentAvailability.equals("available")) {
+
+            throw new IllegalStateException(
+                    "Only an AVAILABLE account can be reserved."
+            );
+        }
+
+        /*
+         * Only RESERVED accounts can be released.
+         */
+        if (normalizedAvailability.equals("AVAILABLE")
+                && !currentAvailability.equals("reserved")) {
+
+            throw new IllegalStateException(
+                    "Only a RESERVED account can be released."
+            );
+        }
+
+        account.setAvailability(normalizedAvailability);
+
+        Path excelFile =
+                excelFileService.getAccountFile();
+
+        accountRepository.updateAccount(
+                excelFile,
+                account
+        );
+
+        /*
+         * Reload Excel after the update.
+         */
+        loadAccounts(excelFile);
+
+        return accounts.stream()
+                .filter(updatedAccount ->
+                        updatedAccount.getAccountId() != null
+                        && updatedAccount
+                                .getAccountId()
+                                .equalsIgnoreCase(accountId)
+                )
+                .findFirst()
+                .orElse(account);
     }
 }

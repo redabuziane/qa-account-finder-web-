@@ -1,49 +1,349 @@
-function searchAccount() {
+let selectedAccount = null;
+let searchResults = [];
 
-    const value = document.getElementById("searchInput").value;
+async function searchAccount() {
 
-    if(value === "") {
-        alert("Please enter a value");
+    const searchButton =
+        document.querySelector(".search-btn");
+
+    try {
+
+        if (searchButton) {
+            searchButton.disabled = true;
+            searchButton.textContent = "Searching...";
+        }
+
+        const params = new URLSearchParams();
+
+        addSearchParameter(
+            params,
+            "username",
+            getFieldValue("username")
+        );
+
+        addSearchParameter(
+            params,
+            "internetB1",
+            getFieldValue("internetB1")
+        );
+
+        addSearchParameter(
+            params,
+            "mobileNumber",
+            getFieldValue("mobileNumber")
+        );
+
+        addSearchParameter(
+            params,
+            "phoneNumber",
+            getFieldValue("phoneNumber")
+        );
+
+        addSearchParameter(
+            params,
+            "status",
+            getFieldValue("status")
+        );
+
+        addSearchParameter(
+            params,
+            "internetPlatform",
+            getFieldValue("internetPlatform")
+        );
+
+        addSearchParameter(
+            params,
+            "province",
+            getFieldValue("province")
+        );
+
+        addSearchParameter(
+            params,
+            "availability",
+            getFieldValue("availability")
+        );
+
+        getSelectedServices().forEach(service => {
+            params.append("services", service);
+        });
+
+        const queryString = params.toString();
+
+        const url = queryString
+                ? `/api/search?${queryString}`
+                : "/api/search";
+
+        console.log("Search request:", url);
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error(
+                `Search failed with status ${response.status}`
+            );
+        }
+
+        const data = await response.json();
+
+        console.log("Search results:", data);
+
+        searchResults =
+                Array.isArray(data) ? data : [];
+
+        displaySearchResults(searchResults);
+
+    } catch (error) {
+
+        console.error("Account search failed:", error);
+
+        showResultsMessage(
+            "Unable to load accounts. Check the browser console."
+        );
+
+    } finally {
+
+        if (searchButton) {
+            searchButton.disabled = false;
+            searchButton.textContent = "Search";
+        }
+    }
+}
+
+function displaySearchResults(accounts) {
+    const body = document.getElementById("resultsBody");
+    const count = document.getElementById("accountCount");
+    selectedAccount = null; updateActionButtons();
+    if (!body) return;
+    if (count) count.textContent = `${accounts.length} account(s)`;
+    if (!accounts.length) { showResultsMessage("No matching account was found."); return; }
+    body.innerHTML = "";
+    accounts.forEach(account => {
+        const row = document.createElement("tr");
+        row.innerHTML = `<td>${escapeHtml(account.accountId)}</td><td>${escapeHtml(account.username)}</td><td>${escapeHtml(account.residentialAccountNumber)}</td><td>${escapeHtml(account.internetB1)}</td><td>${escapeHtml(account.mobileNumber)}</td><td>${escapeHtml(account.phoneNumber)}</td><td>${escapeHtml(account.status)}</td><td>${escapeHtml(formatServicesForText(account.services))}</td><td>${escapeHtml(account.internetPlatform)}</td><td>${escapeHtml(account.province)}</td><td>${escapeHtml(account.availability)}</td>`;
+        row.addEventListener("click", () => selectAccount(row, account));
+        body.appendChild(row);
+    });
+}
+
+function selectAccount(row, account) {
+    document.querySelectorAll("#resultsBody tr").forEach(item => item.classList.remove("selected-account"));
+    row.classList.add("selected-account"); selectedAccount = account; updateActionButtons();
+}
+
+function updateActionButtons() {
+    const ids=["viewDetailsButton","copyAccountButton","reserveAccountButton","releaseAccountButton"];
+    const buttons=Object.fromEntries(ids.map(id=>[id,document.getElementById(id)]));
+    const has=selectedAccount!==null;
+    if(buttons.viewDetailsButton) buttons.viewDetailsButton.disabled=!has;
+    if(buttons.copyAccountButton) buttons.copyAccountButton.disabled=!has;
+    const availability=has?String(selectedAccount.availability||"").toUpperCase():"";
+    if(buttons.reserveAccountButton) buttons.reserveAccountButton.disabled=!has||availability!=="AVAILABLE";
+    if(buttons.releaseAccountButton) buttons.releaseAccountButton.disabled=!has||availability!=="RESERVED";
+}
+
+function clearFilters() {
+    ["username","internetB1","mobileNumber","phoneNumber","status","internetPlatform","province","availability"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
+    document.querySelectorAll('.required-services input[type="checkbox"]').forEach(cb=>cb.checked=false);
+    searchResults=[];selectedAccount=null;showResultsMessage("Select your requirements and click Search.");
+}
+
+function viewSelectedAccount(){if(!selectedAccount)return;alert(buildAccountText(selectedAccount));}
+async function copySelectedAccount(){if(!selectedAccount)return;try{await navigator.clipboard.writeText(buildAccountText(selectedAccount));alert("Account information copied successfully.");}catch(e){alert("Unable to copy the account information.");}}
+async function reserveSelectedAccount() {
+
+    if (!selectedAccount) {
+        alert("Please select an account first.");
         return;
     }
 
-    fetch("/api/search?value=" + encodeURIComponent(value))
-        .then(response => response.json())
-        .then(data => {
+    const currentAvailability = String(
+        selectedAccount.availability || ""
+    ).toUpperCase();
 
-            let html = "";
+    if (currentAvailability !== "AVAILABLE") {
+        alert(
+            "Only an AVAILABLE account can be reserved."
+        );
+        return;
+    }
 
-            if(data.length === 0){
+    await updateAccountAvailability("RESERVED");
+}
 
-                html =
-                `
-                    <h3>No account found</h3>
-                `;
 
-            } else {
+async function releaseSelectedAccount() {
 
-                data.forEach(account => {
+    if (!selectedAccount) {
+        alert("Please select an account first.");
+        return;
+    }
 
-                    html += `
-                    <div class="card">
+    const currentAvailability = String(
+        selectedAccount.availability || ""
+    ).toUpperCase();
 
-                        <h3>${account.username}</h3>
+    if (currentAvailability !== "RESERVED") {
+        alert(
+            "Only a RESERVED account can be released."
+        );
+        return;
+    }
 
-                        <p>
-                            Employee ID :
-                            ${account.employeeId}
-                        </p>
+    await updateAccountAvailability("AVAILABLE");
+}
+async function updateAccountAvailability(
+        newAvailability) {
 
-                        <p>
-                            Email :
-                            ${account.email}
-                        </p>
+    const reserveButton =
+            document.getElementById(
+                "reserveAccountButton"
+            );
 
-                    </div>
-                    `;
-                });
+    const releaseButton =
+            document.getElementById(
+                "releaseAccountButton"
+            );
+
+    try {
+
+        if (reserveButton) {
+            reserveButton.disabled = true;
+        }
+
+        if (releaseButton) {
+            releaseButton.disabled = true;
+        }
+
+        const accountId = encodeURIComponent(
+            selectedAccount.accountId
+        );
+
+        const response = await fetch(
+            `/api/accounts/${accountId}/availability`,
+            {
+                method: "PUT",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    availability: newAvailability
+                })
+            }
+        );
+
+        if (!response.ok) {
+
+            let errorMessage =
+                    "Unable to update the account.";
+
+            try {
+                const errorData =
+                        await response.json();
+
+                errorMessage =
+                        errorData.message
+                        || errorData.detail
+                        || errorMessage;
+
+            } catch (jsonError) {
+                console.error(
+                    "Unable to read the error response:",
+                    jsonError
+                );
             }
 
-            document.getElementById("resultContainer").innerHTML = html;
-        });
+            throw new Error(errorMessage);
+        }
+
+        const updatedAccount =
+                await response.json();
+
+        /*
+         * Update the account stored in the current
+         * search results.
+         */
+        const accountIndex =
+                searchResults.findIndex(account =>
+                    String(account.accountId)
+                        .toLowerCase()
+                    ===
+                    String(updatedAccount.accountId)
+                        .toLowerCase()
+                );
+
+        if (accountIndex >= 0) {
+            searchResults[accountIndex] =
+                    updatedAccount;
+        }
+
+        /*
+         * Redisplay the result table with the new
+         * Availability value.
+         */
+        displaySearchResults(searchResults);
+
+        /*
+         * Select the updated account again.
+         */
+        const updatedRow =
+                document.querySelector(
+                    `#resultsBody tr:nth-child(${
+                        accountIndex + 1
+                    })`
+                );
+
+        if (updatedRow && accountIndex >= 0) {
+            selectAccount(
+                updatedRow,
+                searchResults[accountIndex]
+            );
+        }
+
+        const message =
+                newAvailability === "RESERVED"
+                ? "Account reserved successfully."
+                : "Account released successfully.";
+
+        alert(message);
+
+    } catch (error) {
+
+        console.error(
+            "Availability update failed:",
+            error
+        );
+
+        alert(
+            error.message
+            || "Unable to update the account."
+        );
+
+        updateActionButtons();
+    }
 }
+
+function buildAccountText(a){return `Account ID: ${a.accountId||""}
+Username: ${a.username||""}
+Residential Account: ${a.residentialAccountNumber || ""}
+Internet B1: ${a.internetB1||""}
+Mobile Number: ${a.mobileNumber||""}
+Phone Number: ${a.phoneNumber||""}
+Status: ${a.status||""}
+Services: ${formatServicesForText(a.services)}
+Internet Platform: ${a.internetPlatform||""}
+Province: ${a.province||""}
+Availability: ${a.availability||""}`;}
+function getFieldValue(id){const el=document.getElementById(id);return el?el.value.trim():"";}
+function addSearchParameter(params,name,value){if(value)params.append(name,value);}
+function getSelectedServices(){return Array.from(document.querySelectorAll('.required-services input[type="checkbox"]:checked')).map(cb=>cb.value);}
+function showResultsMessage(message){const body=document.getElementById("resultsBody");const count=document.getElementById("accountCount");if(count)count.textContent="0 account(s)";if(body)body.innerHTML=`<tr class="empty-results-row"><td colspan="11">${escapeHtml(message)}</td></tr>`;selectedAccount=null;updateActionButtons();}
+function formatServicesForText(services){return Array.isArray(services)?services.join(", "):(services||"");}
+function escapeHtml(value){return String(value??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");}
+
+const themeButton=document.getElementById("themeToggle");
+const themeIcon=document.getElementById("themeIcon");
+if(themeButton){themeButton.addEventListener("click",()=>{document.body.classList.toggle("light-mode");if(themeIcon){themeIcon.innerHTML=document.body.classList.contains("light-mode")?'<circle cx="12" cy="12" r="4" stroke="white" stroke-width="2" fill="none"/><line x1="12" y1="2" x2="12" y2="5" stroke="white" stroke-width="2"/><line x1="12" y1="19" x2="12" y2="22" stroke="white" stroke-width="2"/><line x1="2" y1="12" x2="5" y2="12" stroke="white" stroke-width="2"/><line x1="19" y1="12" x2="22" y2="12" stroke="white" stroke-width="2"/>':'<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';}});}
+const refreshButton=document.getElementById("refreshDataButton");
+if(refreshButton)refreshButton.addEventListener("click",searchAccount);
