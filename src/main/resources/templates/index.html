@@ -78,5 +78,246 @@
     </section>
 </main>
 <script src="/js/app.js"></script>
+<!-- ================= ACCOUNT DETAILS MODAL ================= -->
+
+<div id="accountDetailsModal"
+     class="account-modal"
+     aria-hidden="true">
+
+    <div class="account-modal-overlay"
+         onclick="closeAccountDetails()">
+    </div>
+
+    <div class="account-modal-content"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="accountModalTitle">
+
+        <div class="account-modal-header">
+
+            <div>
+                <p class="modal-eyebrow">
+                    Selected account
+                </p>
+
+                <h2 id="accountModalTitle">
+                    Account Details
+                </h2>
+            </div>
+
+            <button type="button"
+                    class="modal-close-button"
+                    onclick="closeAccountDetails()"
+                    aria-label="Close account details">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="account-modal-body">
+
+            <div class="account-summary">
+
+                <div class="account-avatar">
+                    <span id="detailsAccountInitial">
+                        A
+                    </span>
+                </div>
+
+                <div class="account-summary-text">
+
+                    <h3 id="detailsUsername">
+                        Not available
+                    </h3>
+
+                    <p id="detailsAccountId">
+                        Account ID: Not available
+                    </p>
+
+                </div>
+
+                <span id="detailsAvailabilityBadge"
+                      class="details-badge">
+                    Not available
+                </span>
+
+            </div>
+
+
+            <div class="details-section">
+
+                <h3>Account Information</h3>
+
+                <div class="details-grid">
+
+                    <div class="detail-item">
+                        <span class="detail-label">
+                            Account ID
+                        </span>
+
+                        <span id="detailAccountId"
+                              class="detail-value">
+                            Not available
+                        </span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">
+                            Username
+                        </span>
+
+                        <span id="detailUsername"
+                              class="detail-value">
+                            Not available
+                        </span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">
+                            Residential Account
+                        </span>
+
+                        <span id="detailResidentialAccount"
+                              class="detail-value">
+                            Not available
+                        </span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">
+                            Status
+                        </span>
+
+                        <span id="detailStatus"
+                              class="detail-value">
+                            Not available
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="details-section">
+
+                <h3>Services and Platforms</h3>
+
+                <div class="details-grid">
+
+                    <div class="detail-item detail-item-wide">
+                        <span class="detail-label">
+                            Services
+                        </span>
+
+                        <span id="detailServices"
+                              class="detail-value">
+                            Not available
+                        </span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">
+                            Internet B1
+                        </span>
+
+                        <span id="detailInternetB1"
+                              class="detail-value">
+                            Not available
+                        </span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">
+                            Internet Platform
+                        </span>
+
+                        <span id="detailInternetPlatform"
+                              class="detail-value">
+                            Not available
+                        </span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">
+                            Mobile Number
+                        </span>
+
+                        <span id="detailMobileNumber"
+                              class="detail-value">
+                            Not available
+                        </span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">
+                            Phone Number
+                        </span>
+
+                        <span id="detailPhoneNumber"
+                              class="detail-value">
+                            Not available
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="details-section">
+
+                <h3>Location and Availability</h3>
+
+                <div class="details-grid">
+
+                    <div class="detail-item">
+                        <span class="detail-label">
+                            Province
+                        </span>
+
+                        <span id="detailProvince"
+                              class="detail-value">
+                            Not available
+                        </span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">
+                            Availability
+                        </span>
+
+                        <span id="detailAvailability"
+                              class="detail-value">
+                            Not available
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="account-modal-footer">
+
+            <button type="button"
+                    class="modal-copy-button"
+                    onclick="copyDetailsFromModal()">
+                Copy Account Information
+            </button>
+
+            <button type="button"
+                    class="modal-close-secondary"
+                    onclick="closeAccountDetails()">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 </body>
 </html>

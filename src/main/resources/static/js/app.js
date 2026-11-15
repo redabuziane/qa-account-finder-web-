@@ -147,7 +147,272 @@ function clearFilters() {
     searchResults=[];selectedAccount=null;showResultsMessage("Select your requirements and click Search.");
 }
 
-function viewSelectedAccount(){if(!selectedAccount)return;alert(buildAccountText(selectedAccount));}
+function viewSelectedAccount() {
+
+    if (!selectedAccount) {
+        alert("Please select an account first.");
+        return;
+    }
+
+    setDetailValue(
+        "detailAccountId",
+        selectedAccount.accountId
+    );
+
+    setDetailValue(
+        "detailUsername",
+        selectedAccount.username
+    );
+
+    setDetailValue(
+        "detailResidentialAccount",
+        selectedAccount.residentialAccountNumber
+    );
+
+    setDetailValue(
+        "detailStatus",
+        selectedAccount.status
+    );
+
+    setDetailValue(
+        "detailServices",
+        formatServicesForText(
+            selectedAccount.services
+        )
+    );
+
+    setDetailValue(
+        "detailInternetB1",
+        selectedAccount.internetB1
+    );
+
+    setDetailValue(
+        "detailInternetPlatform",
+        selectedAccount.internetPlatform
+    );
+
+    setDetailValue(
+        "detailMobileNumber",
+        selectedAccount.mobileNumber
+    );
+
+    setDetailValue(
+        "detailPhoneNumber",
+        selectedAccount.phoneNumber
+    );
+
+    setDetailValue(
+        "detailProvince",
+        selectedAccount.province
+    );
+
+    setDetailValue(
+        "detailAvailability",
+        selectedAccount.availability
+    );
+
+
+    const username =
+        getDisplayValue(selectedAccount.username);
+
+    const accountId =
+        getDisplayValue(selectedAccount.accountId);
+
+    const summaryUsername =
+        document.getElementById("detailsUsername");
+
+    const summaryAccountId =
+        document.getElementById("detailsAccountId");
+
+    const accountInitial =
+        document.getElementById("detailsAccountInitial");
+
+    if (summaryUsername) {
+        summaryUsername.textContent = username;
+    }
+
+    if (summaryAccountId) {
+        summaryAccountId.textContent =
+            `Account ID: ${accountId}`;
+    }
+
+    if (accountInitial) {
+
+        const initial =
+            username !== "Not available"
+                ? username.charAt(0).toUpperCase()
+                : "A";
+
+        accountInitial.textContent = initial;
+    }
+
+
+    updateDetailsAvailabilityBadge(
+        selectedAccount.availability
+    );
+
+
+    const modal =
+        document.getElementById(
+            "accountDetailsModal"
+        );
+
+    if (modal) {
+
+        modal.classList.add("modal-visible");
+
+        modal.setAttribute(
+            "aria-hidden",
+            "false"
+        );
+
+        document.body.classList.add(
+            "modal-open"
+        );
+    }
+}
+function closeAccountDetails() {
+
+    const modal =
+        document.getElementById(
+            "accountDetailsModal"
+        );
+
+    if (!modal) {
+        return;
+    }
+
+    modal.classList.remove("modal-visible");
+
+    modal.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    document.body.classList.remove(
+        "modal-open"
+    );
+}
+
+
+function setDetailValue(
+        elementId,
+        value) {
+
+    const element =
+        document.getElementById(elementId);
+
+    if (element) {
+        element.textContent =
+            getDisplayValue(value);
+    }
+}
+
+
+function getDisplayValue(value) {
+
+    if (value === null
+            || value === undefined
+            || String(value).trim() === "") {
+
+        return "Not available";
+    }
+
+    return String(value).trim();
+}
+
+
+function updateDetailsAvailabilityBadge(
+        availability) {
+
+    const badge =
+        document.getElementById(
+            "detailsAvailabilityBadge"
+        );
+
+    if (!badge) {
+        return;
+    }
+
+    const value = getDisplayValue(
+        availability
+    ).toUpperCase();
+
+    badge.textContent = value;
+
+    badge.classList.remove(
+        "badge-available",
+        "badge-reserved",
+        "badge-unavailable",
+        "badge-check"
+    );
+
+    if (value === "AVAILABLE") {
+        badge.classList.add(
+            "badge-available"
+        );
+    } else if (value === "RESERVED") {
+        badge.classList.add(
+            "badge-reserved"
+        );
+    } else if (value === "UNAVAILABLE") {
+        badge.classList.add(
+            "badge-unavailable"
+        );
+    } else if (value === "REQUIRES_CHECK") {
+        badge.classList.add(
+            "badge-check"
+        );
+    }
+}
+
+
+async function copyDetailsFromModal() {
+
+    if (!selectedAccount) {
+        return;
+    }
+
+    const information =
+        buildAccountText(selectedAccount);
+
+    try {
+
+        await navigator.clipboard.writeText(
+            information
+        );
+
+        const copyButton =
+            document.querySelector(
+                ".modal-copy-button"
+            );
+
+        if (copyButton) {
+
+            const originalText =
+                copyButton.textContent;
+
+            copyButton.textContent =
+                "Copied successfully";
+
+            setTimeout(() => {
+                copyButton.textContent =
+                    originalText;
+            }, 1800);
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Unable to copy account information:",
+            error
+        );
+
+        alert(
+            "Unable to copy the account information."
+        );
+    }
+}
 async function copySelectedAccount(){if(!selectedAccount)return;try{await navigator.clipboard.writeText(buildAccountText(selectedAccount));alert("Account information copied successfully.");}catch(e){alert("Unable to copy the account information.");}}
 async function reserveSelectedAccount() {
 
@@ -347,3 +612,12 @@ const themeIcon=document.getElementById("themeIcon");
 if(themeButton){themeButton.addEventListener("click",()=>{document.body.classList.toggle("light-mode");if(themeIcon){themeIcon.innerHTML=document.body.classList.contains("light-mode")?'<circle cx="12" cy="12" r="4" stroke="white" stroke-width="2" fill="none"/><line x1="12" y1="2" x2="12" y2="5" stroke="white" stroke-width="2"/><line x1="12" y1="19" x2="12" y2="22" stroke="white" stroke-width="2"/><line x1="2" y1="12" x2="5" y2="12" stroke="white" stroke-width="2"/><line x1="19" y1="12" x2="22" y2="12" stroke="white" stroke-width="2"/>':'<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';}});}
 const refreshButton=document.getElementById("refreshDataButton");
 if(refreshButton)refreshButton.addEventListener("click",searchAccount);
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (event.key === "Escape") {
+            closeAccountDetails();
+        }
+    }
+);
