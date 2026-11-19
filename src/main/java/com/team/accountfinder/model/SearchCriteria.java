@@ -27,6 +27,7 @@ public class SearchCriteria {
     private String email;
     private String province;
     private String availability;
+    private String brand;
     private String generalKeyword;
 
 
@@ -208,7 +209,13 @@ public class SearchCriteria {
     public void setAvailability(String availability) {
         this.availability = clean(availability);
     }
+    public String getBrand() {
+        return brand;
+    }
 
+    public void setBrand(String brand) {
+        this.brand = clean(brand);
+    }
 
     public String getGeneralKeyword() {
         return generalKeyword;

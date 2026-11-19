@@ -13,19 +13,25 @@ async function searchAccount() {
             searchButton.textContent = "Searching...";
         }
 
-        const params = new URLSearchParams();
+		const params = new URLSearchParams();
 
-        addSearchParameter(
-            params,
-            "username",
-            getFieldValue("username")
-        );
+		/* Brand filter */
+		addSearchParameter(
+		    params,
+		    "brand",
+		    getFieldValue("brand")
+		);
 
-        addSearchParameter(
-            params,
-            "internetB1",
-            getFieldValue("internetB1")
-        );
+		addSearchParameter(
+		    params,
+		    "username",
+		    getFieldValue("username")
+		);
+		addSearchParameter(
+		    params,
+		    "internetB1",
+		    getFieldValue("internetB1")
+		);
 
         addSearchParameter(
             params,
@@ -57,11 +63,7 @@ async function searchAccount() {
             getFieldValue("province")
         );
 
-        addSearchParameter(
-            params,
-            "availability",
-            getFieldValue("availability")
-        );
+
 
         getSelectedServices().forEach(service => {
             params.append("services", service);
@@ -142,10 +144,37 @@ function updateActionButtons() {
 }
 
 function clearFilters() {
-    ["username","internetB1","mobileNumber","phoneNumber","status","internetPlatform","province","availability"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
-    document.querySelectorAll('.required-services input[type="checkbox"]').forEach(cb=>cb.checked=false);
-    searchResults=[];selectedAccount=null;showResultsMessage("Select your requirements and click Search.");
+
+    [
+        "brand",
+        "username",
+		"internetB1",
+        "mobileNumber",
+        "phoneNumber",
+        "status",
+        "internetPlatform",
+        "province",
+    ].forEach(id => {
+
+        const el = document.getElementById(id);
+
+        if (el) {
+            el.value = "";
+        }
+    });
+
+    document.querySelectorAll(
+        '.required-services input[type="checkbox"]'
+    ).forEach(cb => cb.checked = false);
+
+    searchResults = [];
+    selectedAccount = null;
+
+    showResultsMessage(
+        "Select your requirements and click Search."
+    );
 }
+
 
 function viewSelectedAccount() {
 

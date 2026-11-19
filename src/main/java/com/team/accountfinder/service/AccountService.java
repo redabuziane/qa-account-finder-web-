@@ -133,7 +133,11 @@ public class AccountService {
             Account account,
             SearchCriteria criteria) {
 
-        return matchesRequiredServices(
+        return matchesExactOption(
+                    account.getBrand(),
+                    criteria.getBrand()
+                )
+                && matchesRequiredServices(
                     account,
                     criteria
                 )

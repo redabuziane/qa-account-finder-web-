@@ -29,14 +29,12 @@ public class Account {
     private String email;
     private String province;
     private String address;
-    private String nip;
     private String availability;
     private String reservedBy;
-    private String lastUpdatedBy;
-
     private LocalDateTime reservedDate;
     private LocalDate expectedReleaseDate;
-    private LocalDateTime lastUpdated;
+    private String brand;
+    private String nip;
 
     private String safe(String value) {
         return value == null ? "" : value.trim();
@@ -237,6 +235,13 @@ public class Account {
     public String getNip() {
         return nip;
     }
+    public String getBrand() {
+        return brand;
+    }
+
+    public void setBrand(String brand) {
+        this.brand = safe(brand);
+    }
 
     public void setNip(String nip) {
         this.nip = safe(nip);
@@ -258,13 +263,7 @@ public class Account {
         this.reservedBy = safe(reservedBy);
     }
 
-    public String getLastUpdatedBy() {
-        return lastUpdatedBy;
-    }
-
-    public void setLastUpdatedBy(String lastUpdatedBy) {
-        this.lastUpdatedBy = safe(lastUpdatedBy);
-    }
+   
 
     public LocalDateTime getReservedDate() {
         return reservedDate;
@@ -281,12 +280,7 @@ public class Account {
     public void setExpectedReleaseDate(LocalDate expectedReleaseDate) {
         this.expectedReleaseDate = expectedReleaseDate;
     }
+    
 
-    public LocalDateTime getLastUpdated() {
-        return lastUpdated;
-    }
-
-    public void setLastUpdated(LocalDateTime lastUpdated) {
-        this.lastUpdated = lastUpdated;
-    }
+    
 }

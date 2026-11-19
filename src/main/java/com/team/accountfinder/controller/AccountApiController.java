@@ -33,6 +33,7 @@ public class AccountApiController {
 
     @GetMapping("/api/search")
     public List<Account> searchAccounts(
+    		@RequestParam(required = false) String brand,
             @RequestParam(required = false) String username,
             @RequestParam(required = false) String internetB1,
             @RequestParam(required = false) String mobileNumber,
@@ -44,7 +45,7 @@ public class AccountApiController {
             @RequestParam(required = false) List<String> services) {
 
         SearchCriteria criteria = new SearchCriteria();
-
+        criteria.setBrand(brand);
         criteria.setUsername(username);
         criteria.setInternetB1(internetB1);
         criteria.setMobileNumber(mobileNumber);

@@ -16,7 +16,7 @@ public class ExcelColumnMapper {
             "Password",
             "Residential Account Number",
             "Status",
-            "Account Characteristics",
+            "Account Details",
             "Services",
             "Service Category",
             "Mobile Number",
@@ -35,13 +35,12 @@ public class ExcelColumnMapper {
             "Email",
             "Province",
             "Address",
-            "NIP",
             "Availability",
             "Reserved By",
             "Reserved Date",
             "Expected Release Date",
-            "Last Updated",
-            "Last Updated By"
+            "Brand",
+            "NIP"
     );
 
     private final Map<String, Integer> columnIndexes = new HashMap<>();

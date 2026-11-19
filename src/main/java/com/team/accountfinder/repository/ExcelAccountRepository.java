@@ -122,13 +122,7 @@ public class ExcelAccountRepository {
 	                updatedAccount.getReservedBy()
 	        );
 
-	        setString(
-	                targetRow,
-	                mapper,
-	                "Last Updated By",
-	                updatedAccount.getLastUpdatedBy()
-	        );
-
+	      
 
 	        /*
 	         * Create temporary workbook first.
@@ -375,7 +369,7 @@ public class ExcelAccountRepository {
                 readString(
                         row,
                         mapper,
-                        "Account Characteristics"
+                        "Account Details"
                 )
         );
 
@@ -495,16 +489,12 @@ public class ExcelAccountRepository {
                 )
         );
 
-        account.setLastUpdated(
-                readLocalDateTime(
+        account.setBrand(
+                readString(
                         row,
                         mapper,
-                        "Last Updated"
+                        "Brand"
                 )
-        );
-
-        account.setLastUpdatedBy(
-                readString(row, mapper, "Last Updated By")
         );
 
         return account;
