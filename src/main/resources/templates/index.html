@@ -7,61 +7,330 @@
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-<header class="top-bar">
-    <h1>QA Account Finder</h1>
-    <div class="header-actions">
-        <div id="themeToggle" class="theme-switch" role="button" tabindex="0" aria-label="Toggle theme">
-            <div class="switch-knob">
-                <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                </svg>
-            </div>
-        </div>
-        <button type="button" id="refreshDataButton" class="secondary-btn">Refresh Data</button>
-    </div>
-</header>
+	<div class="app-layout">
+
+	<!-- ================= SIDEBAR ================= -->
+	<aside class="sidebar">
+
+	    <div class="sidebar-brand">
+
+	        <div class="sidebar-logo">
+	            DB
+	        </div>
+
+	        <div>
+	            <h2>Test Data Hub</h2>
+	            <p>QA Account Management</p>
+	        </div>
+
+	    </div>
+
+	    <nav class="sidebar-nav">
+
+	        <button type="button"
+	                class="sidebar-link active">
+
+	            <span class="sidebar-icon">⌕</span>
+	            <span>Find Accounts</span>
+
+	        </button>
+
+	        <button type="button"
+	                class="sidebar-link sidebar-disabled"
+	                disabled>
+
+	            <span class="sidebar-icon">☆</span>
+	            <span>Favorites</span>
+
+	        </button>
+
+	        <button type="button"
+	                class="sidebar-link sidebar-disabled"
+	                disabled>
+
+	            <span class="sidebar-icon">◷</span>
+	            <span>Recent Searches</span>
+
+	        </button>
+
+	        <button type="button"
+	                class="sidebar-link sidebar-disabled"
+	                disabled>
+
+	            <span class="sidebar-icon">＋</span>
+	            <span>Add Account</span>
+
+	        </button>
+
+	    </nav>
+
+	    <div class="sidebar-divider"></div>
+
+	    <nav class="sidebar-nav sidebar-secondary">
+
+	        <button type="button"
+	                class="sidebar-link sidebar-disabled"
+	                disabled>
+
+	            <span class="sidebar-icon">?</span>
+	            <span>Help &amp; Support</span>
+
+	        </button>
+
+	        <button type="button"
+	                class="sidebar-link sidebar-disabled"
+	                disabled>
+
+	            <span class="sidebar-icon">ⓘ</span>
+	            <span>About</span>
+
+	        </button>
+
+	    </nav>
+
+	    <div class="sidebar-footer">
+
+	        <div class="sidebar-footer-mark">
+	            ✓
+	        </div>
+
+	        <p>
+	            Better Test Data.<br>
+	            Better Quality.
+	        </p>
+
+	    </div>
+
+	</aside>
+
+
+	<!-- ================= MAIN APPLICATION ================= -->
+	<div class="app-content">
+
+	    <!-- ================= NEW HEADER ================= -->
+
+	    <header class="top-bar new-top-bar">
+
+	        <div class="page-heading">
+
+	            <div class="header-icon">
+	                DB
+	            </div>
+
+	            <div>
+	                <h1>Find the right test account</h1>
+
+	                <p>
+	                    Search, explore and reserve QA accounts
+	                    for your testing scenarios.
+	                </p>
+	            </div>
+
+	        </div>
+
+	        <div class="header-actions">
+
+	            <div id="themeToggle"
+	                 class="theme-switch"
+	                 role="button"
+	                 tabindex="0"
+	                 aria-label="Toggle theme">
+
+	                <div class="switch-knob">
+
+	                    <svg id="themeIcon"
+	                         width="18"
+	                         height="18"
+	                         viewBox="0 0 24 24"
+	                         aria-hidden="true">
+
+	                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79Z"
+	                              stroke="white"
+	                              stroke-width="2"
+	                              stroke-linecap="round"
+	                              stroke-linejoin="round"
+	                              fill="none"/>
+
+	                    </svg>
+
+	                </div>
+
+	            </div>
+
+	            <button type="button"
+	                    id="refreshDataButton"
+	                    class="secondary-btn refresh-header-btn">
+
+	                ↻ Refresh Data
+
+	            </button>
+
+	        </div>
+
+	    </header>
+
+
+
 
 <main class="main-container">
-    <h2>Find Test Accounts</h2>
-    <p class="page-description">Select the services and optional requirements needed for the test account.</p>
+  
 
-    <div class="search-section">
-        <section class="required-services">
-            <h3>Required Services</h3>
-            <p class="section-description">Select the services that the account must contain.</p>
-            <div class="services-grid">
-                <label><input type="checkbox" value="INTERNET"> Internet</label>
-                <label><input type="checkbox" value="TV"> TV</label>
-                <label><input type="checkbox" value="MOBILITY"> Mobility</label>
-                <label><input type="checkbox" value="PHONE"> Phone</label>
-                <label><input type="checkbox" value="SUBSCRIPTION"> Subscription</label>
-            </div>
-        </section>
+	<div class="search-section">
 
-        <section class="filters-panel">
-            <h3>Optional Requirements</h3>
-            <div class="filters-grid">
-				<div class="filter-group">
-				    <label for="brand">Brand</label>
+	    <!-- REQUIRED SERVICES -->
+	    <section class="required-services">
 
-				    <select id="brand">
-				        <option value="ALL">ALL</option>
-				        <option value="Bell">Bell</option>
-				        <option value="Virgin">Virgin</option>
-				        <option value="Lucky Mobile">Lucky Mobile</option>
-				    </select>
-				</div>
-                <div class="filter-group"><label for="username">Username</label><input id="username" type="text" placeholder="Username"></div>
-                <div class="filter-group"><label for="status">Status</label><select id="status"><option value="">ALL</option><option value="ACTIVE">ACTIVE</option><option value="SUSPENDED">SUSPENDED</option><option value="PENDING">PENDING</option></select></div>
-                <div class="filter-group"><label for="internetB1">Internet B1</label><input id="internetB1" type="text" placeholder="Internet B1"></div>
-                <div class="filter-group"><label for="internetPlatform">Internet Platform</label><select id="internetPlatform"><option value="">ALL</option><option value="FTTH">FTTH</option><option value="FTTN">FTTN</option><option value="ATM">ATM</option><option value="WTTH">WTTH</option></select></div>
-                <div class="filter-group"><label for="mobileNumber">Mobile Number</label><input id="mobileNumber" type="text" placeholder="Mobile Number"></div>
-                <div class="filter-group"><label for="phoneNumber">Phone Number</label><input id="phoneNumber" type="text" placeholder="Phone Number"></div>
-                <div class="filter-group"><label for="province">Province</label><select id="province"><option value="">ALL</option><option value="QUEBEC">QUEBEC</option><option value="ONTARIO">ONTARIO</option><option value="MANITOBA">MANITOBA</option><option value="BRITISH COLUMBIA">BRITISH COLUMBIA</option><option value="NEW BRUNSWICK">NEW BRUNSWICK</option><option value="SASKATCHEWAN">SASKATCHEWAN</option></select></div>
-               
-            </div>
-        </section>
-    </div>
+	        <div class="services-title-row">
+
+	            <div class="services-heading-icon">
+	                <svg viewBox="0 0 24 24"
+	                     width="20"
+	                     height="20"
+	                     aria-hidden="true">
+	                    <path
+	                        d="M4 5h16l-6 7v5l-4 2v-7L4 5z"
+	                        fill="none"
+	                        stroke="currentColor"
+	                        stroke-width="2"
+	                        stroke-linejoin="round"/>
+	                </svg>
+	            </div>
+
+	            <div>
+	                <h3>Required Services</h3>
+	                <p class="section-description">
+	                    Select the services that the account must contain.
+	                </p>
+	            </div>
+
+	        </div>
+
+	        <div class="services-grid">
+
+	            <label class="service-card">
+	                <input type="checkbox" value="INTERNET">
+	                <span class="service-icon">◎</span>
+	                <span class="service-name">Internet</span>
+	                <span class="service-check">✓</span>
+	            </label>
+
+	            <label class="service-card">
+	                <input type="checkbox" value="TV">
+	                <span class="service-icon">▣</span>
+	                <span class="service-name">TV</span>
+	                <span class="service-check">✓</span>
+	            </label>
+
+	            <label class="service-card">
+	                <input type="checkbox" value="MOBILITY">
+	                <span class="service-icon">▯</span>
+	                <span class="service-name">Mobility</span>
+	                <span class="service-check">✓</span>
+	            </label>
+
+	            <label class="service-card">
+	                <input type="checkbox" value="PHONE">
+	                <span class="service-icon">☎</span>
+	                <span class="service-name">Phone</span>
+	                <span class="service-check">✓</span>
+	            </label>
+
+	            <label class="service-card">
+	                <input type="checkbox" value="SUBSCRIPTION">
+	                <span class="service-icon">▤</span>
+	                <span class="service-name">Subscription</span>
+	                <span class="service-check">✓</span>
+	            </label>
+
+	        </div>
+
+	    </section>
+
+
+	    <!-- OPTIONAL REQUIREMENTS -->
+	    <section class="filters-panel">
+
+	        <h3>Optional Requirements</h3>
+
+	        <div class="filters-grid">
+
+	            <div class="filter-group">
+	                <label for="brand">Brand</label>
+	                <select id="brand">
+	                    <option value="">ALL</option>
+	                    <option value="Bell">Bell</option>
+	                    <option value="Virgin">Virgin</option>
+	                    <option value="Lucky Mobile">Lucky Mobile</option>
+	                </select>
+	            </div>
+
+	            <div class="filter-group">
+	                <label for="username">Username</label>
+	                <input id="username"
+	                       type="text"
+	                       placeholder="Username">
+	            </div>
+
+	            <div class="filter-group">
+	                <label for="status">Status</label>
+	                <select id="status">
+	                    <option value="">ALL</option>
+	                    <option value="ACTIVE">ACTIVE</option>
+	                    <option value="SUSPENDED">SUSPENDED</option>
+	                    <option value="PENDING">PENDING</option>
+	                </select>
+	            </div>
+
+	            <div class="filter-group">
+	                <label for="internetB1">Internet B1</label>
+	                <input id="internetB1"
+	                       type="text"
+	                       placeholder="Internet B1">
+	            </div>
+
+	            <div class="filter-group">
+	                <label for="internetPlatform">Internet Platform</label>
+	                <select id="internetPlatform">
+	                    <option value="">ALL</option>
+	                    <option value="FTTH">FTTH</option>
+	                    <option value="FTTN">FTTN</option>
+	                    <option value="ATM">ATM</option>
+	                    <option value="WTTH">WTTH</option>
+	                </select>
+	            </div>
+
+	            <div class="filter-group">
+	                <label for="mobileNumber">Mobile Number</label>
+	                <input id="mobileNumber"
+	                       type="text"
+	                       placeholder="Mobile Number">
+	            </div>
+
+	            <div class="filter-group">
+	                <label for="phoneNumber">Phone Number</label>
+	                <input id="phoneNumber"
+	                       type="text"
+	                       placeholder="Phone Number">
+	            </div>
+
+	            <div class="filter-group">
+	                <label for="province">Province</label>
+	                <select id="province">
+	                    <option value="">ALL</option>
+	                    <option value="QUEBEC">QUEBEC</option>
+	                    <option value="ONTARIO">ONTARIO</option>
+	                    <option value="MANITOBA">MANITOBA</option>
+	                    <option value="BRITISH COLUMBIA">BRITISH COLUMBIA</option>
+	                    <option value="NEW BRUNSWICK">NEW BRUNSWICK</option>
+	                    <option value="SASKATCHEWAN">SASKATCHEWAN</option>
+	                </select>
+	            </div>
+
+	        </div>
+
+	    </section>
+
+	</div>
 
     <div class="search-footer">
         <div class="action-buttons">
@@ -75,7 +344,7 @@
         <div class="results-header"><h3>Search Results</h3><span id="accountCount" class="account-count">0 account(s)</span></div>
         <div class="results-table-container">
             <table class="results-table">
-                <thead><tr><th>Account ID</th><th>Username</th><th>Residential Account</th><th>Internet B1</th><th>Mobile Number</th><th>Phone Number</th><th>Status</th><th>Services</th><th>Internet Platform</th><th>Province</th><th>Availability</th></tr></thead>
+                <thead><tr><th>Mobility Account</th><th>Username</th><th>Residential Account</th><th>Internet B1</th><th>Mobile Number</th><th>Phone Number</th><th>Status</th><th>Services</th><th>Internet Platform</th><th>Province</th><th>Availability</th></tr></thead>
                 <tbody id="resultsBody"><tr class="empty-results-row"><td colspan="11">Select your requirements and click Search.</td></tr></tbody>
             </table>
         </div>
@@ -86,8 +355,15 @@
             <button type="button" id="releaseAccountButton" class="result-button release-button" onclick="releaseSelectedAccount()" disabled>Release Account</button>
         </div>
     </section>
-</main>
-<script src="/js/app.js"></script>
+	</main>
+
+	</div>
+	<!-- End app-content -->
+
+	</div>
+	<!-- End app-layout -->
+
+	<script src="/js/app.js"></script>
 <!-- ================= ACCOUNT DETAILS MODAL ================= -->
 
 <div id="accountDetailsModal"
@@ -160,16 +436,22 @@
 
                 <div class="details-grid">
 
-                    <div class="detail-item">
-                        <span class="detail-label">
-                            Account ID
-                        </span>
+					<div class="detail-item">
+					    <span class="detail-label">Mobility Account Number</span>
 
-                        <span id="detailAccountId"
-                              class="detail-value">
-                            Not available
-                        </span>
-                    </div>
+					    <div class="detail-value-row">
+					        <span class="detail-value" id="detailMobilityAccount">
+					            Not available
+					        </span>
+
+					        <button
+					            type="button"
+					            class="field-copy-btn"
+					            onclick="copyDetailValue('detailMobilityAccount', this)">
+					            Copy
+					        </button>
+					    </div>
+					</div>
 
                     <div class="detail-item">
                         <span class="detail-label">
@@ -248,27 +530,39 @@
                         </span>
                     </div>
 
-                    <div class="detail-item">
-                        <span class="detail-label">
-                            Mobile Number
-                        </span>
+					<div class="detail-item">
+					    <span class="detail-label">Mobile Number</span>
 
-                        <span id="detailMobileNumber"
-                              class="detail-value">
-                            Not available
-                        </span>
-                    </div>
+					    <div class="detail-value-row">
+					        <span class="detail-value" id="detailMobileNumber">
+					            Not available
+					        </span>
 
-                    <div class="detail-item">
-                        <span class="detail-label">
-                            Phone Number
-                        </span>
+					        <button
+					            type="button"
+					            class="field-copy-btn"
+					            onclick="copyDetailValue('detailMobileNumber', this)">
+					            Copy
+					        </button>
+					    </div>
+					</div>
 
-                        <span id="detailPhoneNumber"
-                              class="detail-value">
-                            Not available
-                        </span>
-                    </div>
+					<div class="detail-item">
+					    <span class="detail-label">Phone Number</span>
+
+					    <div class="detail-value-row">
+					        <span class="detail-value" id="detailPhoneNumber">
+					            Not available
+					        </span>
+
+					        <button
+					            type="button"
+					            class="field-copy-btn"
+					            onclick="copyDetailValue('detailPhoneNumber', this)">
+					            Copy
+					        </button>
+					    </div>
+					</div>
 
                 </div>
 
@@ -291,17 +585,24 @@
                             Not available
                         </span>
                     </div>
+					<div class="detail-item">
+					    <span class="detail-label">Postal Code</span>
 
-                    <div class="detail-item">
-                        <span class="detail-label">
-                            Availability
-                        </span>
+					    <div class="detail-value-row">
+					        <span class="detail-value" id="detailPostalCode">
+					            Not available
+					        </span>
 
-                        <span id="detailAvailability"
-                              class="detail-value">
-                            Not available
-                        </span>
-                    </div>
+					        <button
+					            type="button"
+					            class="field-copy-btn"
+					            onclick="copyDetailValue('detailPostalCode', this)">
+					            Copy
+					        </button>
+					    </div>
+					</div>
+
+                    
 
                 </div>
 

@@ -29,6 +29,7 @@ public class Account {
     private String email;
     private String province;
     private String address;
+    private String postalCode;
     private String availability;
     private String reservedBy;
     private LocalDateTime reservedDate;
@@ -231,7 +232,13 @@ public class Account {
     public void setAddress(String address) {
         this.address = safe(address);
     }
+    public String getPostalCode() {
+        return postalCode;
+    }
 
+    public void setPostalCode(String postalCode) {
+        this.postalCode = safe(postalCode);
+    }
     public String getNip() {
         return nip;
     }

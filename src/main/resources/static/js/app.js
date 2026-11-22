@@ -121,7 +121,7 @@ function displaySearchResults(accounts) {
     body.innerHTML = "";
     accounts.forEach(account => {
         const row = document.createElement("tr");
-        row.innerHTML = `<td>${escapeHtml(account.accountId)}</td><td>${escapeHtml(account.username)}</td><td>${escapeHtml(account.residentialAccountNumber)}</td><td>${escapeHtml(account.internetB1)}</td><td>${escapeHtml(account.mobileNumber)}</td><td>${escapeHtml(account.phoneNumber)}</td><td>${escapeHtml(account.status)}</td><td>${escapeHtml(formatServicesForText(account.services))}</td><td>${escapeHtml(account.internetPlatform)}</td><td>${escapeHtml(account.province)}</td><td>${escapeHtml(account.availability)}</td>`;
+        row.innerHTML = `<td>${escapeHtml(account.mobilityAccountNumber)}</td><td>${escapeHtml(account.username)}</td><td>${escapeHtml(account.residentialAccountNumber)}</td><td>${escapeHtml(account.internetB1)}</td><td>${escapeHtml(account.mobileNumber)}</td><td>${escapeHtml(account.phoneNumber)}</td><td>${escapeHtml(account.status)}</td><td>${escapeHtml(formatServicesForText(account.services))}</td><td>${escapeHtml(account.internetPlatform)}</td><td>${escapeHtml(account.province)}</td><td>${escapeHtml(account.availability)}</td>`;
         row.addEventListener("click", () => selectAccount(row, account));
         body.appendChild(row);
     });
@@ -183,10 +183,10 @@ function viewSelectedAccount() {
         return;
     }
 
-    setDetailValue(
-        "detailAccountId",
-        selectedAccount.accountId
-    );
+	setDetailValue(
+	    "detailMobilityAccount",
+	    selectedAccount.mobilityAccountNumber
+	);
 
     setDetailValue(
         "detailUsername",
@@ -230,22 +230,24 @@ function viewSelectedAccount() {
         selectedAccount.phoneNumber
     );
 
-    setDetailValue(
-        "detailProvince",
-        selectedAccount.province
-    );
+	setDetailValue(
+	    "detailProvince",
+	    selectedAccount.province
+	);
 
-    setDetailValue(
-        "detailAvailability",
-        selectedAccount.availability
-    );
+	setDetailValue(
+	    "detailPostalCode",
+	    selectedAccount.postalCode
+	);
+
+	
 
 
     const username =
         getDisplayValue(selectedAccount.username);
 
-    const accountId =
-        getDisplayValue(selectedAccount.accountId);
+		const mobilityAccount =
+		getDisplayValue(selectedAccount.mobilityAccountNumber);
 
     const summaryUsername =
         document.getElementById("detailsUsername");
@@ -260,10 +262,10 @@ function viewSelectedAccount() {
         summaryUsername.textContent = username;
     }
 
-    if (summaryAccountId) {
-        summaryAccountId.textContent =
-            `Account ID: ${accountId}`;
-    }
+	if (summaryAccountId) {
+	    summaryAccountId.textContent =
+	        `Mobility Account: ${mobilityAccount}`;
+	}
 
     if (accountInitial) {
 
@@ -394,8 +396,40 @@ function updateDetailsAvailabilityBadge(
         );
     }
 }
+async function copyDetailValue(elementId, button) {
 
+    const element = document.getElementById(elementId);
 
+    if (!element) {
+        return;
+    }
+
+    const value = element.textContent.trim();
+
+    if (!value || value === "Not available") {
+        return;
+    }
+
+    try {
+
+        await navigator.clipboard.writeText(value);
+
+		button.textContent = "✓";
+		button.classList.add("copied");
+
+		setTimeout(() => {
+		    button.textContent = "Copy";
+		    button.classList.remove("copied");
+		}, 1200);
+
+    } catch (error) {
+
+        console.error(
+            "Unable to copy value:",
+            error
+        );
+    }
+}
 async function copyDetailsFromModal() {
 
     if (!selectedAccount) {

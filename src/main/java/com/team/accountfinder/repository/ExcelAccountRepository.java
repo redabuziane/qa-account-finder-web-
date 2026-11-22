@@ -460,6 +460,10 @@ public class ExcelAccountRepository {
         account.setAddress(
                 readString(row, mapper, "Address")
         );
+        account.setPostalCode(
+                readString(row,mapper,"Postal Code"
+                )
+        );
 
         account.setNip(
                 readString(row, mapper, "NIP")
