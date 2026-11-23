@@ -28,7 +28,7 @@ public class ExcelColumnMapper {
             "Has Pods",
             "TV Account",
             "TV Technology",
-            "TV Platform",
+            "Customer Type",
             "TV Equipment",
             "Phone Number",
             "Loop Type",

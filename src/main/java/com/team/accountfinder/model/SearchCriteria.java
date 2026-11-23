@@ -22,7 +22,7 @@ public class SearchCriteria {
     private String tvAccount;
     private String tvTechnology;
     private String tvPlatform;
-    private String phoneNumber;
+    private String customerType;
     private String loopType;
     private String email;
     private String province;
@@ -166,12 +166,12 @@ public class SearchCriteria {
     }
 
 
-    public String getPhoneNumber() {
-        return phoneNumber;
+    public String getCustomerType() {
+        return customerType;
     }
 
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = clean(phoneNumber);
+    public void setCustomerType(String customerType) {
+        this.customerType = clean(customerType);
     }
 
 

@@ -39,11 +39,11 @@ async function searchAccount() {
             getFieldValue("mobileNumber")
         );
 
-        addSearchParameter(
-            params,
-            "phoneNumber",
-            getFieldValue("phoneNumber")
-        );
+		addSearchParameter(
+		    params,
+		    "customerType",
+		    getFieldValue("customerType")
+		);
 
         addSearchParameter(
             params,
@@ -150,7 +150,7 @@ function clearFilters() {
         "username",
 		"internetB1",
         "mobileNumber",
-        "phoneNumber",
+        "customerType",
         "status",
         "internetPlatform",
         "province",
@@ -174,7 +174,161 @@ function clearFilters() {
         "Select your requirements and click Search."
     );
 }
+function openRequestAccountModal() {
 
+    const modal =
+        document.getElementById(
+            "requestAccountModal"
+        );
+
+    if (!modal) {
+        return;
+    }
+
+    modal.classList.add(
+        "modal-visible"
+    );
+
+    modal.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    document.body.classList.add(
+        "modal-open"
+    );
+}
+
+function submitAccountRequest() {
+
+    const brand =
+        getFieldValue("requestBrand");
+
+    const accountState =
+        getFieldValue("requestAccountState");
+
+    const customerType =
+        getFieldValue("requestCustomerType");
+
+    const province =
+        getFieldValue("requestProvince");
+		
+		const accountType =
+		getFieldValue("requestAccountType");
+
+    const comments =
+        getFieldValue("requestComments");
+
+    const selectedService =
+        document.querySelector(
+            'input[name="requestServices"]:checked'
+        );
+
+
+    if (!brand) {
+
+        alert(
+            "Please select a Brand."
+        );
+
+        return;
+    }
+
+
+    if (!accountState) {
+
+        alert(
+            "Please select an Account State."
+        );
+
+        return;
+    }
+
+
+    if (!customerType) {
+
+        alert(
+            "Please select a Customer Type."
+        );
+
+        return;
+    }
+
+
+    if (!selectedService) {
+
+        alert(
+            "Please select the required Services."
+        );
+
+        return;
+    }
+
+
+    if (!province) {
+
+        alert(
+            "Please select a Province."
+        );
+
+        return;
+    }
+
+
+    const request = {
+
+        brand: brand,
+
+        accountState: accountState,
+
+        customerType: customerType,
+
+        services:
+            selectedService.value,
+
+        province: province,
+
+        comments: comments
+    };
+
+
+    console.log(
+        "New Account Request:",
+        request
+    );
+
+
+    alert(
+        "Account request is ready to be submitted."
+    );
+
+    closeRequestAccountModal();
+}
+
+function closeRequestAccountModal() {
+
+    const modal =
+        document.getElementById(
+            "requestAccountModal"
+        );
+
+    if (!modal) {
+        return;
+    }
+
+    modal.classList.remove(
+        "modal-visible"
+    );
+
+    modal.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    document.body.classList.remove(
+        "modal-open"
+    );
+}
 
 function viewSelectedAccount() {
 
@@ -684,3 +838,13 @@ document.addEventListener(
         }
     }
 );
+const requestAccountButton =
+    document.getElementById("requestAccountButton");
+
+if (requestAccountButton) {
+
+    requestAccountButton.addEventListener(
+        "click",
+        openRequestAccountModal
+    );
+}

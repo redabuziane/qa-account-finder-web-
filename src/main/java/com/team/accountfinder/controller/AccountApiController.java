@@ -37,7 +37,7 @@ public class AccountApiController {
             @RequestParam(required = false) String username,
             @RequestParam(required = false) String internetB1,
             @RequestParam(required = false) String mobileNumber,
-            @RequestParam(required = false) String phoneNumber,
+            @RequestParam(required = false) String customerType,
             @RequestParam(required = false) String status,
             @RequestParam(required = false) String internetPlatform,
             @RequestParam(required = false) String province,
@@ -49,7 +49,7 @@ public class AccountApiController {
         criteria.setUsername(username);
         criteria.setInternetB1(internetB1);
         criteria.setMobileNumber(mobileNumber);
-        criteria.setPhoneNumber(phoneNumber);
+        criteria.setCustomerType(customerType);
         criteria.setStatus(status);
         criteria.setInternetPlatform(internetPlatform);
         criteria.setProvince(province);

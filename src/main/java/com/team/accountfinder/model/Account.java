@@ -22,7 +22,7 @@ public class Account {
     private String hasPods;
     private String tvAccount;
     private String tvTechnology;
-    private String tvPlatform;
+    private String customerType;
     private String tvEquipment;
     private String phoneNumber;
     private String loopType;
@@ -177,12 +177,12 @@ public class Account {
         this.tvTechnology = safe(tvTechnology);
     }
 
-    public String getTvPlatform() {
-        return tvPlatform;
+    public String getCustomerType() {
+        return customerType;
     }
 
-    public void setTvPlatform(String tvPlatform) {
-        this.tvPlatform = safe(tvPlatform);
+    public void setCustomerType(String customerType) {
+        this.customerType = safe(customerType);
     }
 
     public String getTvEquipment() {

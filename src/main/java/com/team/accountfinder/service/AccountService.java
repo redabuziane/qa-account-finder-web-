@@ -212,15 +212,13 @@ public class AccountService {
                     criteria.getTvTechnology()
                 )
 
-                && matchesText(
-                    account.getTvPlatform(),
-                    criteria.getTvPlatform()
-                )
 
-                && matchesText(
-                    account.getPhoneNumber(),
-                    criteria.getPhoneNumber()
+
+                && matchesExactOption(
+                        account.getCustomerType(),
+                        criteria.getCustomerType()
                 )
+                
 
                 && matchesText(
                     account.getLoopType(),

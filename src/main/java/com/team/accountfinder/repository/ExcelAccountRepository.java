@@ -433,8 +433,12 @@ public class ExcelAccountRepository {
                 )
         );
 
-        account.setTvPlatform(
-                readString(row, mapper, "TV Platform")
+        account.setCustomerType(
+                readString(
+                        row,
+                        mapper,
+                        "Customer Type"
+                )
         );
 
         account.setTvEquipment(

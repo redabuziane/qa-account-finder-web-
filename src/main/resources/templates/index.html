@@ -14,9 +14,11 @@
 
 	    <div class="sidebar-brand">
 
-	        <div class="sidebar-logo">
-	            DB
-	        </div>
+			<div class="sidebar-logo">
+			    <img
+			        src="/images/logo.png"
+			        alt="Test Data Hub logo">
+			</div>
 
 	        <div>
 	            <h2>Test Data Hub</h2>
@@ -61,7 +63,15 @@
 	            <span>Add Account</span>
 
 	        </button>
+			<button type="button"
+			        id="requestAccountButton"
+			        class="sidebar-request-button">
 
+			    <span class="request-account-icon">＋</span>
+
+			    <span>Request New Account</span>
+
+			</button>
 	    </nav>
 
 	    <div class="sidebar-divider"></div>
@@ -113,9 +123,11 @@
 
 	        <div class="page-heading">
 
-	            <div class="header-icon">
-	                DB
-	            </div>
+				<div class="header-icon">
+				    <img
+				        src="/images/logo.png"
+				        alt="Test Data Hub logo">
+				</div>
 
 	            <div>
 	                <h1>Find the right test account</h1>
@@ -306,12 +318,37 @@
 	                       placeholder="Mobile Number">
 	            </div>
 
-	            <div class="filter-group">
-	                <label for="phoneNumber">Phone Number</label>
-	                <input id="phoneNumber"
-	                       type="text"
-	                       placeholder="Phone Number">
-	            </div>
+				<div class="filter-group">
+
+				    <label for="customerType">
+				        Customer Type
+				    </label>
+
+				    <select id="customerType">
+
+				        <option value="">
+				            ALL
+				        </option>
+
+				        <option value="Consumer Personal">
+				            Consumer Personal
+				        </option>
+
+				        <option value="Small Business">
+				            Small Business
+				        </option>
+
+				        <option value="Personal Prepaid">
+				            Personal Prepaid
+				        </option>
+
+				        <option value="Corporate-EPP">
+				            Corporate-EPP
+				        </option>
+
+				    </select>
+
+				</div>
 
 	            <div class="filter-group">
 	                <label for="province">Province</label>
@@ -364,6 +401,376 @@
 	<!-- End app-layout -->
 
 	<script src="/js/app.js"></script>
+	
+	<!-- =====================================================
+	     REQUEST NEW ACCOUNT MODAL
+	     ===================================================== -->
+
+	<div id="requestAccountModal"
+	     class="account-modal"
+	     aria-hidden="true">
+
+	    <div class="account-modal-overlay"
+	         onclick="closeRequestAccountModal()">
+	    </div>
+
+	    <div class="account-modal-content request-modal-content">
+
+	        <!-- HEADER -->
+
+	        <div class="account-modal-header">
+
+	            <div>
+	                <p class="modal-eyebrow">
+	                    QA ACCOUNT REQUEST
+	                </p>
+
+	                <h2>Request New Account</h2>
+	            </div>
+
+	            <button
+	                type="button"
+	                class="modal-close-button"
+	                onclick="closeRequestAccountModal()">
+	                ×
+	            </button>
+
+	        </div>
+
+
+	        <!-- BODY -->
+
+	        <div class="account-modal-body">
+
+	            <p class="request-description">
+	                Select the account requirements and provide any
+	                additional details needed for the request.
+	            </p>
+
+
+	            <!-- ACCOUNT REQUIREMENTS -->
+
+	            <section class="details-section request-section">
+
+	                <h3>Account Requirements</h3>
+
+	                <div class="request-form-grid">
+
+
+	                    <!-- BRAND -->
+
+	                    <div class="request-field">
+
+	                        <label for="requestBrand">
+	                            Brand
+	                        </label>
+
+	                        <select id="requestBrand">
+								<option value="" selected disabled hidden>
+								    Select Brand
+								</option>
+
+	                            <option value="Bell">
+	                                Bell
+	                            </option>
+
+	                            <option value="Virgin Plus">
+	                                Virgin Plus
+	                            </option>
+
+	                            <option value="Lucky Mobile">
+	                                Lucky Mobile
+	                            </option>
+	                        </select>
+
+	                    </div>
+
+
+	                    <!-- ACCOUNT STATE -->
+
+	                    <div class="request-field">
+
+	                        <label for="requestAccountState">
+	                            Account State
+	                        </label>
+
+	                        <select id="requestAccountState">
+								<option value="" selected disabled hidden>
+								    Select State
+								</option>
+
+	                            <option value="ACTIVE">
+	                                Active
+	                            </option>
+
+	                            <option value="SUSPENDED">
+	                                Suspended
+	                            </option>
+	                        </select>
+
+	                    </div>
+
+
+	                    <!-- CUSTOMER TYPE -->
+
+	                    <div class="request-field">
+
+	                        <label for="requestCustomerType">
+	                            Customer Type
+	                        </label>
+
+	                        <select id="requestCustomerType">
+
+								<option value="" selected disabled hidden>
+								    Select Customer Type
+								</option>
+
+	                            <option value="Consumer Personal">
+	                                Consumer Personal
+	                            </option>
+
+	                            <option value="Small Business">
+	                                Small Business
+	                            </option>
+
+	                            <option value="Personal Prepaid">
+	                                Personal Prepaid
+	                            </option>
+
+	                            <option value="Corporate-EPP">
+	                                Corporate-EPP
+	                            </option>
+
+	                        </select>
+
+	                    </div>
+
+
+	                    <!-- PROVINCE -->
+
+	                    <div class="request-field">
+
+	                        <label for="requestProvince">
+	                            Province
+	                        </label>
+
+	                        <select id="requestProvince">
+
+								<option value="" selected disabled hidden>
+								    Select Province
+								</option>
+
+	                            <option value="QUEBEC">
+	                                QUEBEC
+	                            </option>
+
+	                            <option value="ONTARIO">
+	                                ONTARIO
+	                            </option>
+
+	                            <option value="MANITOBA">
+	                                MANITOBA
+	                            </option>
+
+	                            <option value="BRITISH COLUMBIA">
+	                                BRITISH COLUMBIA
+	                            </option>
+
+	                            <option value="NEW BRUNSWICK">
+	                                NEW BRUNSWICK
+	                            </option>
+
+	                            <option value="SASKATCHEWAN">
+	                                SASKATCHEWAN
+	                            </option>
+
+	                        </select>
+
+	                    </div>
+						<!-- ACCOUNT TYPE -->
+
+						<div class="request-field">
+
+						    <label for="requestAccountType">
+						        Account Type
+						    </label>
+
+						    <select id="requestAccountType">
+
+								<option value="" selected disabled hidden>
+								    Select Account Type
+								</option>
+
+						        <option value="OMF">
+						            OMF
+						        </option>
+
+						        <option value="ACUT">
+						            ACUT
+						        </option>
+
+						        <option value="CLP">
+						            CLP
+						        </option>
+
+						        <option value="CRP">
+						            CRP
+						        </option>
+
+						        <option value="AUL">
+						            AUL
+						        </option>
+
+						    </select>
+
+						</div>
+	                </div>
+
+	            </section>
+
+
+	            <!-- SERVICES -->
+
+	            <section class="details-section request-section">
+
+	                <h3>Required Services</h3>
+
+	                <div class="request-services">
+
+	                    <label class="request-service-option">
+
+	                        <input
+	                            type="radio"
+	                            name="requestServices"
+	                            value="Internet">
+
+	                        <span>
+	                            Internet
+	                        </span>
+
+	                    </label>
+
+
+	                    <label class="request-service-option">
+
+	                        <input
+	                            type="radio"
+	                            name="requestServices"
+	                            value="Mobility">
+
+	                        <span>
+	                            Mobility
+	                        </span>
+
+	                    </label>
+
+
+	                    <label class="request-service-option">
+
+	                        <input
+	                            type="radio"
+	                            name="requestServices"
+	                            value="Internet + Mobility">
+
+	                        <span>
+	                            Internet + Mobility
+	                        </span>
+
+	                    </label>
+
+
+	                    <label class="request-service-option">
+
+	                        <input
+	                            type="radio"
+	                            name="requestServices"
+	                            value="Internet + TV">
+
+	                        <span>
+	                            Internet + TV
+	                        </span>
+
+	                    </label>
+
+
+	                    <label class="request-service-option">
+
+	                        <input
+	                            type="radio"
+	                            name="requestServices"
+	                            value="Internet + Residential Phone">
+
+	                        <span>
+	                            Internet + Residential Phone
+	                        </span>
+
+	                    </label>
+
+	                </div>
+
+	            </section>
+
+
+	            <!-- ADDITIONAL DETAILS -->
+
+	            <section class="details-section request-section">
+
+	                <h3>Additional Details</h3>
+
+	                <div class="request-field request-field-full">
+
+	                    <label for="requestComments">
+	                        Tell us more about the account you need
+	                    </label>
+
+	                    <textarea
+	                        id="requestComments"
+	                        rows="5"
+	                        maxlength="1000"
+	                        placeholder="Example: I need this account for Internet suspension testing. Please include an active mobility line and FTTH Internet if possible.">
+	                    </textarea>
+
+	                    <div class="request-comment-helper">
+	                        Add any test scenario, configuration, platform,
+	                        product or special requirement.
+	                    </div>
+
+	                </div>
+
+	            </section>
+
+	        </div>
+
+
+	        <!-- FOOTER -->
+
+	        <div class="account-modal-footer">
+
+	            <button
+	                type="button"
+	                class="modal-close-secondary"
+	                onclick="closeRequestAccountModal()">
+
+	                Cancel
+
+	            </button>
+
+	            <button
+	                type="button"
+	                id="submitAccountRequestButton"
+	                class="request-submit-button"
+	                onclick="submitAccountRequest()">
+
+	                Submit Request
+
+	            </button>
+
+	        </div>
+
+	    </div>
+
+	</div>
+	
 <!-- ================= ACCOUNT DETAILS MODAL ================= -->
 
 <div id="accountDetailsModal"

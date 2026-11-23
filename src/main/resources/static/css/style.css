@@ -120,8 +120,8 @@ body {
 }
 
 .sidebar-logo {
-    width: 45px;
-    height: 45px;
+    width: 46px;
+    height: 46px;
 
     flex-shrink: 0;
 
@@ -129,23 +129,26 @@ body {
     align-items: center;
     justify-content: center;
 
+    padding: 5px;
+
+    background: #ffffff;
+
     border-radius: 12px;
 
-    background:
-        linear-gradient(
-            135deg,
-            #25a4ff,
-            #1262df
-        );
-
-    color: #ffffff;
-
-    font-size: 14px;
-    font-weight: 800;
-
     box-shadow:
-        0 8px 20px
-        rgba(9, 111, 224, 0.28);
+        0 7px 18px
+        rgba(0, 87, 190, 0.28);
+
+    overflow: hidden;
+}
+
+.sidebar-logo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
 }
 
 .sidebar-brand h2 {
@@ -342,8 +345,8 @@ body {
 }
 
 .header-icon {
-    width: 58px;
-    height: 58px;
+    width: 64px;
+    height: 64px;
 
     flex-shrink: 0;
 
@@ -351,24 +354,40 @@ body {
     align-items: center;
     justify-content: center;
 
-    border-radius: 50%;
+    padding: 7px;
 
-    background:
-        linear-gradient(
-            135deg,
-            #2996ff,
-            #075cdd
-        );
+    background: #ffffff;
 
-    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.65);
 
-    font-size: 16px;
-    font-weight: 800;
+    border-radius: 18px;
+
+    overflow: hidden;
 
     box-shadow:
         0 9px 25px
-        rgba(0, 88, 220, 0.32);
+        rgba(0, 88, 220, 0.25);
 }
+
+.header-icon img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+}
+body.light-mode .sidebar-logo,
+body.light-mode .header-icon {
+    background: #ffffff;
+
+    border-color: #d4e0ee;
+
+    box-shadow:
+        0 7px 18px
+        rgba(39, 84, 137, 0.14);
+}
+
 
 .new-top-bar .page-heading h1 {
     margin: 0 0 7px;
@@ -1107,7 +1126,311 @@ tr.selected-account td {
     background: #0b1c30;
 }
 
+/* =====================================================
+   REQUEST NEW ACCOUNT MODAL
+   ===================================================== */
 
+.request-modal-content {
+    width: min(880px, 100%);
+}
+
+
+.request-description {
+    margin: 0 0 22px;
+
+    color: #9db3d0;
+
+    font-size: 13px;
+
+    line-height: 1.55;
+}
+
+
+.request-section {
+    margin-top: 22px;
+}
+
+
+.request-section h3 {
+    margin-bottom: 12px;
+}
+
+
+/* FORM GRID */
+
+.request-form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+
+.request-field {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+
+.request-field label {
+    color: #b4c9e2;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+.request-field select,
+.request-field textarea {
+    width: 100%;
+
+    background: #0c1c30;
+    color: #ffffff;
+
+    border: 1px solid #405672;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+}
+
+
+.request-field select {
+    height: 42px;
+
+    padding: 0 11px;
+
+    background: #0c1c30;
+    color: #ffffff;
+
+    border: 1px solid #2f7ff5;
+    border-radius: 7px;
+
+    outline: none;
+
+    box-shadow:
+        0 0 0 1px rgba(47, 127, 245, 0.15);
+
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.request-field select option {
+    background: #0c1c30;
+    color: #ffffff;
+}
+
+
+.request-field textarea {
+    min-height: 125px;
+
+    padding: 12px;
+
+    resize: vertical;
+
+    line-height: 1.5;
+}
+
+
+.request-field select:focus,
+.request-field textarea:focus {
+    border: none;
+
+    box-shadow:
+        inset 0 0 0 1px #2f7ff5,
+        0 0 0 3px rgba(47, 127, 245, 0.12);
+}
+
+
+.request-field-full {
+    width: 100%;
+}
+
+
+.request-comment-helper {
+    color: #7690ad;
+
+    font-size: 11px;
+
+    line-height: 1.4;
+}
+
+
+/* =====================================================
+   REQUEST SERVICES
+   ===================================================== */
+
+.request-services {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+
+.request-service-option {
+
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 10px 12px;
+
+    background: #0c1c30;
+
+    color: #dbe8f6;
+
+    border:
+        1px solid #405672;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease;
+}
+
+
+.request-service-option:hover {
+
+    background: #142d48;
+
+    border-color: #5580ab;
+}
+
+
+.request-service-option input {
+
+    width: 16px;
+    height: 16px;
+
+    accent-color: #2f7ff5;
+}
+
+
+.request-service-option span {
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* SUBMIT BUTTON */
+
+.request-submit-button {
+
+    background:
+        linear-gradient(
+            135deg,
+            #1686ff,
+            #1264df
+        );
+
+    color: #ffffff;
+
+    box-shadow:
+        0 5px 14px
+        rgba(0, 91, 218, 0.20);
+}
+
+
+.request-submit-button:hover {
+
+    background:
+        linear-gradient(
+            135deg,
+            #2996ff,
+            #176fe7
+        );
+}
+
+/* =====================================================
+   REQUEST MODAL - LIGHT MODE
+   ===================================================== */
+
+body.light-mode
+.request-description {
+
+    color: #526780;
+}
+
+
+body.light-mode
+.request-field label {
+
+    color: #415c7c;
+}
+
+
+body.light-mode .request-field select,
+body.light-mode .request-field textarea {
+    background: #ffffff;
+    color: #172b45;
+
+    border: none;
+
+    box-shadow:
+        inset 0 0 0 1px rgba(120, 145, 175, 0.30);
+}
+
+body.light-mode .request-field select:focus,
+body.light-mode .request-field textarea:focus {
+    box-shadow:
+        inset 0 0 0 1px #1769e0,
+        0 0 0 3px rgba(23, 105, 224, 0.10);
+}
+
+
+body.light-mode
+.request-field select option {
+
+    background: #ffffff;
+
+    color: #172b45;
+}
+
+
+body.light-mode
+.request-comment-helper {
+
+    color: #657c98;
+}
+
+
+body.light-mode
+.request-service-option {
+
+    background: #f8fafc;
+
+    color: #183353;
+
+    border-color: #d3deea;
+}
+
+
+body.light-mode
+.request-service-option:hover {
+
+    background: #edf5ff;
+
+    border-color: #91b6e6;
+}
 /* =====================================================
    ACCOUNT DETAILS MODAL
    ===================================================== */
@@ -2083,8 +2406,97 @@ body.light-mode
         grid-template-columns:
             repeat(3, minmax(0, 1fr));
     }
+	.sidebar-request-button span:last-child {
+	    display: none;
+	}
+
+	.sidebar-request-button {
+	    justify-content: center;
+
+	    padding-left: 0;
+	    padding-right: 0;
+	}
+
+	.request-account-icon {
+	    margin: 0;
+	}
+}
+/* =====================================================
+   REQUEST NEW ACCOUNT BUTTON
+   ===================================================== */
+
+.sidebar-request-button {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 12px;
+    padding: 12px 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #1987ff,
+            #1264df
+        );
+
+    color: #ffffff;
+
+    border: 1px solid #3496ff;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 16px rgba(0, 91, 218, 0.22);
+
+    transition:
+        background 0.18s ease,
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
 }
 
+.sidebar-request-button:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #2996ff,
+            #1974ee
+        );
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 8px 20px rgba(0, 91, 218, 0.30);
+}
+
+.sidebar-request-button:active {
+    transform: translateY(0);
+}
+
+.request-account-icon {
+    width: 24px;
+    height: 24px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.16);
+
+    border-radius: 6px;
+
+    font-size: 18px;
+    font-weight: 700;
+}
 
 @media (max-width: 760px) {
 
@@ -2175,5 +2587,17 @@ body.light-mode
 
     .account-modal-footer button {
         width: 100%;
+    }
+}
+
+/* =====================================================
+   REQUEST NEW ACCOUNT - RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 650px) {
+
+    .request-form-grid,
+    .request-services {
+        grid-template-columns: 1fr;
     }
 }
