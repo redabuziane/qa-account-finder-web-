@@ -1517,6 +1517,806 @@ body.light-mode
     }
 }
 
+/* =====================================================
+   REPORT A CHANGE
+   ===================================================== */
+   .report-change-modal-content {
+       width: min(880px, 100%);
+   }
+   
+   .report-change-modal-content
+   .request-field input {
+       width: 100%;
+       height: 42px;
+
+       padding: 0 12px;
+
+       background: #0c1c30;
+       color: #ffffff;
+
+       border: 1px solid #2f7ff5;
+       border-radius: 7px;
+
+       font-family: inherit;
+       font-size: 13px;
+
+       outline: none;
+
+       box-shadow:
+           0 0 0 1px rgba(47, 127, 245, 0.10);
+
+       transition:
+           border-color 0.18s ease,
+           box-shadow 0.18s ease,
+           background-color 0.18s ease;
+   }
+
+
+   .report-change-modal-content
+   .request-field input:focus {
+       background: #0d2138;
+
+       border-color: #4291ff;
+
+       box-shadow:
+           0 0 0 2px
+           rgba(47, 127, 245, 0.20);
+   }
+
+
+   .report-change-modal-content
+   .request-field input::placeholder {
+       color: #7189a5;
+       opacity: 1;
+   }
+   
+   
+      /* Account Number + MDN spacing */
+   .report-change-modal-content
+   .request-form-grid {
+       margin-top: 12px;
+       gap: 16px 14px;
+   }
+
+.required-marker {
+    color: #ff7474;
+
+    margin-left: 3px;
+}
+
+
+.optional-label {
+    color: #7690ad;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    margin-left: 3px;
+}
+/* REPORT A CHANGE - LIGHT MODE */
+
+body.light-mode
+.report-change-modal-content
+.request-field input {
+    background: #ffffff;
+    color: #172b45;
+    border-color: #bdcada;
+}
+
+
+body.light-mode
+.report-change-modal-content
+.request-field input:focus {
+
+    border-color: #1769e0;
+
+    box-shadow:
+        0 0 0 2px
+        rgba(23, 105, 224, 0.12);
+}
+
+
+body.light-mode
+.report-change-modal-content
+.request-field input::placeholder {
+
+    color: #71839a;
+}
+
+
+body.light-mode .optional-label {
+
+    color: #657c98;
+}
+
+
+/* =====================================================
+   ABOUT MODAL
+   ===================================================== */
+
+.about-modal-content {
+    width: min(720px, 100%);
+}
+
+
+/* PRODUCT HEADER */
+
+.about-product {
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #192f4b,
+            #132740
+        );
+
+    border:
+        1px solid #385572;
+
+    border-radius: 10px;
+}
+
+
+.about-logo {
+    width: 72px;
+    height: 72px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px;
+
+    background: #ffffff;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 20px
+        rgba(0, 84, 190, 0.20);
+}
+
+
+.about-logo img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: contain;
+}
+
+
+.about-product-text {
+    min-width: 0;
+}
+
+
+.about-product-text h2 {
+    margin: 0 0 3px;
+
+    color: #ffffff;
+
+    font-size: 22px;
+}
+
+
+.about-subtitle {
+    margin: 0 0 9px;
+
+    color: #69a6ff;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+.about-description {
+    max-width: 520px;
+
+    margin: 0;
+
+    color: #9db3d0;
+
+    font-size: 13px;
+
+    line-height: 1.55;
+}
+
+
+/* =====================================================
+   ABOUT SECTIONS
+   ===================================================== */
+
+.about-section {
+    margin-top: 22px;
+}
+
+
+.about-section h3 {
+    margin: 0 0 11px;
+
+    color: #b8cbe3;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.04em;
+}
+
+
+/* =====================================================
+   FEATURES
+   ===================================================== */
+
+.about-feature-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 9px;
+}
+
+
+.about-feature {
+    min-height: 44px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 10px 12px;
+
+    background: #0c1c30;
+
+    border:
+        1px solid #304b69;
+
+    border-radius: 7px;
+
+    color: #dbe8f6;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+.about-check {
+    width: 22px;
+    height: 22px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        rgba(22, 166, 87, 0.15);
+
+    color: #55dd91;
+
+    border-radius: 50%;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+/* =====================================================
+   BRANDS
+   ===================================================== */
+
+.about-brands {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 9px;
+}
+
+
+.about-brand-badge {
+    padding: 8px 14px;
+
+    background:
+        rgba(47, 127, 245, 0.12);
+
+    color: #77aeff;
+
+    border:
+        1px solid
+        rgba(62, 139, 255, 0.35);
+
+    border-radius: 999px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   APPLICATION INFORMATION
+   ===================================================== */
+
+.about-info-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+
+.about-info-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 14px;
+
+    padding: 12px 14px;
+
+    background: #0c1c30;
+
+    border:
+        1px solid #304b69;
+
+    border-radius: 7px;
+}
+
+
+.about-info-label {
+    color: #829cbb;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+}
+
+
+.about-info-value {
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-align: right;
+}
+
+
+/* =====================================================
+   MOTTO
+   ===================================================== */
+
+.about-motto {
+    margin-top: 22px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 13px 15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(22, 105, 224, 0.14),
+            rgba(22, 105, 224, 0.06)
+        );
+
+    border:
+        1px solid
+        rgba(59, 135, 241, 0.25);
+
+    border-radius: 8px;
+}
+
+
+.about-motto-check {
+    width: 30px;
+    height: 30px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #1769e0;
+
+    color: #ffffff;
+
+    border-radius: 8px;
+
+    font-weight: 800;
+}
+
+
+.about-motto div {
+    display: flex;
+    flex-direction: column;
+
+    gap: 2px;
+}
+
+
+.about-motto strong {
+    color: #ffffff;
+
+    font-size: 12px;
+}
+
+
+.about-motto span:not(
+    .about-motto-check
+) {
+    color: #91a8c0;
+
+    font-size: 11px;
+}
+
+.about-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.about-footer-motto {
+    color: #91a8c0;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =====================================================
+   ABOUT - ORGANIZATION LOGOS
+   ===================================================== */
+
+   /* =====================================================
+      ABOUT SIGNATURE
+      ===================================================== */
+
+   .about-signature {
+
+       display: flex;
+       align-items: center;
+       justify-content: center;
+
+       gap: 18px;
+
+       margin-top: 20px;
+       margin-bottom: 18px;
+   }
+
+   .about-signature-logo {
+
+       display: block;
+
+       object-fit: contain;
+
+       filter: none;
+   }
+
+   .bell-logo {
+       height: 32px;
+   }
+
+   .cnexia-logo {
+       height: 58px;
+   }
+
+   .about-signature-divider {
+
+       color: #6f89a9;
+
+       font-size: 22px;
+       font-weight: 700;
+   }
+   .about-footer {
+       display: flex;
+       align-items: center;
+
+       width: 100%;
+   }
+
+   .about-footer-motto {
+       color: #91a8c0;
+
+       font-size: 13px;
+       font-weight: 600;
+
+       text-align: left;
+
+       flex: 1;
+   }
+
+   .about-footer .modal-close-secondary {
+       margin-left: auto;
+   }
+
+/* =====================================================
+   HELP & SUPPORT MODAL
+   ===================================================== */
+
+.help-modal-content {
+    width: min(760px, 100%);
+}
+
+.help-description {
+    margin: 0 0 22px;
+
+    color: #9db3d0;
+
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.help-section {
+    margin-top: 22px;
+}
+
+.help-section h3 {
+    margin: 0 0 11px;
+
+    color: #b8cbe3;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+
+/* CONTACTS */
+
+.support-contact-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+}
+
+.support-contact-card {
+    display: grid;
+
+    grid-template-columns:
+        auto minmax(0, 1fr) auto;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px 14px;
+
+    background: #0c1c30;
+
+    border: 1px solid #304b69;
+    border-radius: 8px;
+}
+
+.support-contact-avatar {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #1769e0;
+
+    color: #ffffff;
+
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.support-contact-info {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.support-contact-info strong {
+    color: #ffffff;
+
+    font-size: 13px;
+}
+
+.support-contact-info span {
+    color: #91a8c0;
+
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* EMAIL BUTTON */
+
+.support-email-button {
+    padding: 8px 14px;
+
+    background: #1769e0;
+
+    color: #ffffff;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition:
+        background-color 0.18s ease,
+        transform 0.18s ease;
+}
+
+.support-email-button:hover {
+    background: #2680f5;
+
+    transform: translateY(-1px);
+}
+
+
+/* SUPPORT INFORMATION */
+
+.help-information-box {
+    padding: 14px 16px;
+
+    background: #0c1c30;
+
+    border: 1px solid #304b69;
+    border-radius: 8px;
+
+    color: #dbe8f6;
+}
+
+.help-information-box p {
+    margin: 0 0 9px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.help-information-box ul {
+    margin: 0;
+
+    padding-left: 20px;
+
+    color: #9db3d0;
+
+    font-size: 12px;
+
+    line-height: 1.75;
+}
+
+
+/* QUICK GUIDANCE */
+
+.help-guidance-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+.help-guidance-card {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    padding: 13px 14px;
+
+    background:
+        rgba(23, 105, 224, 0.09);
+
+    border:
+        1px solid
+        rgba(68, 138, 234, 0.28);
+
+    border-radius: 8px;
+}
+
+.help-guidance-card strong {
+    color: #ffffff;
+
+    font-size: 12px;
+}
+
+.help-guidance-card span {
+    color: #91a8c0;
+
+    font-size: 11px;
+
+    line-height: 1.45;
+}
+
+/* =====================================================
+   HELP & SUPPORT - LIGHT MODE
+   ===================================================== */
+
+body.light-mode
+.help-description {
+    color: #526780;
+}
+
+body.light-mode
+.help-section h3 {
+    color: #415c7c;
+}
+
+body.light-mode
+.support-contact-card,
+body.light-mode
+.help-information-box {
+    background: #f8fafc;
+
+    border-color: #d3deea;
+}
+
+body.light-mode
+.support-contact-info strong {
+    color: #172b45;
+}
+
+body.light-mode
+.support-contact-info span {
+    color: #607994;
+}
+
+body.light-mode
+.help-information-box {
+    color: #183353;
+}
+
+body.light-mode
+.help-information-box ul {
+    color: #607994;
+}
+
+body.light-mode
+.help-guidance-card {
+    background: #edf5ff;
+
+    border-color: #c7dcf5;
+}
+
+body.light-mode
+.help-guidance-card strong {
+    color: #172b45;
+}
+
+body.light-mode
+.help-guidance-card span {
+    color: #607994;
+}
 
 /* Modal header */
 
@@ -1856,6 +2656,15 @@ body.light-mode
     border-top:
         1px solid #344964;
 }
+
+.about-footer {
+    background: transparent !important;
+
+    border-top: 1px solid rgba(255,255,255,0.08);
+
+    padding-top: 18px;
+}
+
 
 .modal-copy-button {
     background: #2f6df6;
@@ -2335,6 +3144,123 @@ body.light-mode
 
 
 /* =====================================================
+   ABOUT MODAL - LIGHT MODE
+   ===================================================== */
+
+body.light-mode
+.about-product {
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #f5f9ff
+        );
+
+    border-color: #cfdded;
+}
+
+
+body.light-mode
+.about-product-text h2 {
+    color: #14243a;
+}
+
+
+body.light-mode
+.about-subtitle {
+    color: #1769e0;
+}
+
+
+body.light-mode
+.about-description {
+    color: #526780;
+}
+
+
+body.light-mode
+.about-section h3 {
+    color: #415c7c;
+}
+
+
+body.light-mode
+.about-feature,
+body.light-mode
+.about-info-item {
+    background: #f8fafc;
+
+    border-color: #d3deea;
+
+    color: #183353;
+}
+
+
+body.light-mode
+.about-info-label {
+    color: #607994;
+}
+
+
+body.light-mode
+.about-info-value {
+    color: #172b45;
+}
+
+
+body.light-mode
+.about-brand-badge {
+    background: #edf5ff;
+
+    color: #0f5fc9;
+
+    border-color: #b9d5f7;
+}
+
+
+body.light-mode
+.about-motto {
+    background:
+        linear-gradient(
+            135deg,
+            #edf5ff,
+            #f8fbff
+        );
+
+    border-color: #c7dcf5;
+}
+
+
+body.light-mode
+.about-motto strong {
+    color: #14243a;
+}
+
+
+body.light-mode
+.about-motto span:not(
+    .about-motto-check
+) {
+    color: #607994;
+}
+body.light-mode .about-footer-motto {
+    color: #607994;
+}
+
+
+/* =====================================================
+light mode signature
+===================================================== */
+
+body.light-mode .about-signature-divider {
+    color: #8093ad;
+}
+
+body.light-mode .about-footer-motto {
+    color: #607994;
+}
+
+/* =====================================================
    RESPONSIVE
    ===================================================== */
 
@@ -2599,5 +3525,45 @@ body.light-mode
     .request-form-grid,
     .request-services {
         grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================
+   ABOUT MODAL - MOBILE
+   ===================================================== */
+
+@media (max-width: 650px) {
+
+    .about-product {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .about-feature-grid,
+    .about-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-logo {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .help-guidance-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .support-contact-card {
+        grid-template-columns:
+            auto minmax(0, 1fr);
+    }
+
+    .support-email-button {
+        grid-column: 1 / -1;
+
+        text-align: center;
     }
 }

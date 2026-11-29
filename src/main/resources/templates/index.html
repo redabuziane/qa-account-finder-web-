@@ -55,14 +55,14 @@
 
 	        </button>
 
-	        <button type="button"
-	                class="sidebar-link sidebar-disabled"
-	                disabled>
+			<button type="button"
+			        id="reportChangeButton"
+			        class="sidebar-link">
 
-	            <span class="sidebar-icon">＋</span>
-	            <span>Add Account</span>
+			    <span class="sidebar-icon">✎</span>
+			    <span>Report a Change</span>
 
-	        </button>
+			</button>
 			<button type="button"
 			        id="requestAccountButton"
 			        class="sidebar-request-button">
@@ -78,23 +78,23 @@
 
 	    <nav class="sidebar-nav sidebar-secondary">
 
-	        <button type="button"
-	                class="sidebar-link sidebar-disabled"
-	                disabled>
+			<button type="button"
+			        id="helpSupportButton"
+			        class="sidebar-link">
 
-	            <span class="sidebar-icon">?</span>
-	            <span>Help &amp; Support</span>
+			    <span class="sidebar-icon">?</span>
+			    <span>Help &amp; Support</span>
 
-	        </button>
+			</button>
 
-	        <button type="button"
-	                class="sidebar-link sidebar-disabled"
-	                disabled>
+			<button type="button"
+			        id="aboutButton"
+			        class="sidebar-link">
 
-	            <span class="sidebar-icon">ⓘ</span>
-	            <span>About</span>
+			    <span class="sidebar-icon">ⓘ</span>
+			    <span>About</span>
 
-	        </button>
+			</button>
 
 	    </nav>
 
@@ -400,8 +400,163 @@
 	</div>
 	<!-- End app-layout -->
 
-	<script src="/js/app.js"></script>
 	
+	<!-- =====================================================
+	     REPORT A CHANGE MODAL
+	     ===================================================== -->
+
+	<div id="reportChangeModal"
+	     class="account-modal"
+	     aria-hidden="true">
+
+	    <div class="account-modal-overlay"
+	         onclick="closeReportChangeModal()">
+	    </div>
+
+	    <div class="account-modal-content report-change-modal-content">
+
+	        <!-- HEADER -->
+
+	        <div class="account-modal-header">
+
+	            <div>
+	                <p class="modal-eyebrow">
+	                    ACCOUNT CHANGE REPORT
+	                </p>
+
+	                <h2>Report a Change</h2>
+	            </div>
+
+	            <button
+	                type="button"
+	                class="modal-close-button"
+	                onclick="closeReportChangeModal()">
+	                ×
+	            </button>
+
+	        </div>
+
+
+	        <!-- BODY -->
+
+	        <div class="account-modal-body">
+
+	            <p class="request-description">
+	                Report changes made to a QA account so the
+	                account information can be reviewed and updated.
+	            </p>
+
+
+	            <section class="details-section request-section">
+
+	                <h3>Account Information</h3>
+
+	                <div class="request-form-grid">
+
+
+	                    <!-- ACCOUNT NUMBER -->
+
+	                    <div class="request-field">
+
+	                        <label for="reportAccountNumber">
+
+	                            Account Number
+	                            <span class="required-marker">*</span>
+
+	                        </label>
+
+	                        <input
+	                            type="text"
+	                            id="reportAccountNumber"
+	                            placeholder="Enter account number">
+
+	                    </div>
+
+	                    <!-- MDN -->
+
+	                    <div class="request-field">
+
+	                        <label for="reportMdn">
+
+	                            MDN
+	                            <span class="optional-label">
+	                                (Optional)
+	                            </span>
+
+	                        </label>
+
+	                        <input
+	                            type="text"
+	                            id="reportMdn"
+	                            placeholder="Enter MDN if available">
+
+	                    </div>
+
+	                </div>
+
+	            </section>
+
+
+	            <!-- CHANGE DETAILS -->
+
+	            <section class="details-section request-section">
+
+	                <h3>Change Details</h3>
+
+	                <div class="request-field request-field-full">
+
+	                    <label for="reportChangeDetails">
+	                        What was changed?
+	                        <span class="required-marker">*</span>
+	                    </label>
+
+	                    <textarea
+	                        id="reportChangeDetails"
+	                        rows="5"
+	                        maxlength="1500"
+	                        placeholder="Describe the changes made to the account. For example: Internet speed changed from 500 Mbps to 1.5 Gbps, modem changed, mobility plan updated, account status changed, or services added/removed."></textarea>
+
+	                    <div class="request-comment-helper">
+	                        Include the previous value and new value when possible.
+	                    </div>
+
+	                </div>
+
+	            </section>
+
+	        </div>
+			<!-- FOOTER -->
+
+			        <div class="account-modal-footer">
+
+			            <button
+			                type="button"
+			                class="modal-close-secondary"
+			                onclick="closeReportChangeModal()">
+
+			                Cancel
+
+			            </button>
+
+			            <button
+			                type="button"
+			                id="submitChangeReportButton"
+			                class="request-submit-button"
+			                onclick="submitChangeReport()">
+
+			                Submit Report
+
+			            </button>
+
+			        </div>
+
+			    </div>
+
+			</div>
+			
+			
+			
+			
 	<!-- =====================================================
 	     REQUEST NEW ACCOUNT MODAL
 	     ===================================================== -->
@@ -723,12 +878,11 @@
 	                        Tell us more about the account you need
 	                    </label>
 
-	                    <textarea
-	                        id="requestComments"
-	                        rows="5"
-	                        maxlength="500"
-	                        placeholder="Example: I need this account for Internet suspension testing. Please include an active mobility line and FTTH Internet if possible.">
-	                    </textarea>
+						<textarea
+						id="requestComments"
+						rows="5"
+						maxlength="500"
+						placeholder="Example: I need this account for Internet suspension testing. Please include an active mobility line and FTTH Internet if possible."></textarea>
 
 	                    <div class="request-comment-helper">
 	                        Add any test scenario, configuration, platform,
@@ -762,6 +916,557 @@
 	                onclick="submitAccountRequest()">
 
 	                Submit Request
+
+	            </button>
+
+	        </div>
+
+	    </div>
+
+	</div>
+	
+	<!-- =====================================================
+	     ABOUT MODAL
+	     ===================================================== -->
+
+	<div id="aboutModal"
+	     class="account-modal"
+	     aria-hidden="true">
+
+	    <div class="account-modal-overlay"
+	         onclick="closeAboutModal()">
+	    </div>
+
+	    <div class="account-modal-content about-modal-content">
+
+
+	        <!-- HEADER -->
+
+	        <div class="account-modal-header">
+
+	            <div>
+
+	                <p class="modal-eyebrow">
+	                    ABOUT TEST DATA HUB
+	                </p>
+
+	                <h2>
+	                    Test Data Hub
+	                </h2>
+
+	            </div>
+
+	            <button
+	                type="button"
+	                class="modal-close-button"
+	                onclick="closeAboutModal()"
+	                aria-label="Close About">
+
+	                ×
+
+	            </button>
+
+	        </div>
+
+
+	        <!-- BODY -->
+
+	        <div class="account-modal-body">
+
+
+	            <!-- PRODUCT -->
+
+	            <div class="about-product">
+
+	                <div class="about-logo">
+
+	                    <img
+	                        src="/images/logo.png"
+	                        alt="Test Data Hub logo">
+
+	                </div>
+
+	                <div class="about-product-text">
+
+	                    <h2>
+	                        Test Data Hub
+	                    </h2>
+
+	                    <p class="about-subtitle">
+	                        QA Account Management
+	                    </p>
+
+	                    <p class="about-description">
+	                        A centralized workspace for QA teams
+	                        to find, review, reserve and manage
+	                        test accounts for testing scenarios.
+	                    </p>
+
+	                </div>
+
+	            </div>
+
+
+	            <!-- FEATURES -->
+
+	            <section class="about-section">
+
+	                <h3>
+	                    Features
+	                </h3>
+
+	                <div class="about-feature-grid">
+
+
+	                    <div class="about-feature">
+
+	                        <span class="about-check">
+	                            ✓
+	                        </span>
+
+	                        <span>
+	                            Find QA Accounts
+	                        </span>
+
+	                    </div>
+
+
+	                    <div class="about-feature">
+
+	                        <span class="about-check">
+	                            ✓
+	                        </span>
+
+	                        <span>
+	                            Filter by Brand and Requirements
+	                        </span>
+
+	                    </div>
+
+
+	                    <div class="about-feature">
+
+	                        <span class="about-check">
+	                            ✓
+	                        </span>
+
+	                        <span>
+	                            View Account Details
+	                        </span>
+
+	                    </div>
+
+
+	                    <div class="about-feature">
+
+	                        <span class="about-check">
+	                            ✓
+	                        </span>
+
+	                        <span>
+	                            Reserve and Release Accounts
+	                        </span>
+
+	                    </div>
+
+
+	                    <div class="about-feature">
+
+	                        <span class="about-check">
+	                            ✓
+	                        </span>
+
+	                        <span>
+	                            Request New Accounts
+	                        </span>
+
+	                    </div>
+
+
+	                    <div class="about-feature">
+
+	                        <span class="about-check">
+	                            ✓
+	                        </span>
+
+	                        <span>
+	                            Report Account Changes
+	                        </span>
+
+	                    </div>
+
+	                </div>
+
+	            </section>
+
+
+	            <!-- SUPPORTED BRANDS -->
+
+	            <section class="about-section">
+
+	                <h3>
+	                    Supported Brands
+	                </h3>
+
+	                <div class="about-brands">
+
+	                    <span class="about-brand-badge">
+	                        Bell
+	                    </span>
+
+	                    <span class="about-brand-badge">
+	                        Virgin Plus
+	                    </span>
+
+	                    <span class="about-brand-badge">
+	                        Lucky Mobile
+	                    </span>
+
+	                </div>
+
+	            </section>
+			
+	            <!-- APPLICATION INFO -->
+
+	            <section class="about-section">
+
+	                <h3>
+	                    Application Information
+	                </h3>
+
+	                <div class="about-info-grid">
+
+	                    <div class="about-info-item">
+
+	                        <span class="about-info-label">
+	                            Version
+	                        </span>
+
+	                        <span class="about-info-value">
+	                            Development Build
+	                        </span>
+
+	                    </div>
+
+
+	                    <div class="about-info-item">
+
+	                        <span class="about-info-label">
+	                            Environment
+	                        </span>
+
+	                        <span class="about-info-value">
+	                            Internal QA Tool
+	                        </span>
+
+	                    </div>
+
+	                </div>
+
+	            </section>
+				<!-- ORGANIZATIONS -->
+				<!-- SIGNATURE -->
+
+				<div class="about-signature">
+
+				    <img
+				        src="/images/Bell logo.png"
+				        alt="Bell"
+				        class="about-signature-logo bell-logo">
+
+				    <span class="about-signature-divider">
+				        ×
+				    </span>
+
+				    <img
+				        src="/images/Cnexia logo.png"
+				        alt="Cnexia"
+				        class="about-signature-logo cnexia-logo">
+
+				</div>
+				
+				</div>
+
+
+	        <!-- FOOTER -->
+
+			<div class="account-modal-footer about-footer">
+
+			    <div class="about-footer-motto">
+
+			        Better Test Data.
+			        Better Quality.
+
+			    </div>
+
+			    <button
+			        type="button"
+			        class="modal-close-secondary"
+			        onclick="closeAboutModal()">
+
+			        Close
+
+			    </button>
+
+			</div>
+
+	    </div>
+
+	</div>
+	<!-- =====================================================
+	     HELP & SUPPORT MODAL
+	     ===================================================== -->
+
+	<div id="helpSupportModal"
+	     class="account-modal"
+	     aria-hidden="true">
+
+	    <div class="account-modal-overlay"
+	         onclick="closeHelpSupportModal()">
+	    </div>
+
+	    <div class="account-modal-content help-modal-content">
+
+	        <!-- HEADER -->
+
+	        <div class="account-modal-header">
+
+	            <div>
+
+	                <p class="modal-eyebrow">
+	                    QA SUPPORT
+	                </p>
+
+	                <h2>
+	                    Help &amp; Support
+	                </h2>
+
+	            </div>
+
+	            <button
+	                type="button"
+	                class="modal-close-button"
+	                onclick="closeHelpSupportModal()"
+	                aria-label="Close Help and Support">
+
+	                ×
+
+	            </button>
+
+	        </div>
+
+
+	        <!-- BODY -->
+
+	        <div class="account-modal-body">
+
+	            <p class="help-description">
+	                Need help with Test Data Hub or a QA account?
+	                Contact one of the support contacts below.
+	            </p>
+
+
+	            <!-- SUPPORT CONTACTS -->
+
+	            <section class="help-section">
+
+	                <h3>
+	                    Support Contacts
+	                </h3>
+
+	                <div class="support-contact-list">
+
+
+	                    <!-- REDA -->
+
+	                    <div class="support-contact-card">
+
+	                        <div class="support-contact-avatar">
+	                            RB
+	                        </div>
+
+	                        <div class="support-contact-info">
+
+	                            <strong>
+	                                Reda Bouziane
+	                            </strong>
+
+	                            <span>
+	                                reda.bouziane@bell.ca
+	                            </span>
+
+	                        </div>
+
+	                        <a
+	                            class="support-email-button"
+	                            href="mailto:reda.bouziane@bell.ca?subject=Test%20Data%20Hub%20-%20QA%20Support">
+
+	                            Email
+
+	                        </a>
+
+	                    </div>
+
+
+	                    <!-- ADAM -->
+
+	                    <div class="support-contact-card">
+
+	                        <div class="support-contact-avatar">
+	                            AM
+	                        </div>
+
+	                        <div class="support-contact-info">
+
+	                            <strong>
+	                                Adam Mahjoubi
+	                            </strong>
+
+	                            <span>
+	                                adam.mahjoubi@bell.ca
+	                            </span>
+
+	                        </div>
+
+	                        <a
+	                            class="support-email-button"
+	                            href="mailto:adam.mahjoubi@bell.ca?subject=Test%20Data%20Hub%20-%20QA%20Support">
+
+	                            Email
+
+	                        </a>
+
+	                    </div>
+
+
+	                    <!-- AMINE -->
+
+	                    <div class="support-contact-card">
+
+	                        <div class="support-contact-avatar">
+	                            AO
+	                        </div>
+
+	                        <div class="support-contact-info">
+
+	                            <strong>
+	                                Amine Ouachy
+	                            </strong>
+
+	                            <span>
+	                                amine.ouachy@bell.ca
+	                            </span>
+
+	                        </div>
+
+	                        <a
+	                            class="support-email-button"
+	                            href="mailto:amine.ouachy@bell.ca?subject=Test%20Data%20Hub%20-%20QA%20Support">
+
+	                            Email
+
+	                        </a>
+
+	                    </div>
+
+	                </div>
+
+	            </section>
+
+
+	            <!-- WHAT TO INCLUDE -->
+
+	            <section class="help-section">
+
+	                <h3>
+	                    When contacting support
+	                </h3>
+
+	                <div class="help-information-box">
+
+	                    <p>
+	                        To help troubleshoot the issue faster,
+	                        include:
+	                    </p>
+
+	                    <ul>
+	                        <li>
+	                            The account number or username, when applicable
+	                        </li>
+
+	                        <li>
+	                            The affected brand: Bell, Virgin Plus or Lucky Mobile
+	                        </li>
+
+	                        <li>
+	                            A short description of the issue
+	                        </li>
+
+	                        <li>
+	                            The steps that produced the issue
+	                        </li>
+
+	                        <li>
+	                            A screenshot of any error message, when available
+	                        </li>
+	                    </ul>
+
+	                </div>
+
+	            </section>
+
+
+	            <!-- QUICK GUIDANCE -->
+
+	            <section class="help-section">
+
+	                <h3>
+	                    Quick Guidance
+	                </h3>
+
+	                <div class="help-guidance-grid">
+
+	                    <div class="help-guidance-card">
+
+	                        <strong>
+	                            Need a new test account?
+	                        </strong>
+
+	                        <span>
+	                            Use Request New Account from the sidebar.
+	                        </span>
+
+	                    </div>
+
+	                    <div class="help-guidance-card">
+
+	                        <strong>
+	                            Changed an existing account?
+	                        </strong>
+
+	                        <span>
+	                            Use Report a Change so the account data can be updated.
+	                        </span>
+
+	                    </div>
+
+	                </div>
+
+	            </section>
+
+	        </div>
+
+
+	        <!-- FOOTER -->
+
+	        <div class="account-modal-footer">
+
+	            <button
+	                type="button"
+	                class="modal-close-secondary"
+	                onclick="closeHelpSupportModal()">
+
+	                Close
 
 	            </button>
 
@@ -1037,5 +1742,7 @@
     </div>
 
 </div>
+<script src="/js/app.js"></script>
 </body>
 </html>
+

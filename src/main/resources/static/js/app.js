@@ -174,6 +174,230 @@ function clearFilters() {
         "Select your requirements and click Search."
     );
 }
+function openReportChangeModal() {
+
+    const modal =
+        document.getElementById(
+            "reportChangeModal"
+        );
+
+    if (!modal) {
+        return;
+    }
+
+    modal.classList.add(
+        "modal-visible"
+    );
+
+    modal.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    document.body.classList.add(
+        "modal-open"
+    );
+}
+
+
+function closeReportChangeModal() {
+
+    const modal =
+        document.getElementById(
+            "reportChangeModal"
+        );
+
+    if (!modal) {
+        return;
+    }
+
+    modal.classList.remove(
+        "modal-visible"
+    );
+
+    modal.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    document.body.classList.remove(
+        "modal-open"
+    );
+}
+function submitChangeReport() {
+
+    const accountNumber =
+        getFieldValue(
+            "reportAccountNumber"
+        );
+
+    
+
+    const mdn =
+        getFieldValue(
+            "reportMdn"
+        );
+
+    const changeDetails =
+        getFieldValue(
+            "reportChangeDetails"
+        );
+
+
+    if (!accountNumber) {
+
+        alert(
+            "Please enter the Account Number."
+        );
+
+        return;
+    }
+
+
+   
+
+
+    if (!changeDetails) {
+
+        alert(
+            "Please describe what was changed."
+        );
+
+        return;
+    }
+
+
+    const changeReport = {
+
+        accountNumber:
+            accountNumber,
+
+        mdn:
+            mdn,
+
+        changeDetails:
+            changeDetails
+    };
+
+
+    console.log(
+        "Account Change Report:",
+        changeReport
+    );
+
+
+    alert(
+        "Change report is ready to be submitted."
+    );
+
+    closeReportChangeModal();
+}
+
+function openAboutModal() {
+
+    const modal =
+        document.getElementById(
+            "aboutModal"
+        );
+
+    if (!modal) {
+        return;
+    }
+
+    modal.classList.add(
+        "modal-visible"
+    );
+
+    modal.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    document.body.classList.add(
+        "modal-open"
+    );
+}
+
+
+function closeAboutModal() {
+
+    const modal =
+        document.getElementById(
+            "aboutModal"
+        );
+
+    if (!modal) {
+        return;
+    }
+
+    modal.classList.remove(
+        "modal-visible"
+    );
+
+    modal.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    document.body.classList.remove(
+        "modal-open"
+    );
+}
+
+/* =====================================================
+   HELP & SUPPORT MODAL
+   ===================================================== */
+
+function openHelpSupportModal() {
+
+    const modal =
+        document.getElementById(
+            "helpSupportModal"
+        );
+
+    if (!modal) {
+        return;
+    }
+
+    modal.classList.add(
+        "modal-visible"
+    );
+
+    modal.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    document.body.classList.add(
+        "modal-open"
+    );
+}
+
+
+function closeHelpSupportModal() {
+
+    const modal =
+        document.getElementById(
+            "helpSupportModal"
+        );
+
+    if (!modal) {
+        return;
+    }
+
+    modal.classList.remove(
+        "modal-visible"
+    );
+
+    modal.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    document.body.classList.remove(
+        "modal-open"
+    );
+}
 function openRequestAccountModal() {
 
     const modal =
@@ -275,21 +499,18 @@ function submitAccountRequest() {
     }
 
 
-    const request = {
+	const request = {
+	    brand: brand,
+	    accountState: accountState,
+	    customerType: customerType,
 
-        brand: brand,
+	    // Optional
+	    accountType: accountType,
 
-        accountState: accountState,
-
-        customerType: customerType,
-
-        services:
-            selectedService.value,
-
-        province: province,
-
-        comments: comments
-    };
+	    services: selectedService.value,
+	    province: province,
+	    comments: comments
+	};
 
 
     console.log(
@@ -846,5 +1067,43 @@ if (requestAccountButton) {
     requestAccountButton.addEventListener(
         "click",
         openRequestAccountModal
+    );
+}
+const reportChangeButton =
+    document.getElementById(
+        "reportChangeButton"
+    );
+
+if (reportChangeButton) {
+
+    reportChangeButton.addEventListener(
+        "click",
+        openReportChangeModal
+    );
+}
+
+const aboutButton =
+    document.getElementById(
+        "aboutButton"
+    );
+
+if (aboutButton) {
+
+    aboutButton.addEventListener(
+        "click",
+        openAboutModal
+    );
+}
+
+const helpSupportButton =
+    document.getElementById(
+        "helpSupportButton"
+    );
+
+if (helpSupportButton) {
+
+    helpSupportButton.addEventListener(
+        "click",
+        openHelpSupportModal
     );
 }
