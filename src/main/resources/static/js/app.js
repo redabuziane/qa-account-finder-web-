@@ -805,6 +805,40 @@ async function copyDetailValue(elementId, button) {
         );
     }
 }
+function copySupportEmail(
+    email,
+    button
+) {
+
+    navigator.clipboard.writeText(
+        email
+    );
+
+    const originalText =
+        button.textContent;
+
+    button.textContent =
+        "Copied";
+
+    button.classList.add(
+        "copied"
+    );
+
+    setTimeout(
+        () => {
+
+            button.textContent =
+                originalText;
+
+            button.classList.remove(
+                "copied"
+            );
+
+        },
+        1500
+    );
+}
+
 async function copyDetailsFromModal() {
 
     if (!selectedAccount) {
