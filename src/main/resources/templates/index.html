@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
+	<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QA Account Finder</title>
@@ -32,7 +35,9 @@
 	        <button type="button"
 	                class="sidebar-link active">
 
-	            <span class="sidebar-icon">⌕</span>
+					<span class="sidebar-icon">
+						<i class="fa-solid fa-magnifying-glass"></i>
+					</span>
 	            <span>Find Accounts</span>
 
 	        </button>
@@ -41,7 +46,9 @@
 	                class="sidebar-link sidebar-disabled"
 	                disabled>
 
-	            <span class="sidebar-icon">☆</span>
+					<span class="sidebar-icon">
+						<i class="fa-regular fa-star"></i>
+					</span>
 	            <span>Favorites</span>
 
 	        </button>
@@ -50,7 +57,9 @@
 	                class="sidebar-link sidebar-disabled"
 	                disabled>
 
-	            <span class="sidebar-icon">◷</span>
+					<span class="sidebar-icon">
+						<i class="fa-solid fa-clock-rotate-left"></i>
+					</span>
 	            <span>Recent Searches</span>
 
 	        </button>
@@ -59,7 +68,9 @@
 			        id="reportChangeButton"
 			        class="sidebar-link">
 
-			    <span class="sidebar-icon">✎</span>
+					<span class="sidebar-icon">
+						<i class="fa-solid fa-pen"></i>
+					</span>
 			    <span>Report a Change</span>
 
 			</button>
@@ -67,7 +78,9 @@
 			        id="requestAccountButton"
 			        class="sidebar-request-button">
 
-			    <span class="request-account-icon">＋</span>
+					<span class="request-account-icon">
+						<i class="fa-solid fa-user-plus"></i>
+					</span>
 
 			    <span>Request New Account</span>
 
@@ -82,7 +95,9 @@
 			        id="helpSupportButton"
 			        class="sidebar-link">
 
-			    <span class="sidebar-icon">?</span>
+					<span class="sidebar-icon">
+						<i class="fa-solid fa-headset"></i>
+					</span>
 			    <span>Help &amp; Support</span>
 
 			</button>
@@ -91,7 +106,9 @@
 			        id="aboutButton"
 			        class="sidebar-link">
 
-			    <span class="sidebar-icon">ⓘ</span>
+					<span class="sidebar-icon">
+						<i class="fa-solid fa-circle-info"></i>
+					</span>
 			    <span>About</span>
 
 			</button>
@@ -221,35 +238,45 @@
 
 	            <label class="service-card">
 	                <input type="checkbox" value="INTERNET">
-	                <span class="service-icon">◎</span>
+	                <span class="service-icon">
+						<i class="fa-solid fa-globe"></i>
+					</span>
 	                <span class="service-name">Internet</span>
 	                <span class="service-check">✓</span>
 	            </label>
 
 	            <label class="service-card">
 	                <input type="checkbox" value="TV">
-	                <span class="service-icon">▣</span>
+	                <span class="service-icon">
+						<i class="fa-solid fa-tv"></i>
+					</span>
 	                <span class="service-name">TV</span>
 	                <span class="service-check">✓</span>
 	            </label>
 
 	            <label class="service-card">
 	                <input type="checkbox" value="MOBILITY">
-	                <span class="service-icon">▯</span>
+	                <span class="service-icon">
+						<i class="fa-solid fa-mobile-screen"></i>
+					</span>
 	                <span class="service-name">Mobility</span>
 	                <span class="service-check">✓</span>
 	            </label>
 
 	            <label class="service-card">
 	                <input type="checkbox" value="PHONE">
-	                <span class="service-icon">☎</span>
+	                <span class="service-icon">
+						<i class="fa-solid fa-phone"></i>
+					</span>
 	                <span class="service-name">Phone</span>
 	                <span class="service-check">✓</span>
 	            </label>
 
 	            <label class="service-card">
 	                <input type="checkbox" value="SUBSCRIPTION">
-	                <span class="service-icon">▤</span>
+	                <span class="service-icon">
+						<i class="fa-solid fa-file-lines"></i>
+					</span>
 	                <span class="service-name">Subscription</span>
 	                <span class="service-check">✓</span>
 	            </label>
@@ -266,15 +293,193 @@
 
 	        <div class="filters-grid">
 
-	            <div class="filter-group">
-	                <label for="brand">Brand</label>
-	                <select id="brand">
-	                    <option value="">ALL</option>
-	                    <option value="Bell">Bell</option>
-	                    <option value="Virgin">Virgin</option>
-	                    <option value="Lucky Mobile">Lucky Mobile</option>
-	                </select>
-	            </div>
+				<div class="filter-group brand-filter-group">
+
+					<label id="brandDropdownLabel">
+						Brand
+					</label>
+				
+					<!--
+						This hidden input preserves your existing search logic:
+						getFieldValue("brand")
+					-->
+					<input
+						type="hidden"
+						id="brand"
+						value="">
+				
+					<div
+						id="brandDropdown"
+						class="brand-dropdown">
+				
+						<!-- CURRENT SELECTION -->
+				
+						<button
+							type="button"
+							id="brandDropdownTrigger"
+							class="brand-dropdown-trigger"
+							aria-haspopup="listbox"
+							aria-expanded="false"
+							aria-labelledby="brandDropdownLabel brandSelectedText"
+							onclick="toggleBrandDropdown()">
+				
+							<span class="brand-trigger-content">
+				
+								<span
+    								id="brandSelectedIconContainer"
+    								class="brand-trigger-icon">
+
+    							<i
+       								 id="brandSelectedIcon"
+        							class="fa-solid fa-tower-broadcast">
+    							</i>
+
+							</span>
+				
+								<span id="brandSelectedText">
+									ALL
+								</span>
+				
+							</span>
+				
+							<i
+								class="fa-solid fa-chevron-down brand-dropdown-arrow"
+								aria-hidden="true">
+							</i>
+				
+						</button>
+				
+				
+						<!-- DROPDOWN OPTIONS -->
+				
+						<div
+							id="brandDropdownMenu"
+							class="brand-dropdown-menu"
+							role="listbox"
+							aria-labelledby="brandDropdownLabel">
+				
+							<!-- ALL -->
+				
+							<button
+								type="button"
+								class="brand-dropdown-option selected"
+								role="option"
+								aria-selected="true"
+								data-value=""
+								data-label="ALL"
+								data-icon="fa-tower-broadcast"
+								onclick="selectBrandOption(this)">
+				
+								<span class="brand-option-content">
+				
+									<span class="brand-option-icon brand-icon-all">
+										<i class="fa-solid fa-tower-broadcast"></i>
+									</span>
+				
+									<span>ALL</span>
+				
+								</span>
+				
+								<i class="fa-solid fa-check brand-option-check"></i>
+				
+							</button>
+				
+				
+							<!-- BELL -->
+				
+							<button
+								type="button"
+								class="brand-dropdown-option"
+								role="option"
+								aria-selected="false"
+								data-value="Bell"
+								data-label="Bell"
+								data-logo="/images/brands/bell-logo.png"
+								onclick="selectBrandOption(this)">
+				
+								<span class="brand-option-content">
+				
+									<span class="brand-option-icon brand-logo-icon">
+										<img
+											src="/images/brands/bell-logo.png"
+											alt=""
+											aria-hidden="true">
+									</span>
+				
+									<span>Bell</span>
+				
+								</span>
+				
+								<i class="fa-solid fa-check brand-option-check"></i>
+				
+							</button>
+				
+				
+							<!-- VIRGIN -->
+				
+							<button
+								type="button"
+								class="brand-dropdown-option"
+								role="option"
+								aria-selected="false"
+								data-value="Virgin"
+								data-label="Virgin"
+								data-logo="/images/brands/virgin-plus-logo.png"
+								onclick="selectBrandOption(this)">
+				
+								<span class="brand-option-content">
+				
+									<span class="brand-option-icon brand-logo-icon">
+										<img
+											src="/images/brands/virgin-plus-logo.png"
+											alt=""
+											aria-hidden="true">
+									</span>
+				
+									<span>Virgin</span>
+				
+								</span>
+				
+								<i class="fa-solid fa-check brand-option-check"></i>
+				
+							</button>
+				
+				
+							<!-- LUCKY MOBILE -->
+				
+							<button
+								type="button"
+								class="brand-dropdown-option"
+								role="option"
+								aria-selected="false"
+								data-value="Lucky Mobile"
+								data-label="Lucky Mobile"
+								data-logo="/images/brands/lucky-mobile-logo.png"
+								onclick="selectBrandOption(this)">
+				
+								<span class="brand-option-content">
+				
+									<span class="brand-option-icon brand-logo-icon">
+										<img
+											src="/images/brands/lucky-mobile-logo.png"
+											alt=""
+											aria-hidden="true">
+									</span>
+									
+				
+									<span>Lucky Mobile</span>
+				
+								</span>
+				
+								<i class="fa-solid fa-check brand-option-check"></i>
+				
+							</button>
+				
+						</div>
+				
+					</div>
+				
+				</div>
 
 	            <div class="filter-group">
 	                <label for="username">Username</label>
@@ -284,14 +489,142 @@
 	            </div>
 
 	            <div class="filter-group">
-	                <label for="status">Status</label>
-	                <select id="status">
-	                    <option value="">ALL</option>
-	                    <option value="ACTIVE">ACTIVE</option>
-	                    <option value="SUSPENDED">SUSPENDED</option>
-	                    <option value="PENDING">PENDING</option>
-	                </select>
-	            </div>
+
+					<label id="statusDropdownLabel">
+						Status
+					</label>
+				
+					
+					<input
+						type="hidden"
+						id="status"
+						value="">
+				
+					<div
+						id="statusDropdown"
+						class="qa-dropdown">
+				
+						<button
+							type="button"
+							class="qa-dropdown-trigger"
+							aria-haspopup="listbox"
+							aria-expanded="false"
+							onclick="toggleQaDropdown('statusDropdown')">
+				
+							<span class="qa-trigger-content">
+				
+								<span class="qa-trigger-icon">
+									<i class="fa-solid fa-layer-group"></i>
+								</span>
+				
+								<span class="qa-selected-text">
+									ALL
+								</span>
+				
+							</span>
+				
+							<i class="fa-solid fa-chevron-down qa-dropdown-arrow"></i>
+				
+						</button>
+				
+						<div
+							class="qa-dropdown-menu"
+							role="listbox"
+							aria-labelledby="statusDropdownLabel">
+				
+							<button
+								type="button"
+								class="qa-dropdown-option selected"
+								data-target="status"
+								data-value=""
+								data-label="ALL"
+								data-icon="fa-layer-group"
+								aria-selected="true"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon">
+										<i class="fa-solid fa-layer-group"></i>
+									</span>
+				
+									<span>ALL</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+							<button
+								type="button"
+								class="qa-dropdown-option"
+								data-target="status"
+								data-value="ACTIVE"
+								data-label="ACTIVE"
+								data-icon="fa-circle-check"
+								aria-selected="false"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon option-active">
+										<i class="fa-solid fa-circle-check"></i>
+									</span>
+				
+									<span>ACTIVE</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+							<button
+								type="button"
+								class="qa-dropdown-option"
+								data-target="status"
+								data-value="SUSPENDED"
+								data-label="SUSPENDED"
+								data-icon="fa-circle-pause"
+								aria-selected="false"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon option-suspended">
+										<i class="fa-solid fa-circle-pause"></i>
+									</span>
+				
+									<span>SUSPENDED</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+							<button
+								type="button"
+								class="qa-dropdown-option"
+								data-target="status"
+								data-value="PENDING"
+								data-label="PENDING"
+								data-icon="fa-clock"
+								aria-selected="false"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon option-pending">
+										<i class="fa-solid fa-clock"></i>
+									</span>
+				
+									<span>PENDING</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+						</div>
+				
+					</div>
+				
+				</div>
 
 	            <div class="filter-group">
 	                <label for="internetB1">Internet B1</label>
@@ -301,15 +634,158 @@
 	            </div>
 
 	            <div class="filter-group">
-	                <label for="internetPlatform">Internet Platform</label>
-	                <select id="internetPlatform">
-	                    <option value="">ALL</option>
-	                    <option value="FTTH">FTTH</option>
-	                    <option value="FTTN">FTTN</option>
-	                    <option value="ATM">ATM</option>
-	                    <option value="WTTH">WTTH</option>
-	                </select>
-	            </div>
+
+					<label id="internetPlatformDropdownLabel">
+						Internet Platform
+					</label>
+				
+					<input
+						type="hidden"
+						id="internetPlatform"
+						value="">
+				
+					<div
+						id="internetPlatformDropdown"
+						class="qa-dropdown">
+				
+						<button
+							type="button"
+							class="qa-dropdown-trigger"
+							aria-haspopup="listbox"
+							aria-expanded="false"
+							onclick="toggleQaDropdown('internetPlatformDropdown')">
+				
+							<span class="qa-trigger-content">
+				
+								<span class="qa-trigger-icon">
+									<i class="fa-solid fa-network-wired"></i>
+								</span>
+				
+								<span class="qa-selected-text">
+									ALL
+								</span>
+				
+							</span>
+				
+							<i class="fa-solid fa-chevron-down qa-dropdown-arrow"></i>
+				
+						</button>
+				
+						<div
+							class="qa-dropdown-menu"
+							role="listbox"
+							aria-labelledby="internetPlatformDropdownLabel">
+				
+							<button
+								type="button"
+								class="qa-dropdown-option selected"
+								data-target="internetPlatform"
+								data-value=""
+								data-label="ALL"
+								data-icon="fa-network-wired"
+								aria-selected="true"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon">
+										<i class="fa-solid fa-network-wired"></i>
+									</span>
+									<span>ALL</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+							<button
+								type="button"
+								class="qa-dropdown-option"
+								data-target="internetPlatform"
+								data-value="FTTH"
+								data-label="FTTH"
+								data-icon="fa-bolt"
+								aria-selected="false"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon">
+										<i class="fa-solid fa-bolt"></i>
+									</span>
+									<span>FTTH</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+							<button
+								type="button"
+								class="qa-dropdown-option"
+								data-target="internetPlatform"
+								data-value="FTTN"
+								data-label="FTTN"
+								data-icon="fa-tower-broadcast"
+								aria-selected="false"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon">
+										<i class="fa-solid fa-tower-broadcast"></i>
+									</span>
+									<span>FTTN</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+							<button
+								type="button"
+								class="qa-dropdown-option"
+								data-target="internetPlatform"
+								data-value="ATM"
+								data-label="ATM"
+								data-icon="fa-diagram-project"
+								aria-selected="false"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon">
+										<i class="fa-solid fa-diagram-project"></i>
+									</span>
+									<span>ATM</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+							<button
+								type="button"
+								class="qa-dropdown-option"
+								data-target="internetPlatform"
+								data-value="WTTH"
+								data-label="WTTH"
+								data-icon="fa-wifi"
+								aria-selected="false"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon">
+										<i class="fa-solid fa-wifi"></i>
+									</span>
+									<span>WTTH</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+						</div>
+				
+					</div>
+				
+				</div>
 
 	            <div class="filter-group">
 	                <label for="mobileNumber">Mobile Number</label>
@@ -320,48 +796,354 @@
 
 				<div class="filter-group">
 
-				    <label for="customerType">
-				        Customer Type
-				    </label>
-
-				    <select id="customerType">
-
-				        <option value="">
-				            ALL
-				        </option>
-
-				        <option value="Consumer Personal">
-				            Consumer Personal
-				        </option>
-
-				        <option value="Small Business">
-				            Small Business
-				        </option>
-
-				        <option value="Personal Prepaid">
-				            Personal Prepaid
-				        </option>
-
-				        <option value="Corporate-EPP">
-				            Corporate-EPP
-				        </option>
-
-				    </select>
-
+					<label id="customerTypeDropdownLabel">
+						Customer Type
+					</label>
+				
+					<input
+						type="hidden"
+						id="customerType"
+						value="">
+				
+					<div
+						id="customerTypeDropdown"
+						class="qa-dropdown">
+				
+						<button
+							type="button"
+							class="qa-dropdown-trigger"
+							aria-haspopup="listbox"
+							aria-expanded="false"
+							onclick="toggleQaDropdown('customerTypeDropdown')">
+				
+							<span class="qa-trigger-content">
+				
+								<span class="qa-trigger-icon">
+									<i class="fa-solid fa-users"></i>
+								</span>
+				
+								<span class="qa-selected-text">
+									ALL
+								</span>
+				
+							</span>
+				
+							<i class="fa-solid fa-chevron-down qa-dropdown-arrow"></i>
+				
+						</button>
+				
+						<div
+							class="qa-dropdown-menu"
+							role="listbox"
+							aria-labelledby="customerTypeDropdownLabel">
+				
+							<button
+								type="button"
+								class="qa-dropdown-option selected"
+								data-target="customerType"
+								data-value=""
+								data-label="ALL"
+								data-icon="fa-users"
+								aria-selected="true"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon">
+										<i class="fa-solid fa-users"></i>
+									</span>
+									<span>ALL</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+							<button
+								type="button"
+								class="qa-dropdown-option"
+								data-target="customerType"
+								data-value="Consumer Personal"
+								data-label="Consumer Personal"
+								data-icon="fa-user"
+								aria-selected="false"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon">
+										<i class="fa-solid fa-user"></i>
+									</span>
+									<span>Consumer Personal</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+							<button
+								type="button"
+								class="qa-dropdown-option"
+								data-target="customerType"
+								data-value="Small Business"
+								data-label="Small Business"
+								data-icon="fa-store"
+								aria-selected="false"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon">
+										<i class="fa-solid fa-store"></i>
+									</span>
+									<span>Small Business</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+							<button
+								type="button"
+								class="qa-dropdown-option"
+								data-target="customerType"
+								data-value="Personal Prepaid"
+								data-label="Personal Prepaid"
+								data-icon="fa-sim-card"
+								aria-selected="false"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon">
+										<i class="fa-solid fa-sim-card"></i>
+									</span>
+									<span>Personal Prepaid</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+							<button
+								type="button"
+								class="qa-dropdown-option"
+								data-target="customerType"
+								data-value="Corporate-EPP"
+								data-label="Corporate-EPP"
+								data-icon="fa-building"
+								aria-selected="false"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon">
+										<i class="fa-solid fa-building"></i>
+									</span>
+									<span>Corporate-EPP</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+						</div>
+				
+					</div>
+				
 				</div>
+				
 
 	            <div class="filter-group">
-	                <label for="province">Province</label>
-	                <select id="province">
-	                    <option value="">ALL</option>
-	                    <option value="QUEBEC">QUEBEC</option>
-	                    <option value="ONTARIO">ONTARIO</option>
-	                    <option value="MANITOBA">MANITOBA</option>
-	                    <option value="BRITISH COLUMBIA">BRITISH COLUMBIA</option>
-	                    <option value="NEW BRUNSWICK">NEW BRUNSWICK</option>
-	                    <option value="SASKATCHEWAN">SASKATCHEWAN</option>
-	                </select>
-	            </div>
+
+					<label id="provinceDropdownLabel">
+						Province
+					</label>
+				
+					<input
+						type="hidden"
+						id="province"
+						value="">
+				
+					<div
+						id="provinceDropdown"
+						class="qa-dropdown">
+				
+						<button
+							type="button"
+							class="qa-dropdown-trigger"
+							aria-haspopup="listbox"
+							aria-expanded="false"
+							onclick="toggleQaDropdown('provinceDropdown')">
+				
+							<span class="qa-trigger-content">
+				
+								<span class="qa-trigger-icon">
+									<i class="fa-solid fa-map-location-dot"></i>
+								</span>
+				
+								<span class="qa-selected-text">
+									ALL
+								</span>
+				
+							</span>
+				
+							<i class="fa-solid fa-chevron-down qa-dropdown-arrow"></i>
+				
+						</button>
+				
+						<div
+							class="qa-dropdown-menu province-dropdown-menu"
+							role="listbox"
+							aria-labelledby="provinceDropdownLabel">
+				
+							<button
+								type="button"
+								class="qa-dropdown-option selected"
+								data-target="province"
+								data-value=""
+								data-label="ALL"
+								data-icon="fa-map"
+								aria-selected="true"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon">
+										<i class="fa-solid fa-map"></i>
+									</span>
+									<span>ALL</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+							<button
+								type="button"
+								class="qa-dropdown-option"
+								data-target="province"
+								data-value="QUEBEC"
+								data-label="QUEBEC"
+								data-icon="fa-location-dot"
+								aria-selected="false"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon">
+										<i class="fa-solid fa-location-dot"></i>
+									</span>
+									<span>QUEBEC</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+							<button
+								type="button"
+								class="qa-dropdown-option"
+								data-target="province"
+								data-value="ONTARIO"
+								data-label="ONTARIO"
+								data-icon="fa-location-dot"
+								aria-selected="false"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon">
+										<i class="fa-solid fa-location-dot"></i>
+									</span>
+									<span>ONTARIO</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+							<button
+								type="button"
+								class="qa-dropdown-option"
+								data-target="province"
+								data-value="MANITOBA"
+								data-label="MANITOBA"
+								data-icon="fa-location-dot"
+								aria-selected="false"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon">
+										<i class="fa-solid fa-location-dot"></i>
+									</span>
+									<span>MANITOBA</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+							<button
+								type="button"
+								class="qa-dropdown-option"
+								data-target="province"
+								data-value="BRITISH COLUMBIA"
+								data-label="BRITISH COLUMBIA"
+								data-icon="fa-location-dot"
+								aria-selected="false"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon">
+										<i class="fa-solid fa-location-dot"></i>
+									</span>
+									<span>BRITISH COLUMBIA</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+							<button
+								type="button"
+								class="qa-dropdown-option"
+								data-target="province"
+								data-value="NEW BRUNSWICK"
+								data-label="NEW BRUNSWICK"
+								data-icon="fa-location-dot"
+								aria-selected="false"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon">
+										<i class="fa-solid fa-location-dot"></i>
+									</span>
+									<span>NEW BRUNSWICK</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+							<button
+								type="button"
+								class="qa-dropdown-option"
+								data-target="province"
+								data-value="SASKATCHEWAN"
+								data-label="SASKATCHEWAN"
+								data-icon="fa-location-dot"
+								aria-selected="false"
+								onclick="selectQaDropdownOption(this)">
+				
+								<span class="qa-option-content">
+									<span class="qa-option-icon">
+										<i class="fa-solid fa-location-dot"></i>
+									</span>
+									<span>SASKATCHEWAN</span>
+								</span>
+				
+								<i class="fa-solid fa-check qa-option-check"></i>
+				
+							</button>
+				
+						</div>
+				
+					</div>
+				
+				</div>
 
 	        </div>
 

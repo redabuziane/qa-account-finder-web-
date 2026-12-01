@@ -1,6 +1,382 @@
 let selectedAccount = null;
 let searchResults = [];
 
+/* =====================================================
+   CUSTOM BRAND DROPDOWN
+   ===================================================== */
+
+   function toggleBrandDropdown() {
+
+    const dropdown =
+        document.getElementById(
+            "brandDropdown"
+        );
+
+    const trigger =
+        document.getElementById(
+            "brandDropdownTrigger"
+        );
+
+    if (!dropdown || !trigger) {
+        return;
+    }
+
+    const isOpen =
+        dropdown.classList.toggle(
+            "open"
+        );
+
+    trigger.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+}
+
+
+function closeBrandDropdown() {
+
+    const dropdown =
+        document.getElementById(
+            "brandDropdown"
+        );
+
+    const trigger =
+        document.getElementById(
+            "brandDropdownTrigger"
+        );
+
+    if (dropdown) {
+        dropdown.classList.remove(
+            "open"
+        );
+    }
+
+    if (trigger) {
+        trigger.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+    }
+}
+
+
+function selectBrandOption(option) {
+
+    if (!option) {
+        return;
+    }
+
+    const value =
+        option.dataset.value || "";
+
+    const label =
+        option.dataset.label || "ALL";
+
+        const icon =
+        option.dataset.icon || "";
+    
+    const logo =
+        option.dataset.logo || "";
+
+    const brandInput =
+        document.getElementById(
+            "brand"
+        );
+
+    const selectedText =
+        document.getElementById(
+            "brandSelectedText"
+        );
+
+    const selectedIcon =
+        document.getElementById(
+            "brandSelectedIcon"
+        );
+
+
+    if (brandInput) {
+        brandInput.value = value;
+    }
+
+    if (selectedText) {
+        selectedText.textContent = label;
+    }
+
+    const selectedIconContainer =
+    document.getElementById(
+        "brandSelectedIconContainer"
+    );
+
+if (selectedIconContainer) {
+
+    if (logo) {
+
+        selectedIconContainer.innerHTML = `
+            <img
+                src="${logo}"
+                alt=""
+                aria-hidden="true"
+                class="brand-selected-logo">
+        `;
+
+    } else {
+
+        selectedIconContainer.innerHTML = `
+            <i
+                id="brandSelectedIcon"
+                class="fa-solid ${icon || "fa-tower-broadcast"}">
+            </i>
+        `;
+    }
+}
+
+
+    document
+        .querySelectorAll(
+            ".brand-dropdown-option"
+        )
+        .forEach(item => {
+
+            const selected =
+                item === option;
+
+            item.classList.toggle(
+                "selected",
+                selected
+            );
+
+            item.setAttribute(
+                "aria-selected",
+                String(selected)
+            );
+        });
+
+
+    closeBrandDropdown();
+}
+
+
+function resetBrandDropdown() {
+
+    const brandInput =
+        document.getElementById(
+            "brand"
+        );
+
+    const selectedText =
+        document.getElementById(
+            "brandSelectedText"
+        );
+
+    const selectedIcon =
+        document.getElementById(
+            "brandSelectedIcon"
+        );
+
+    const options =
+        document.querySelectorAll(
+            ".brand-dropdown-option"
+        );
+
+
+    if (brandInput) {
+        brandInput.value = "";
+    }
+
+    if (selectedText) {
+        selectedText.textContent = "ALL";
+    }
+
+    const selectedIconContainer =
+    document.getElementById(
+        "brandSelectedIconContainer"
+    );
+
+if (selectedIconContainer) {
+
+    selectedIconContainer.innerHTML = `
+        <i
+            id="brandSelectedIcon"
+            class="fa-solid fa-tower-broadcast">
+        </i>
+    `;
+}
+
+
+    options.forEach(option => {
+
+        const selected =
+            option.dataset.value === "";
+
+        option.classList.toggle(
+            "selected",
+            selected
+        );
+
+        option.setAttribute(
+            "aria-selected",
+            String(selected)
+        );
+    });
+
+
+    closeBrandDropdown();
+}
+/* =====================================================
+   REUSABLE OPTIONAL-REQUIREMENT DROPDOWNS
+   ===================================================== */
+
+   function toggleQaDropdown(dropdownId) {
+
+    const dropdown =
+        document.getElementById(dropdownId);
+
+    if (!dropdown) {
+        return;
+    }
+
+    const wasOpen =
+        dropdown.classList.contains("open");
+
+    closeAllQaDropdowns();
+
+    /* Also close Brand when another dropdown opens */
+    closeBrandDropdown();
+
+    if (!wasOpen) {
+
+        dropdown.classList.add("open");
+
+        const trigger =
+            dropdown.querySelector(
+                ".qa-dropdown-trigger"
+            );
+
+        if (trigger) {
+            trigger.setAttribute(
+                "aria-expanded",
+                "true"
+            );
+        }
+    }
+}
+
+
+function closeAllQaDropdowns() {
+
+    document
+        .querySelectorAll(".qa-dropdown")
+        .forEach(dropdown => {
+
+            dropdown.classList.remove("open");
+
+            const trigger =
+                dropdown.querySelector(
+                    ".qa-dropdown-trigger"
+                );
+
+            if (trigger) {
+                trigger.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+            }
+        });
+}
+
+
+function selectQaDropdownOption(option) {
+
+    if (!option) {
+        return;
+    }
+
+    const dropdown =
+        option.closest(".qa-dropdown");
+
+    if (!dropdown) {
+        return;
+    }
+
+    const targetId =
+        option.dataset.target;
+
+    const value =
+        option.dataset.value || "";
+
+    const label =
+        option.dataset.label || "ALL";
+
+    const icon =
+        option.dataset.icon || "fa-layer-group";
+
+    const hiddenInput =
+        document.getElementById(targetId);
+
+    if (hiddenInput) {
+        hiddenInput.value = value;
+    }
+
+    const selectedText =
+        dropdown.querySelector(
+            ".qa-selected-text"
+        );
+
+    if (selectedText) {
+        selectedText.textContent = label;
+    }
+
+    const triggerIcon =
+        dropdown.querySelector(
+            ".qa-trigger-icon"
+        );
+
+    if (triggerIcon) {
+        triggerIcon.innerHTML = `
+            <i class="fa-solid ${icon}"></i>
+        `;
+    }
+
+    dropdown
+        .querySelectorAll(
+            ".qa-dropdown-option"
+        )
+        .forEach(item => {
+
+            const selected =
+                item === option;
+
+            item.classList.toggle(
+                "selected",
+                selected
+            );
+
+            item.setAttribute(
+                "aria-selected",
+                String(selected)
+            );
+        });
+
+    closeAllQaDropdowns();
+}
+
+
+function resetQaDropdowns() {
+
+    document
+        .querySelectorAll(".qa-dropdown")
+        .forEach(dropdown => {
+
+            const allOption =
+                dropdown.querySelector(
+                    '.qa-dropdown-option[data-value=""]'
+                );
+
+            if (allOption) {
+                selectQaDropdownOption(allOption);
+            }
+        });
+}
 async function searchAccount() {
 
     const searchButton =
@@ -162,6 +538,11 @@ function clearFilters() {
             el.value = "";
         }
     });
+
+    /* Reset the custom Brand UI */
+    resetBrandDropdown();
+    resetQaDropdowns();
+
 
     document.querySelectorAll(
         '.required-services input[type="checkbox"]'
@@ -1084,15 +1465,47 @@ const themeIcon=document.getElementById("themeIcon");
 if(themeButton){themeButton.addEventListener("click",()=>{document.body.classList.toggle("light-mode");if(themeIcon){themeIcon.innerHTML=document.body.classList.contains("light-mode")?'<circle cx="12" cy="12" r="4" stroke="white" stroke-width="2" fill="none"/><line x1="12" y1="2" x2="12" y2="5" stroke="white" stroke-width="2"/><line x1="12" y1="19" x2="12" y2="22" stroke="white" stroke-width="2"/><line x1="2" y1="12" x2="5" y2="12" stroke="white" stroke-width="2"/><line x1="19" y1="12" x2="22" y2="12" stroke="white" stroke-width="2"/>':'<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';}});}
 const refreshButton=document.getElementById("refreshDataButton");
 if(refreshButton)refreshButton.addEventListener("click",searchAccount);
+
+
+/* Close custom dropdowns when clicking elsewhere */
+
+document.addEventListener(
+    "click",
+    event => {
+
+        const brandDropdown =
+            document.getElementById(
+                "brandDropdown"
+            );
+
+        if (
+            brandDropdown &&
+            !brandDropdown.contains(event.target)
+        ) {
+            closeBrandDropdown();
+        }
+
+        if (
+            !event.target.closest(".qa-dropdown")
+        ) {
+            closeAllQaDropdowns();
+        }
+    }
+);
+
+/* Close custom dropdowns with Escape */
+
 document.addEventListener(
     "keydown",
     event => {
 
         if (event.key === "Escape") {
-            closeAccountDetails();
+            closeBrandDropdown();
+            closeAllQaDropdowns();
         }
     }
 );
+
 const requestAccountButton =
     document.getElementById("requestAccountButton");
 
@@ -1141,3 +1554,37 @@ if (helpSupportButton) {
         openHelpSupportModal
     );
 }
+/* Close Brand dropdown when clicking elsewhere */
+
+document.addEventListener(
+    "click",
+    event => {
+
+        const dropdown =
+            document.getElementById(
+                "brandDropdown"
+            );
+
+        if (
+            dropdown
+            && !dropdown.contains(
+                event.target
+            )
+        ) {
+            closeBrandDropdown();
+        }
+    }
+);
+
+
+/* Brand dropdown keyboard support */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (event.key === "Escape") {
+            closeBrandDropdown();
+        }
+    }
+);
