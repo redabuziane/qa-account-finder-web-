@@ -568,7 +568,12 @@ button {
 
     gap: 18px;
 
-    align-items: stretch;
+    align-items: start;
+}
+.required-services,
+.filters-panel {
+    height: auto;
+    align-self: start;
 }
 
 
@@ -829,6 +834,669 @@ button {
         scale(1);
 }
 
+/* =====================================================
+   SERVICE COMBINATION SELECTOR
+   ===================================================== */
+
+   .service-selector {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+/* =====================================================
+   PRIMARY SERVICE CARDS
+   ===================================================== */
+
+.service-primary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.service-primary-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 72px;
+
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 11px 12px;
+
+    background: #0c2035;
+    color: #dce9f6;
+
+    border: 1px solid #36536f;
+    border-radius: 11px;
+
+    font-family: inherit;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.service-primary-card:hover {
+    background: #142d48;
+    border-color: #5580ab;
+    transform: translateY(-1px);
+}
+
+.service-primary-card.selected {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(23, 106, 228, 0.34),
+            rgba(20, 59, 105, 0.48)
+        );
+
+    border-color: #3385ff;
+    color: #ffffff;
+
+    box-shadow:
+        0 0 0 1px rgba(51, 133, 255, 0.16),
+        0 8px 18px rgba(0, 82, 204, 0.13);
+}
+
+.service-primary-card .service-icon {
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #1f4e86,
+            #17365d
+        );
+
+    color: #72adff;
+
+    border-radius: 10px;
+
+    font-size: 17px;
+
+    box-shadow:
+        inset 0 1px 2px
+        rgba(255, 255, 255, 0.08);
+
+    transition:
+        background 0.18s ease,
+        color 0.18s ease,
+        transform 0.18s ease;
+}
+
+.service-primary-card:hover .service-icon {
+    color: #95c5ff;
+    transform: scale(1.04);
+}
+
+.service-primary-card.selected .service-icon {
+    background:
+        linear-gradient(
+            135deg,
+            #2a89ff,
+            #1566dc
+        );
+
+    color: #ffffff;
+    transform: scale(1.05);
+}
+
+.service-primary-text {
+    min-width: 0;
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.service-primary-text strong {
+    color: inherit;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.service-primary-text small {
+    color: #88a1bc;
+
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.service-primary-card.selected .service-primary-text small {
+    color: #bcd8ff;
+}
+
+.service-primary-arrow {
+    flex-shrink: 0;
+
+    color: #9db3d0;
+
+    font-size: 12px;
+
+    transition:
+        transform 0.2s ease,
+        color 0.2s ease;
+}
+
+.service-primary-card.selected .service-primary-arrow {
+    color: #ffffff;
+    transform: rotate(180deg);
+}
+
+
+/* =====================================================
+   EXPANDED CONFIGURATION PANEL
+   ===================================================== */
+
+   .service-config-panel {
+    position: absolute;
+
+    /*
+     * Places the menu directly below the
+     * Internet and Mobility cards.
+     */
+    top: 82px;
+    left: 0;
+    right: 0;
+
+    z-index: 1000;
+
+    width: 100%;
+    max-height: 410px;
+
+    padding: 14px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #0d2138,
+            #0a1a2d
+        );
+
+    border: 1px solid #315b85;
+    border-radius: 12px;
+
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.48),
+        0 0 20px rgba(47, 140, 255, 0.12);
+
+    overflow-y: auto;
+
+    /*
+     * Hidden by default, without occupying
+     * space in the page layout.
+     */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform:
+        translateY(-7px)
+        scale(0.985);
+
+    transform-origin: top;
+
+    transition:
+        opacity 0.18s ease,
+        visibility 0.18s ease,
+        transform 0.18s ease;
+}
+
+.service-config-panel.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform:
+        translateY(0)
+        scale(1);
+}
+/* Allow the service dropdown to float outside the card */
+
+.required-services {
+    position: relative;
+    overflow: visible;
+
+    align-self: start;
+    height: auto;
+
+    z-index: 50;
+}
+
+.service-selector {
+    overflow: visible;
+}
+
+.search-section {
+    overflow: visible;
+}
+
+.filters-panel {
+    position: relative;
+
+    z-index: 10;
+}
+.required-services {
+    position: relative;
+    overflow: visible;
+
+    z-index: 50;
+}
+
+.service-selector {
+    overflow: visible;
+}
+
+.search-section {
+    overflow: visible;
+}
+
+.filters-panel {
+    position: relative;
+
+    z-index: 10;
+}
+
+/* =====================================================
+   SERVICE DROPDOWN - DARK SCROLLBAR
+   ===================================================== */
+
+   .service-config-panel {
+    scrollbar-width: thin;
+    scrollbar-color: #58708a #0a1a2d;
+}
+
+.service-config-panel::-webkit-scrollbar {
+    width: 9px;
+}
+
+.service-config-panel::-webkit-scrollbar-track {
+    background: #0a1a2d;
+    border-radius: 0 10px 10px 0;
+}
+
+.service-config-panel::-webkit-scrollbar-thumb {
+    background: #58708a;
+    border: 2px solid #0a1a2d;
+    border-radius: 10px;
+}
+
+.service-config-panel::-webkit-scrollbar-thumb:hover {
+    background: #7290ae;
+}
+
+.service-config-panel::-webkit-scrollbar-corner {
+    background: #0a1a2d;
+}
+
+
+
+.service-config-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 12px;
+}
+
+.service-config-heading-icon {
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        rgba(47, 140, 255, 0.14);
+
+    color: #75b3ff;
+
+    border-radius: 9px;
+}
+
+.service-config-heading > div {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.service-config-heading strong {
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.service-config-heading small {
+    color: #829cbb;
+    font-size: 10px;
+}
+
+
+/* =====================================================
+   CONFIGURATION OPTIONS
+   ===================================================== */
+
+.service-mode-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.service-mode-option {
+    width: 100%;
+    min-height: 52px;
+
+    display: grid;
+    grid-template-columns:
+        auto minmax(0, 1fr) auto;
+
+    align-items: center;
+    gap: 10px;
+
+    margin: 0;
+    padding: 9px 11px;
+
+    background: #0b1b2e;
+    color: #dce9f6;
+
+    border: 1px solid #2d4865;
+    border-radius: 9px;
+
+    font-family: inherit;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.service-mode-option:hover {
+    background: #122a45;
+    border-color: #4c79a8;
+    transform: translateX(2px);
+}
+
+.service-mode-option.selected {
+    background:
+        linear-gradient(
+            135deg,
+            #2087fb,
+            #1765df
+        );
+
+    color: #ffffff;
+
+    border-color: #5ba6ff;
+
+    box-shadow:
+        0 6px 14px
+        rgba(14, 92, 211, 0.22);
+
+    transform: none;
+}
+
+.service-mode-radio {
+    width: 18px;
+    height: 18px;
+
+    display: block;
+
+    background: transparent;
+
+    border: 2px solid #6685a4;
+    border-radius: 50%;
+
+    box-shadow:
+        inset 0 0 0 3px #0b1b2e;
+}
+
+.service-mode-option.selected .service-mode-radio {
+    background: #ffffff;
+    border-color: #ffffff;
+
+    box-shadow:
+        inset 0 0 0 4px #2087fb;
+}
+
+.service-mode-content {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.service-mode-content strong {
+    color: inherit;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.service-mode-content small {
+    color: #829ab4;
+
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.service-mode-option.selected .service-mode-content small {
+    color: #d4e7ff;
+}
+
+.service-mode-check {
+    color: #ffffff;
+
+    font-size: 12px;
+
+    opacity: 0;
+    transform: scale(0.65);
+
+    transition:
+        opacity 0.17s ease,
+        transform 0.17s ease;
+}
+
+.service-mode-option.selected .service-mode-check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+/* =====================================================
+   ADDITIONAL SERVICES
+   ===================================================== */
+
+.service-addons {
+    display: none;
+
+    margin-top: 12px;
+    padding-top: 12px;
+
+    border-top:
+        1px solid
+        rgba(101, 143, 184, 0.24);
+}
+
+.service-addons.visible {
+    display: block;
+}
+
+.service-addons-title {
+    margin: 0 0 9px;
+
+    color: #9db3d0;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.service-addons-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 7px;
+}
+
+.service-addon-option {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    display: grid;
+    grid-template-columns:
+        auto minmax(0, 1fr) auto;
+
+    align-items: center;
+    gap: 7px;
+
+    margin: 0;
+    padding: 8px 9px;
+
+    background: #0b1b2e;
+    color: #bdd0e4;
+
+    border: 1px solid #2d4865;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.17s ease,
+        border-color 0.17s ease,
+        transform 0.17s ease,
+        box-shadow 0.17s ease;
+}
+
+.service-addon-option:hover {
+    background: #142d48;
+    border-color: #4f7eae;
+    transform: translateY(-1px);
+}
+
+.service-addon-option > i:first-child {
+    color: #69a6ff;
+    font-size: 13px;
+}
+
+.service-addon-option.selected {
+    background:
+        rgba(36, 132, 247, 0.22);
+
+    color: #ffffff;
+
+    border-color: #2789ff;
+
+    box-shadow:
+        inset 0 0 0 1px
+        rgba(39, 137, 255, 0.13);
+}
+
+.addon-check {
+    color: #74b8ff;
+
+    opacity: 0;
+    transform: scale(0.65);
+
+    transition:
+        opacity 0.17s ease,
+        transform 0.17s ease;
+}
+
+.service-addon-option.selected .addon-check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+/* =====================================================
+   HIDDEN SEARCH VALUES
+   ===================================================== */
+
+.service-search-values {
+    display: none;
+}
+
+
+/* =====================================================
+   CURRENT SERVICE SELECTION
+   ===================================================== */
+
+.service-selection-summary {
+    min-height: 36px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 10px;
+
+    background:
+        rgba(101, 131, 163, 0.08);
+
+    color: #8198b1;
+
+    border:
+        1px dashed #36516e;
+
+    border-radius: 8px;
+
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.service-selection-summary.has-selection {
+    background:
+        rgba(23, 105, 224, 0.10);
+
+    color: #9fc7ff;
+
+    border-color:
+        rgba(47, 140, 255, 0.42);
+}
+
+.service-selection-summary i {
+    flex-shrink: 0;
+    color: #69a6ff;
+}
 
 /* =====================================================
    OPTIONAL REQUIREMENTS
@@ -1945,12 +2613,248 @@ tr.selected-account td {
     color: #ffffff;
 }
 
+/* Preserve badge colors inside a selected row */
+
+.results-table tbody tr.selected-account
+.status-badge.status-active {
+    background-color: #d8f7e6;
+    color: #087443;
+    border-color: #a0dfbd;
+}
+
+.results-table tbody tr.selected-account
+.status-badge.status-cancelled {
+    background-color: #e9eef5;
+    color: #53657b;
+    border-color: #cad5e2;
+}
+
+.results-table tbody tr.selected-account
+.status-badge.status-suspended {
+    background-color: #ffead7;
+    color: #a64b08;
+    border-color: #f5c394;
+}
+
+.results-table tbody tr.selected-account
+.status-badge.status-pending {
+    background-color: #fff5cc;
+    color: #8a6500;
+    border-color: #ead88b;
+}
+
 .empty-results-row td {
     height: 120px;
 
     color: var(--muted);
 
     text-align: center;
+}
+
+/* =====================================================
+   RESULT TABLE - NEO STATUS BADGES
+   ===================================================== */
+
+   .status-badge {
+    position: relative;
+
+    min-width: 88px;
+    min-height: 27px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 6px 12px;
+
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+
+    letter-spacing: 0.35px;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease;
+}
+
+
+/* Reflective shine */
+
+.status-badge::before {
+    content: "";
+
+    position: absolute;
+
+    top: 1px;
+    left: 12px;
+    right: 12px;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.46),
+            transparent
+        );
+
+    opacity: 0.7;
+}
+
+
+/* Small status dot */
+
+.status-badge::after {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    order: -1;
+
+    border-radius: 50%;
+
+    background: currentColor;
+
+    box-shadow:
+        0 0 7px currentColor;
+}
+
+
+.status-badge:hover {
+    transform: translateY(-1px);
+}
+
+
+/* ACTIVE - GREEN */
+
+.status-badge.status-active {
+    color: #66f0a4;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(26, 145, 83, 0.28),
+            rgba(13, 73, 49, 0.38)
+        );
+
+    border-color:
+        rgba(75, 230, 139, 0.42);
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.08),
+        0 0 12px
+        rgba(39, 216, 120, 0.13);
+}
+
+
+/* CANCELLED - GRAY */
+
+.status-badge.status-cancelled {
+    color: #ccd5e2;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(118, 135, 158, 0.23),
+            rgba(53, 65, 82, 0.34)
+        );
+
+    border-color:
+        rgba(166, 181, 201, 0.32);
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.08),
+        0 0 10px
+        rgba(148, 163, 184, 0.08);
+}
+
+
+/* SUSPENDED - ORANGE */
+
+.status-badge.status-suspended {
+    color: #ffb46d;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(194, 91, 18, 0.27),
+            rgba(101, 47, 9, 0.38)
+        );
+
+    border-color:
+        rgba(255, 157, 73, 0.42);
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.08),
+        0 0 12px
+        rgba(249, 115, 22, 0.14);
+}
+
+
+/* PENDING - AMBER */
+
+.status-badge.status-pending {
+    color: #f6d365;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(176, 126, 7, 0.27),
+            rgba(92, 65, 5, 0.38)
+        );
+
+    border-color:
+        rgba(246, 202, 71, 0.42);
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.08),
+        0 0 12px
+        rgba(234, 179, 8, 0.13);
+}
+
+
+/* UNKNOWN STATUS */
+
+.status-badge.status-default {
+    color: #9fc7ff;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(39, 108, 193, 0.24),
+            rgba(21, 57, 104, 0.36)
+        );
+
+    border-color:
+        rgba(96, 165, 250, 0.35);
+}
+
+/* Keep status badges vertically aligned in table cells */
+
+.results-table td .status-badge {
+    vertical-align: middle;
 }
 
 
@@ -3768,6 +4672,182 @@ body.light-mode
     color: #ffffff;
 }
 
+/* =====================================================
+   SERVICE SELECTOR - LIGHT MODE
+   ===================================================== */
+
+   body.light-mode
+   .service-primary-card {
+       background: #ffffff;
+   
+       color: #183353;
+   
+       border-color: #cedced;
+   }
+   
+   
+   body.light-mode
+   .service-primary-card:hover {
+       background: #f5f9ff;
+   
+       border-color: #91b6e6;
+   }
+   
+   
+   body.light-mode
+   .service-primary-card.selected {
+       background:
+           linear-gradient(
+               135deg,
+               #edf5ff,
+               #f8fbff
+           );
+   
+       color: #0d55bd;
+   
+       border-color: #1265df;
+   }
+   
+   
+   body.light-mode
+   .service-primary-text small {
+       color: #657c98;
+   }
+   
+   
+   body.light-mode
+   .service-primary-card.selected
+   .service-primary-text small {
+       color: #4775ae;
+   }
+   
+   
+   body.light-mode
+   .service-config-panel {
+       background:
+           linear-gradient(
+               145deg,
+               #ffffff,
+               #f6faff
+           );
+   
+       border-color: #c7daef;
+   
+       box-shadow:
+           0 12px 25px
+           rgba(44, 76, 112, 0.12);
+   }
+   
+   
+   body.light-mode
+   .service-config-heading strong {
+       color: #172b45;
+   }
+   
+   
+   body.light-mode
+   .service-config-heading small {
+       color: #607994;
+   }
+   
+   
+   body.light-mode
+   .service-mode-option,
+   body.light-mode
+   .service-addon-option {
+       background: #f8fafc;
+   
+       color: #183353;
+   
+       border-color: #d3deea;
+   }
+   
+   
+   body.light-mode
+   .service-mode-option:hover,
+   body.light-mode
+   .service-addon-option:hover {
+       background: #edf5ff;
+   
+       border-color: #91b6e6;
+   }
+   
+   
+   body.light-mode
+   .service-mode-content small {
+       color: #607994;
+   }
+   
+   
+   body.light-mode
+   .service-mode-option.selected {
+       background:
+           linear-gradient(
+               135deg,
+               #238bff,
+               #1766e8
+           );
+   
+       color: #ffffff;
+   
+       border-color: #418ef3;
+   }
+   
+   
+   body.light-mode
+   .service-mode-option.selected
+   .service-mode-content small {
+       color: #d8eaff;
+   }
+   
+   
+   body.light-mode
+   .service-mode-radio {
+       box-shadow:
+           inset 0 0 0 3px #f8fafc;
+   }
+   
+   
+   body.light-mode
+   .service-addon-option.selected {
+       background: #e8f3ff;
+   
+       color: #0757b4;
+   
+       border-color: #2082ed;
+   }
+   
+   
+   body.light-mode
+   .service-addons {
+       border-top-color: #d6e2ef;
+   }
+   
+   
+   body.light-mode
+   .service-addons-title {
+       color: #526d8e;
+   }
+   
+   
+   body.light-mode
+   .service-selection-summary {
+       background: #f7f9fc;
+   
+       color: #657c98;
+   
+       border-color: #c6d6e7;
+   }
+   
+   
+   body.light-mode
+   .service-selection-summary.has-selection {
+       background: #edf5ff;
+   
+       color: #175eb8;
+   
+       border-color: #88b7ea;
+   }
 
 /* Optional filters light */
 
@@ -4081,6 +5161,143 @@ body.light-mode
 .results-table-container::-webkit-scrollbar-corner {
     background: #e6edf5;
 }
+
+/* =====================================================
+   NEO STATUS BADGES - LIGHT MODE
+   ===================================================== */
+
+   body.light-mode .status-badge {
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.78),
+        0 4px 10px
+        rgba(35, 63, 96, 0.08);
+}
+
+
+body.light-mode
+.status-badge::before {
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.96),
+            transparent
+        );
+}
+
+
+/* ACTIVE */
+
+body.light-mode
+.status-badge.status-active {
+    color: #087443;
+
+    background:
+        linear-gradient(
+            145deg,
+            #e5faee,
+            #c9f2da
+        );
+
+    border-color: #96dcb5;
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.88),
+        0 4px 11px
+        rgba(16, 151, 87, 0.12);
+}
+
+
+/* CANCELLED */
+
+body.light-mode
+.status-badge.status-cancelled {
+    color: #52647a;
+
+    background:
+        linear-gradient(
+            145deg,
+            #f2f5f9,
+            #e1e7ef
+        );
+
+    border-color: #c7d2df;
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.92),
+        0 4px 10px
+        rgba(71, 85, 105, 0.09);
+}
+
+
+/* SUSPENDED */
+
+body.light-mode
+.status-badge.status-suspended {
+    color: #a64b08;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fff3e8,
+            #ffdfc1
+        );
+
+    border-color: #f2bd89;
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.90),
+        0 4px 11px
+        rgba(222, 99, 12, 0.12);
+}
+
+
+/* PENDING */
+
+body.light-mode
+.status-badge.status-pending {
+    color: #816000;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fff9de,
+            #f8ebae
+        );
+
+    border-color: #e4d27b;
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.90),
+        0 4px 11px
+        rgba(184, 139, 8, 0.11);
+}
+
+
+/* UNKNOWN */
+
+body.light-mode
+.status-badge.status-default {
+    color: #245b9e;
+
+    background:
+        linear-gradient(
+            145deg,
+            #edf5ff,
+            #dceafd
+        );
+
+    border-color: #bad1ed;
+}
+
 
 
 /* Result buttons light */
@@ -4721,5 +5938,42 @@ body.light-mode .about-footer-motto {
     .brand-dropdown-option,
     .qa-dropdown-option {
         min-height: 46px;
+    }
+}
+
+/* =====================================================
+   SERVICE SELECTOR - RESPONSIVE
+   ===================================================== */
+
+   @media (max-width: 980px) {
+
+    .service-primary-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+@media (max-width: 560px) {
+
+    .service-primary-grid,
+    .service-addons-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-primary-card {
+        min-height: 62px;
+    }
+}
+@media (max-width: 560px) {
+
+    .service-config-panel {
+        /*
+         * The primary cards stack vertically
+         * on mobile, so the menu starts lower.
+         */
+        top: 144px;
+
+        max-height: 360px;
     }
 }

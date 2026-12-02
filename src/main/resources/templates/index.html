@@ -234,54 +234,433 @@
 
 	        </div>
 
-	        <div class="services-grid">
+	        <!-- =====================================================
+     SERVICE COMBINATION SELECTOR
+     ===================================================== -->
 
-	            <label class="service-card">
-	                <input type="checkbox" value="INTERNET">
-	                <span class="service-icon">
-						<i class="fa-solid fa-globe"></i>
-					</span>
-	                <span class="service-name">Internet</span>
-	                <span class="service-check">✓</span>
-	            </label>
+<div class="service-selector">
 
-	            <label class="service-card">
-	                <input type="checkbox" value="TV">
-	                <span class="service-icon">
-						<i class="fa-solid fa-tv"></i>
-					</span>
-	                <span class="service-name">TV</span>
-	                <span class="service-check">✓</span>
-	            </label>
+    <!-- PRIMARY SERVICE -->
 
-	            <label class="service-card">
-	                <input type="checkbox" value="MOBILITY">
-	                <span class="service-icon">
-						<i class="fa-solid fa-mobile-screen"></i>
-					</span>
-	                <span class="service-name">Mobility</span>
-	                <span class="service-check">✓</span>
-	            </label>
+    <div class="service-primary-grid">
 
-	            <label class="service-card">
-	                <input type="checkbox" value="PHONE">
-	                <span class="service-icon">
-						<i class="fa-solid fa-phone"></i>
-					</span>
-	                <span class="service-name">Phone</span>
-	                <span class="service-check">✓</span>
-	            </label>
+        <!-- INTERNET -->
 
-	            <label class="service-card">
-	                <input type="checkbox" value="SUBSCRIPTION">
-	                <span class="service-icon">
-						<i class="fa-solid fa-file-lines"></i>
-					</span>
-	                <span class="service-name">Subscription</span>
-	                <span class="service-check">✓</span>
-	            </label>
+        <button
+            type="button"
+            id="internetServiceButton"
+            class="service-primary-card"
+            aria-expanded="false"
+            onclick="selectPrimaryService('INTERNET')">
 
-	        </div>
+            <span class="service-icon">
+                <i class="fa-solid fa-globe"></i>
+            </span>
+
+            <span class="service-primary-text">
+
+                <strong>Internet</strong>
+
+                <small>
+                    Choose an Internet configuration
+                </small>
+
+            </span>
+
+            <i
+                class="fa-solid fa-chevron-down
+                       service-primary-arrow">
+            </i>
+
+        </button>
+
+
+        <!-- MOBILITY -->
+
+        <button
+            type="button"
+            id="mobilityServiceButton"
+            class="service-primary-card"
+            aria-expanded="false"
+            onclick="selectPrimaryService('MOBILITY')">
+
+            <span class="service-icon">
+                <i class="fa-solid fa-mobile-screen"></i>
+            </span>
+
+            <span class="service-primary-text">
+
+                <strong>Mobility</strong>
+
+                <small>
+                    Choose a Mobility configuration
+                </small>
+
+            </span>
+
+            <i
+                class="fa-solid fa-chevron-down
+                       service-primary-arrow">
+            </i>
+
+        </button>
+
+    </div>
+
+
+    <!-- INTERNET CONFIGURATION -->
+
+    <div
+        id="internetServicePanel"
+        class="service-config-panel"
+        aria-hidden="true">
+
+        <div class="service-config-heading">
+
+            <span class="service-config-heading-icon">
+                <i class="fa-solid fa-globe"></i>
+            </span>
+
+            <div>
+                <strong>Internet Requirement</strong>
+
+                <small>
+                    Choose the required Internet combination
+                </small>
+            </div>
+
+        </div>
+
+
+        <div class="service-mode-list">
+
+            <!-- INTERNET ONLY -->
+
+            <button
+                type="button"
+                class="service-mode-option"
+                data-primary="INTERNET"
+                data-mode="INTERNET_ONLY"
+                onclick="selectServiceMode(this)">
+
+                <span class="service-mode-radio"></span>
+
+                <span class="service-mode-content">
+
+                    <strong>Internet only</strong>
+
+                    <small>
+                        Require an account with Internet
+                    </small>
+
+                </span>
+
+                <i class="fa-solid fa-check service-mode-check"></i>
+
+            </button>
+
+
+            <!-- INTERNET + MOBILITY -->
+
+            <button
+                type="button"
+                class="service-mode-option"
+                data-primary="INTERNET"
+                data-mode="INTERNET_MOBILITY"
+                onclick="selectServiceMode(this)">
+
+                <span class="service-mode-radio"></span>
+
+                <span class="service-mode-content">
+
+                    <strong>Internet + Mobility</strong>
+
+                    <small>
+                        Require both Internet and Mobility
+                    </small>
+
+                </span>
+
+                <i class="fa-solid fa-check service-mode-check"></i>
+
+            </button>
+
+
+            <!-- INTERNET + OTHER SERVICES -->
+
+            <button
+                type="button"
+                class="service-mode-option"
+                data-primary="INTERNET"
+                data-mode="INTERNET_OTHER"
+                onclick="selectServiceMode(this)">
+
+                <span class="service-mode-radio"></span>
+
+                <span class="service-mode-content">
+
+                    <strong>Internet + Other Services</strong>
+
+                    <small>
+                        Add TV, Home Phone or Subscription
+                    </small>
+
+                </span>
+
+                <i class="fa-solid fa-check service-mode-check"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- INTERNET ADD-ONS -->
+
+        <div
+            id="internetAddons"
+            class="service-addons"
+            aria-hidden="true">
+
+            <p class="service-addons-title">
+                Choose one or more additional services
+            </p>
+
+            <div class="service-addons-grid">
+
+                <button
+                    type="button"
+                    class="service-addon-option"
+                    data-service="TV"
+                    onclick="toggleServiceAddon(this)">
+
+                    <i class="fa-solid fa-tv"></i>
+                    <span>TV</span>
+                    <i class="fa-solid fa-check addon-check"></i>
+
+                </button>
+
+                <button
+                    type="button"
+                    class="service-addon-option"
+                    data-service="PHONE"
+                    onclick="toggleServiceAddon(this)">
+
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Home Phone</span>
+                    <i class="fa-solid fa-check addon-check"></i>
+
+                </button>
+
+                <button
+                    type="button"
+                    class="service-addon-option"
+                    data-service="SUBSCRIPTION"
+                    onclick="toggleServiceAddon(this)">
+
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>Subscription</span>
+                    <i class="fa-solid fa-check addon-check"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MOBILITY CONFIGURATION -->
+
+    <div
+        id="mobilityServicePanel"
+        class="service-config-panel"
+        aria-hidden="true">
+
+        <div class="service-config-heading">
+
+            <span class="service-config-heading-icon">
+                <i class="fa-solid fa-mobile-screen"></i>
+            </span>
+
+            <div>
+                <strong>Mobility Requirement</strong>
+
+                <small>
+                    Choose the required Mobility combination
+                </small>
+            </div>
+
+        </div>
+
+
+        <div class="service-mode-list">
+
+            <!-- MOBILITY ONLY -->
+
+            <button
+                type="button"
+                class="service-mode-option"
+                data-primary="MOBILITY"
+                data-mode="MOBILITY_ONLY"
+                onclick="selectServiceMode(this)">
+
+                <span class="service-mode-radio"></span>
+
+                <span class="service-mode-content">
+
+                    <strong>Mobility only</strong>
+
+                    <small>
+                        Require an account with Mobility
+                    </small>
+
+                </span>
+
+                <i class="fa-solid fa-check service-mode-check"></i>
+
+            </button>
+
+
+            <!-- MOBILITY + OTHER SERVICES -->
+
+            <button
+                type="button"
+                class="service-mode-option"
+                data-primary="MOBILITY"
+                data-mode="MOBILITY_OTHER"
+                onclick="selectServiceMode(this)">
+
+                <span class="service-mode-radio"></span>
+
+                <span class="service-mode-content">
+
+                    <strong>Mobility + Other Services</strong>
+
+                    <small>
+                        Add Internet, TV or Subscription
+                    </small>
+
+                </span>
+
+                <i class="fa-solid fa-check service-mode-check"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- MOBILITY ADD-ONS -->
+
+        <div
+            id="mobilityAddons"
+            class="service-addons"
+            aria-hidden="true">
+
+            <p class="service-addons-title">
+                Choose one or more additional services
+            </p>
+
+            <div class="service-addons-grid">
+
+                <button
+                    type="button"
+                    class="service-addon-option"
+                    data-service="INTERNET"
+                    onclick="toggleServiceAddon(this)">
+
+                    <i class="fa-solid fa-globe"></i>
+                    <span>Internet</span>
+                    <i class="fa-solid fa-check addon-check"></i>
+
+                </button>
+
+                <button
+                    type="button"
+                    class="service-addon-option"
+                    data-service="TV"
+                    onclick="toggleServiceAddon(this)">
+
+                    <i class="fa-solid fa-tv"></i>
+                    <span>TV</span>
+                    <i class="fa-solid fa-check addon-check"></i>
+
+                </button>
+
+                <button
+                    type="button"
+                    class="service-addon-option"
+                    data-service="SUBSCRIPTION"
+                    onclick="toggleServiceAddon(this)">
+
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>Subscription</span>
+                    <i class="fa-solid fa-check addon-check"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!--
+        Hidden service checkboxes preserve the existing
+        getSelectedServices() and backend request format.
+    -->
+
+    <div class="service-search-values" aria-hidden="true">
+
+        <input
+            type="checkbox"
+            value="INTERNET"
+            data-service-value="INTERNET">
+
+        <input
+            type="checkbox"
+            value="MOBILITY"
+            data-service-value="MOBILITY">
+
+        <input
+            type="checkbox"
+            value="TV"
+            data-service-value="TV">
+
+        <input
+            type="checkbox"
+            value="PHONE"
+            data-service-value="PHONE">
+
+        <input
+            type="checkbox"
+            value="SUBSCRIPTION"
+            data-service-value="SUBSCRIPTION">
+
+    </div>
+
+
+    <!-- CURRENT SELECTION SUMMARY -->
+
+    <div
+        id="serviceSelectionSummary"
+        class="service-selection-summary">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        <span>
+            No required service selected
+        </span>
+
+    </div>
+
+</div>
+
+
+	            
+
+
 
 	    </section>
 

@@ -2,6 +2,15 @@ let selectedAccount = null;
 let searchResults = [];
 
 /* =====================================================
+   REQUIRED SERVICE COMBINATION SELECTOR
+   ===================================================== */
+
+   let selectedPrimaryService = "";
+   let selectedServiceMode = "";
+   let selectedServiceAddons = new Set();
+
+   
+/* =====================================================
    CUSTOM BRAND DROPDOWN
    ===================================================== */
 
@@ -377,6 +386,501 @@ function resetQaDropdowns() {
             }
         });
 }
+
+/* =====================================================
+   REQUIRED SERVICE SELECTOR
+   ===================================================== */
+
+   function selectPrimaryService(primaryService) {
+
+    const normalizedPrimary =
+        String(primaryService || "")
+            .toUpperCase();
+
+    const isClosing =
+        selectedPrimaryService
+        === normalizedPrimary;
+
+
+    closeAllServicePanels();
+
+
+    if (isClosing) {
+
+        selectedPrimaryService = "";
+        selectedServiceMode = "";
+        selectedServiceAddons.clear();
+
+        clearServiceSearchValues();
+        updateServiceSelectorUI();
+        updateServiceSelectionSummary();
+
+        return;
+    }
+
+
+    selectedPrimaryService =
+        normalizedPrimary;
+
+    selectedServiceMode = "";
+    selectedServiceAddons.clear();
+
+    const panelId =
+        normalizedPrimary === "INTERNET"
+            ? "internetServicePanel"
+            : "mobilityServicePanel";
+
+    const panel =
+        document.getElementById(panelId);
+
+    if (panel) {
+
+        panel.classList.add("open");
+
+        panel.setAttribute(
+            "aria-hidden",
+            "false"
+        );
+    }
+
+
+    updateServiceSelectorUI();
+    syncRequiredServiceValues();
+    updateServiceSelectionSummary();
+}
+
+
+function closeAllServicePanels() {
+
+    document
+        .querySelectorAll(
+            ".service-config-panel"
+        )
+        .forEach(panel => {
+
+            panel.classList.remove("open");
+
+            panel.setAttribute(
+                "aria-hidden",
+                "true"
+            );
+        });
+
+
+    document
+        .querySelectorAll(
+            ".service-primary-card"
+        )
+        .forEach(card => {
+
+            card.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+        });
+}
+
+
+function selectServiceMode(option) {
+
+    if (!option) {
+        return;
+    }
+
+    const primary =
+        option.dataset.primary || "";
+
+    const mode =
+        option.dataset.mode || "";
+
+    selectedPrimaryService = primary;
+    selectedServiceMode = mode;
+
+    selectedServiceAddons.clear();
+
+
+    document
+        .querySelectorAll(
+            ".service-mode-option"
+        )
+        .forEach(item => {
+
+            item.classList.toggle(
+                "selected",
+                item === option
+            );
+        });
+
+
+    document
+        .querySelectorAll(
+            ".service-addon-option"
+        )
+        .forEach(item => {
+
+            item.classList.remove(
+                "selected"
+            );
+        });
+
+
+    const internetAddons =
+        document.getElementById(
+            "internetAddons"
+        );
+
+    const mobilityAddons =
+        document.getElementById(
+            "mobilityAddons"
+        );
+
+
+    const showInternetAddons =
+        mode === "INTERNET_OTHER";
+
+    const showMobilityAddons =
+        mode === "MOBILITY_OTHER";
+
+
+    setAddonsVisibility(
+        internetAddons,
+        showInternetAddons
+    );
+
+    setAddonsVisibility(
+        mobilityAddons,
+        showMobilityAddons
+    );
+
+
+    syncRequiredServiceValues();
+    updateServiceSelectorUI();
+    updateServiceSelectionSummary();
+}
+
+
+function setAddonsVisibility(
+    element,
+    visible
+) {
+
+    if (!element) {
+        return;
+    }
+
+    element.classList.toggle(
+        "visible",
+        visible
+    );
+
+    element.setAttribute(
+        "aria-hidden",
+        String(!visible)
+    );
+}
+
+
+function toggleServiceAddon(option) {
+
+    if (!option) {
+        return;
+    }
+
+    const service =
+        option.dataset.service || "";
+
+    if (!service) {
+        return;
+    }
+
+
+    if (
+        selectedServiceAddons.has(
+            service
+        )
+    ) {
+
+        selectedServiceAddons.delete(
+            service
+        );
+
+        option.classList.remove(
+            "selected"
+        );
+
+    } else {
+
+        selectedServiceAddons.add(
+            service
+        );
+
+        option.classList.add(
+            "selected"
+        );
+    }
+
+
+    syncRequiredServiceValues();
+    updateServiceSelectionSummary();
+}
+
+
+function getConfiguredServices() {
+
+    const services = new Set();
+
+
+    if (
+        selectedPrimaryService
+        === "INTERNET"
+    ) {
+
+        services.add("INTERNET");
+
+
+        if (
+            selectedServiceMode
+            === "INTERNET_MOBILITY"
+        ) {
+            services.add("MOBILITY");
+        }
+
+
+        if (
+            selectedServiceMode
+            === "INTERNET_OTHER"
+        ) {
+
+            selectedServiceAddons
+                .forEach(service => {
+
+                    services.add(service);
+                });
+        }
+    }
+
+
+    if (
+        selectedPrimaryService
+        === "MOBILITY"
+    ) {
+
+        services.add("MOBILITY");
+
+
+        if (
+            selectedServiceMode
+            === "MOBILITY_OTHER"
+        ) {
+
+            selectedServiceAddons
+                .forEach(service => {
+
+                    services.add(service);
+                });
+        }
+    }
+
+
+    return Array.from(services);
+}
+
+
+function syncRequiredServiceValues() {
+
+    const selectedServices =
+        new Set(
+            getConfiguredServices()
+        );
+
+
+    document
+        .querySelectorAll(
+            ".service-search-values " +
+            'input[type="checkbox"]'
+        )
+        .forEach(input => {
+
+            input.checked =
+                selectedServices.has(
+                    input.value
+                );
+        });
+}
+
+
+function clearServiceSearchValues() {
+
+    document
+        .querySelectorAll(
+            ".service-search-values " +
+            'input[type="checkbox"]'
+        )
+        .forEach(input => {
+
+            input.checked = false;
+        });
+}
+
+
+function updateServiceSelectorUI() {
+
+    const internetButton =
+        document.getElementById(
+            "internetServiceButton"
+        );
+
+    const mobilityButton =
+        document.getElementById(
+            "mobilityServiceButton"
+        );
+
+
+    if (internetButton) {
+
+        const selected =
+            selectedPrimaryService
+            === "INTERNET";
+
+        internetButton.classList.toggle(
+            "selected",
+            selected
+        );
+
+        internetButton.setAttribute(
+            "aria-expanded",
+            String(selected)
+        );
+    }
+
+
+    if (mobilityButton) {
+
+        const selected =
+            selectedPrimaryService
+            === "MOBILITY";
+
+        mobilityButton.classList.toggle(
+            "selected",
+            selected
+        );
+
+        mobilityButton.setAttribute(
+            "aria-expanded",
+            String(selected)
+        );
+    }
+}
+
+
+function updateServiceSelectionSummary() {
+
+    const summary =
+        document.getElementById(
+            "serviceSelectionSummary"
+        );
+
+    if (!summary) {
+        return;
+    }
+
+
+    const text =
+        summary.querySelector("span");
+
+    const services =
+        getConfiguredServices();
+
+
+    if (!services.length) {
+
+        summary.classList.remove(
+            "has-selection"
+        );
+
+        if (text) {
+            text.textContent =
+                "No required service selected";
+        }
+
+        return;
+    }
+
+
+    summary.classList.add(
+        "has-selection"
+    );
+
+
+    if (text) {
+
+        text.textContent =
+            "Required: "
+            + services
+                .map(formatServiceLabel)
+                .join(" + ");
+    }
+}
+
+
+function formatServiceLabel(service) {
+
+    const labels = {
+        INTERNET: "Internet",
+        MOBILITY: "Mobility",
+        TV: "TV",
+        PHONE: "Home Phone",
+        SUBSCRIPTION: "Subscription"
+    };
+
+    return labels[service] || service;
+}
+
+
+function resetRequiredServiceSelector() {
+
+    selectedPrimaryService = "";
+    selectedServiceMode = "";
+
+    selectedServiceAddons.clear();
+
+    closeAllServicePanels();
+    clearServiceSearchValues();
+
+
+    document
+        .querySelectorAll(
+            ".service-mode-option, " +
+            ".service-addon-option, " +
+            ".service-primary-card"
+        )
+        .forEach(element => {
+
+            element.classList.remove(
+                "selected"
+            );
+        });
+
+
+    setAddonsVisibility(
+        document.getElementById(
+            "internetAddons"
+        ),
+        false
+    );
+
+    setAddonsVisibility(
+        document.getElementById(
+            "mobilityAddons"
+        ),
+        false
+    );
+
+
+    updateServiceSelectionSummary();
+}
+
+
 async function searchAccount() {
 
     const searchButton =
@@ -390,7 +894,34 @@ async function searchAccount() {
         }
 
 		const params = new URLSearchParams();
-
+        if (
+            selectedServiceMode
+            === "INTERNET_OTHER"
+            && selectedServiceAddons.size === 0
+        ) {
+        
+            alert(
+                "Please choose at least one " +
+                "additional Internet service."
+            );
+        
+            return;
+        }
+        
+        
+        if (
+            selectedServiceMode
+            === "MOBILITY_OTHER"
+            && selectedServiceAddons.size === 0
+        ) {
+        
+            alert(
+                "Please choose at least one " +
+                "additional Mobility service."
+            );
+        
+            return;
+        }
 		/* Brand filter */
 		addSearchParameter(
 		    params,
@@ -497,7 +1028,55 @@ function displaySearchResults(accounts) {
     body.innerHTML = "";
     accounts.forEach(account => {
         const row = document.createElement("tr");
-        row.innerHTML = `<td>${escapeHtml(account.mobilityAccountNumber)}</td><td>${escapeHtml(account.username)}</td><td>${escapeHtml(account.residentialAccountNumber)}</td><td>${escapeHtml(account.internetB1)}</td><td>${escapeHtml(account.mobileNumber)}</td><td>${escapeHtml(account.phoneNumber)}</td><td>${escapeHtml(account.status)}</td><td>${escapeHtml(formatServicesForText(account.services))}</td><td>${escapeHtml(account.internetPlatform)}</td><td>${escapeHtml(account.province)}</td><td>${escapeHtml(account.availability)}</td>`;
+        row.innerHTML = `
+        <td>
+            ${escapeHtml(account.mobilityAccountNumber)}
+        </td>
+    
+        <td>
+            ${escapeHtml(account.username)}
+        </td>
+    
+        <td>
+            ${escapeHtml(account.residentialAccountNumber)}
+        </td>
+    
+        <td>
+            ${escapeHtml(account.internetB1)}
+        </td>
+    
+        <td>
+            ${escapeHtml(account.mobileNumber)}
+        </td>
+    
+        <td>
+            ${escapeHtml(account.phoneNumber)}
+        </td>
+    
+        <td>
+            <span class="status-badge ${getStatusBadgeClass(account.status)}">
+                ${escapeHtml(account.status)}
+            </span>
+        </td>
+    
+        <td>
+            ${escapeHtml(
+                formatServicesForText(account.services)
+            )}
+        </td>
+    
+        <td>
+            ${escapeHtml(account.internetPlatform)}
+        </td>
+    
+        <td>
+            ${escapeHtml(account.province)}
+        </td>
+    
+        <td>
+            ${escapeHtml(account.availability)}
+        </td>
+    `;
         row.addEventListener("click", () => selectAccount(row, account));
         body.appendChild(row);
     });
@@ -542,11 +1121,7 @@ function clearFilters() {
     /* Reset the custom Brand UI */
     resetBrandDropdown();
     resetQaDropdowns();
-
-
-    document.querySelectorAll(
-        '.required-services input[type="checkbox"]'
-    ).forEach(cb => cb.checked = false);
+    resetRequiredServiceSelector();
 
     searchResults = [];
     selectedAccount = null;
@@ -1458,6 +2033,40 @@ function addSearchParameter(params,name,value){if(value)params.append(name,value
 function getSelectedServices(){return Array.from(document.querySelectorAll('.required-services input[type="checkbox"]:checked')).map(cb=>cb.value);}
 function showResultsMessage(message){const body=document.getElementById("resultsBody");const count=document.getElementById("accountCount");if(count)count.textContent="0 account(s)";if(body)body.innerHTML=`<tr class="empty-results-row"><td colspan="11">${escapeHtml(message)}</td></tr>`;selectedAccount=null;updateActionButtons();}
 function formatServicesForText(services){return Array.isArray(services)?services.join(", "):(services||"");}
+
+/* =====================================================
+   STATUS BADGES
+   ===================================================== */
+
+   function getStatusBadgeClass(status) {
+
+    const normalizedStatus =
+        String(status || "")
+            .trim()
+            .toUpperCase();
+
+    switch (normalizedStatus) {
+
+        case "ACTIVE":
+            return "status-active";
+
+        case "CANCELLED":
+        case "CANCELED":
+            return "status-cancelled";
+
+        case "SUSPENDED":
+            return "status-suspended";
+
+        case "PENDING":
+            return "status-pending";
+
+        default:
+            return "status-default";
+    }
+}
+
+
+
 function escapeHtml(value){return String(value??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");}
 
 const themeButton=document.getElementById("themeToggle");
