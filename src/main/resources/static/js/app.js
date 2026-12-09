@@ -558,6 +558,50 @@ function selectServiceMode(option) {
     updateServiceSelectionSummary();
 }
 
+function isServiceSelectionValid() {
+    if (!selectedServiceMode) {
+        return false;
+    }
+
+    const requiresAddon =
+        selectedServiceMode === "INTERNET_OTHER"
+        || selectedServiceMode === "MOBILITY_OTHER";
+
+    return !requiresAddon || selectedServiceAddons.size > 0;
+}
+
+
+function updateServiceConfirmButtons() {
+    const canConfirm = isServiceSelectionValid();
+
+    document
+        .querySelectorAll(".service-confirm-button")
+        .forEach(button => {
+            button.disabled = !canConfirm;
+        });
+}
+
+
+function confirmServiceRequirements() {
+    if (!isServiceSelectionValid()) {
+        return;
+    }
+
+    const primaryButtonId =
+        selectedPrimaryService === "INTERNET"
+            ? "internetServiceButton"
+            : "mobilityServiceButton";
+
+    closeAllServicePanels();
+
+    const primaryButton =
+        document.getElementById(primaryButtonId);
+
+    if (primaryButton) {
+        primaryButton.focus();
+    }
+}
+
 
 function setAddonsVisibility(
     element,
@@ -775,6 +819,8 @@ function updateServiceSelectorUI() {
 
 function updateServiceSelectionSummary() {
 
+    updateServiceConfirmButtons();
+
     const summary =
         document.getElementById(
             "serviceSelectionSummary"
@@ -970,7 +1016,11 @@ async function searchAccount() {
             getFieldValue("province")
         );
 
-
+        addSearchParameter(
+            params,
+            "serviceMode",
+            selectedServiceMode
+        );
 
         getSelectedServices().forEach(service => {
             params.append("services", service);
@@ -993,8 +1043,7 @@ async function searchAccount() {
         }
 
         const data = await response.json();
-
-        console.log("Search results:", data);
+        console.log("Search results from backend:", data);
 
         searchResults =
                 Array.isArray(data) ? data : [];
@@ -1017,7 +1066,6 @@ async function searchAccount() {
         }
     }
 }
-
 function displaySearchResults(accounts) {
     const body = document.getElementById("resultsBody");
     const count = document.getElementById("accountCount");

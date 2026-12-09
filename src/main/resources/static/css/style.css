@@ -1445,6 +1445,51 @@ button {
     transform: scale(1);
 }
 
+.service-confirm-row {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 12px;
+    padding-top: 10px;
+
+    border-top:
+        1px solid
+        rgba(101, 143, 184, 0.24);
+}
+
+.service-confirm-button {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 8px 13px;
+
+    background: var(--primary);
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 11px;
+}
+
+.service-confirm-button:hover:not(:disabled) {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.service-confirm-button:focus-visible {
+    outline: 2px solid #9bcaff;
+    outline-offset: 2px;
+}
+
+.service-confirm-button:disabled {
+    background: #33465d;
+    color: #91a2b6;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
 
 /* =====================================================
    HIDDEN SEARCH VALUES

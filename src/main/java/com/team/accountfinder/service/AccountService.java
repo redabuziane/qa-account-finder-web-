@@ -98,11 +98,32 @@ public class AccountService {
             return getAllAccounts();
         }
 
-        List<Account> results = accounts.stream()
+        List<Account> resultsBeforeServiceMode = accounts.stream()
                 .filter(account ->
                         matches(account, criteria)
                 )
                 .toList();
+
+        LOGGER.info(
+                "Service-mode filter input: serviceMode={}, records={}",
+                criteria.getServiceMode(),
+                resultsBeforeServiceMode.size()
+        );
+
+        List<Account> results = resultsBeforeServiceMode.stream()
+                .filter(account ->
+                        matchesServiceMode(
+                                account,
+                                criteria.getServiceMode()
+                        )
+                )
+                .toList();
+
+        LOGGER.info(
+                "Service-mode filter output: serviceMode={}, records={}",
+                criteria.getServiceMode(),
+                results.size()
+        );
 
         LOGGER.info(
                 "Account search performed. {} result(s) found.",
@@ -295,71 +316,210 @@ public class AccountService {
      * Both Service Category and Services are checked
      * because Excel rows may store information in either field.
      */
-    private boolean matchesRequiredServices(
-            Account account,
-            SearchCriteria criteria) {
+private boolean matchesRequiredServices(
+        Account account,
+        SearchCriteria criteria) {
 
-        String searchableServices = normalize(
-                safe(account.getServiceCategory())
-                        + " "
-                        + safe(account.getServices())
-        );
+    String searchableServices = normalize(
+            safe(account.getServiceCategory())
+                    + " "
+                    + safe(account.getServices())
+    );
 
-        if (criteria.isInternetRequired()
-                && !containsAny(
-                        searchableServices,
-                        "internet",
-                        "int"
-                )) {
+    boolean hasInternet =
+            containsService(
+                    searchableServices,
+                    "internet",
+                    "int"
+            );
 
-            return false;
-        }
+    boolean hasTv =
+            containsService(
+                    searchableServices,
+                    "tv",
+                    "television"
+            );
 
-        if (criteria.isTvRequired()
-                && !containsAny(
-                        searchableServices,
-                        "tv",
-                        "television"
-                )) {
+    boolean hasMobility =
+            containsService(
+                    searchableServices,
+                    "mobility",
+                    "mobile",
+                    "wireless",
+                    "mdn"
+            );
 
-            return false;
-        }
+    boolean hasPhone =
+            containsService(
+                    searchableServices,
+                    "phone",
+                    "telephone",
+                    "home phone",
+                    "tel"
+            );
 
-        if (criteria.isMobilityRequired()
-                && !containsAny(
-                        searchableServices,
-                        "mobility",
-                        "mobile",
-                        "wireless"
-                )) {
+    boolean hasSubscription =
+            containsService(
+                    searchableServices,
+                    "subscription",
+                    "subscriber",
+                    "sub"
+            );
 
-            return false;
-        }
 
-        if (criteria.isPhoneRequired()
-                && !containsAny(
-                        searchableServices,
-                        "phone",
-                        "telephone",
-                        "home phone"
-                )) {
+    /*
+     * Normal required-service matching.
+     *
+     * Every selected service must exist.
+     */
 
-            return false;
-        }
+    if (criteria.isInternetRequired()
+            && !hasInternet) {
 
-        if (criteria.isSubscriptionRequired()
-                && !containsAny(
-                        searchableServices,
-                        "subscription",
-                        "subscriber"
-                )) {
-
-            return false;
-        }
-
-        return true;
+        return false;
     }
 
+    if (criteria.isTvRequired()
+            && !hasTv) {
+
+        return false;
+    }
+
+    if (criteria.isMobilityRequired()
+            && !hasMobility) {
+
+        return false;
+    }
+
+    if (criteria.isPhoneRequired()
+            && !hasPhone) {
+
+        return false;
+    }
+
+    if (criteria.isSubscriptionRequired()
+            && !hasSubscription) {
+
+        return false;
+    }
+
+
+    return true;
+}
+
+boolean matchesServiceMode(
+        Account account,
+        String serviceModeValue) {
+
+    String serviceMode = normalize(serviceModeValue);
+
+    if ("mobility_only".equals(serviceMode)) {
+        return hasService(
+                        account,
+                        "mdn",
+                        "multi mdn",
+                        "mobility",
+                        "mobile"
+                )
+                && !hasService(account, "int", "internet")
+                && !hasService(account, "tv", "television")
+                && !hasService(
+                        account,
+                        "tel",
+                        "phone",
+                        "home phone"
+                );
+    }
+
+    if ("internet_only".equals(serviceMode)) {
+        return hasService(account, "int", "internet")
+                && !hasService(
+                        account,
+                        "mdn",
+                        "multi mdn",
+                        "mobility",
+                        "mobile"
+                )
+                && !hasService(account, "tv", "television")
+                && !hasService(
+                        account,
+                        "tel",
+                        "phone",
+                        "home phone"
+                );
+    }
+
+    return true;
+}
+
+private boolean hasService(
+        Account account,
+        String... serviceNames) {
+
+    String searchableServices =
+            safe(account.getServiceCategory())
+                    + " "
+                    + safe(account.getServices());
+
+    return containsService(searchableServices, serviceNames);
+}
+
+private boolean containsService(
+        String searchableServices,
+        String... serviceNames) {
+
+    if (isEmpty(searchableServices)) {
+        return false;
+    }
+
+    String normalizedServices =
+            normalizeServiceSeparators(
+                    searchableServices
+            );
+
+    for (String serviceName : serviceNames) {
+
+        String normalizedService =
+                normalize(serviceName);
+
+        if (normalizedService.contains(" ")) {
+
+            if (normalizedServices.contains(
+                    normalizedService
+            )) {
+                return true;
+            }
+
+            continue;
+        }
+
+        String[] tokens =
+                normalizedServices.split("\\s+");
+
+        for (String token : tokens) {
+
+            if (token.equals(normalizedService)) {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+
+private String normalizeServiceSeparators(
+        String value) {
+
+    return normalize(value)
+            .replace("/", " ")
+            .replace(",", " ")
+            .replace(";", " ")
+            .replace("|", " ")
+            .replace("+", " ")
+            .replace("-", " ")
+            .replaceAll("\\s+", " ")
+            .trim();
+}
 
     /*
      * Search multiple Account fields using one general keyword.

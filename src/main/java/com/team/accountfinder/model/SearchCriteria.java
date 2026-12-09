@@ -6,6 +6,7 @@ public class SearchCriteria {
 	private boolean mobilityRequired;
 	private boolean phoneRequired;
 	private boolean subscriptionRequired;
+    private String serviceMode;
 
     private String accountId;
     private String username;
@@ -272,4 +273,12 @@ public class SearchCriteria {
     public void setSubscriptionRequired(boolean subscriptionRequired) {
         this.subscriptionRequired = subscriptionRequired;
     }
+
+    public String getServiceMode() {
+    return serviceMode;
+}
+
+public void setServiceMode(String serviceMode) {
+    this.serviceMode = clean(serviceMode);
+}
 }

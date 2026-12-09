@@ -9,6 +9,8 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.Collections;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -19,6 +21,9 @@ import com.team.accountfinder.service.AccountService;
 
 @RestController
 public class AccountApiController {
+
+    private static final Logger LOGGER =
+            LoggerFactory.getLogger(AccountApiController.class);
 
     private final AccountService accountService;
 
@@ -42,7 +47,9 @@ public class AccountApiController {
             @RequestParam(required = false) String internetPlatform,
             @RequestParam(required = false) String province,
             @RequestParam(required = false) String availability,
-            @RequestParam(required = false) List<String> services) {
+                @RequestParam(required = false) String serviceMode,
+                @RequestParam(required = false) List<String> services) {
+
 
         SearchCriteria criteria = new SearchCriteria();
         criteria.setBrand(brand);
@@ -54,11 +61,18 @@ public class AccountApiController {
         criteria.setInternetPlatform(internetPlatform);
         criteria.setProvince(province);
         criteria.setAvailability(availability);
+        criteria.setServiceMode(serviceMode);
 
         List<String> selectedServices =
                 services == null
                         ? Collections.emptyList()
                         : services;
+
+        LOGGER.info(
+                "Account search request received: serviceMode={}, services={}",
+                serviceMode,
+                selectedServices
+        );
 
         criteria.setInternetRequired(
                 containsService(selectedServices, "INTERNET")
