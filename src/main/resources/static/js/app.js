@@ -876,7 +876,7 @@ function formatServiceLabel(service) {
         MOBILITY: "Mobility",
         TV: "TV",
         PHONE: "Home Phone",
-        SUBSCRIPTION: "Subscription"
+        SUBSCRIPTION: "Subs"
     };
 
     return labels[service] || service;
@@ -2170,6 +2170,85 @@ function formatServicesForText(services){return Array.isArray(services)?services
 
 
 function escapeHtml(value){return String(value??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");}
+
+function updateSidebarToggleState() {
+    const appLayout =
+        document.querySelector(".app-layout");
+
+    const toggleButton =
+        document.getElementById("sidebarToggleButton");
+
+    if (!appLayout || !toggleButton) {
+        return;
+    }
+
+    const isCompactLaptop =
+        window.matchMedia(
+            "(min-width: 981px) and (max-width: 1440px)"
+        ).matches;
+
+    const isMobile =
+        window.matchMedia("(max-width: 980px)").matches;
+
+    const isExpanded =
+        isMobile
+            ? false
+            : isCompactLaptop
+                ? appLayout.classList.contains("sidebar-expanded")
+                : !appLayout.classList.contains("sidebar-collapsed");
+
+    toggleButton.setAttribute(
+        "aria-expanded",
+        String(isExpanded)
+    );
+    toggleButton.setAttribute(
+        "aria-label",
+        isExpanded ? "Collapse sidebar" : "Expand sidebar"
+    );
+    toggleButton.title =
+        isExpanded ? "Collapse sidebar" : "Expand sidebar";
+
+    const icon =
+        toggleButton.querySelector("i");
+
+    if (icon) {
+        icon.classList.toggle("fa-angles-left", isExpanded);
+        icon.classList.toggle("fa-angles-right", !isExpanded);
+    }
+}
+
+function toggleSidebar() {
+    const appLayout =
+        document.querySelector(".app-layout");
+
+    if (!appLayout || window.innerWidth <= 980) {
+        return;
+    }
+
+    const isCompactLaptop =
+        window.matchMedia(
+            "(min-width: 981px) and (max-width: 1440px)"
+        ).matches;
+
+    if (isCompactLaptop) {
+        appLayout.classList.toggle("sidebar-expanded");
+            appLayout.classList.remove("sidebar-collapsed");
+    } else {
+        appLayout.classList.toggle("sidebar-collapsed");
+            appLayout.classList.remove("sidebar-expanded");
+    }
+
+    updateSidebarToggleState();
+}
+
+const sidebarToggleButton =
+    document.getElementById("sidebarToggleButton");
+
+if (sidebarToggleButton) {
+    sidebarToggleButton.addEventListener("click", toggleSidebar);
+    window.addEventListener("resize", updateSidebarToggleState);
+    updateSidebarToggleState();
+}
 
 const themeButton=document.getElementById("themeToggle");
 const themeIcon=document.getElementById("themeIcon");

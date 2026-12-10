@@ -6,14 +6,14 @@
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QA Account Finder</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <title>QA Account Center</title>
+    <link rel="stylesheet" href="/css/style.css?v=qa-account-center-results-v2-20261210">
 </head>
 <body>
-	<div class="app-layout">
+	<div class="app-layout sidebar-expanded">
 
 	<!-- ================= SIDEBAR ================= -->
-	<aside class="sidebar">
+	<aside id="appSidebar" class="sidebar">
 
 	    <div class="sidebar-brand">
 
@@ -30,10 +30,14 @@
 
 	    </div>
 
+	    <div class="sidebar-navigation">
+
 	    <nav class="sidebar-nav">
 
 	        <button type="button"
-	                class="sidebar-link active">
+	                class="sidebar-link"
+	                aria-label="Find Accounts"
+	                title="Find Accounts">
 
 					<span class="sidebar-icon">
 						<i class="fa-solid fa-magnifying-glass"></i>
@@ -42,31 +46,11 @@
 
 	        </button>
 
-	        <button type="button"
-	                class="sidebar-link sidebar-disabled"
-	                disabled>
-
-					<span class="sidebar-icon">
-						<i class="fa-regular fa-star"></i>
-					</span>
-	            <span>Favorites</span>
-
-	        </button>
-
-	        <button type="button"
-	                class="sidebar-link sidebar-disabled"
-	                disabled>
-
-					<span class="sidebar-icon">
-						<i class="fa-solid fa-clock-rotate-left"></i>
-					</span>
-	            <span>Recent Searches</span>
-
-	        </button>
-
 			<button type="button"
 			        id="reportChangeButton"
-			        class="sidebar-link">
+			        class="sidebar-link"
+			        aria-label="Report a Change"
+			        title="Report a Change">
 
 					<span class="sidebar-icon">
 						<i class="fa-solid fa-pen"></i>
@@ -76,7 +60,9 @@
 			</button>
 			<button type="button"
 			        id="requestAccountButton"
-			        class="sidebar-request-button">
+			        class="sidebar-link sidebar-request-button"
+			        aria-label="Request New Account"
+			        title="Request New Account">
 
 					<span class="request-account-icon">
 						<i class="fa-solid fa-user-plus"></i>
@@ -93,7 +79,9 @@
 
 			<button type="button"
 			        id="helpSupportButton"
-			        class="sidebar-link">
+			        class="sidebar-link"
+			        aria-label="Help and Support"
+			        title="Help and Support">
 
 					<span class="sidebar-icon">
 						<i class="fa-solid fa-headset"></i>
@@ -104,7 +92,9 @@
 
 			<button type="button"
 			        id="aboutButton"
-			        class="sidebar-link">
+			        class="sidebar-link"
+			        aria-label="About"
+			        title="About">
 
 					<span class="sidebar-icon">
 						<i class="fa-solid fa-circle-info"></i>
@@ -114,17 +104,25 @@
 			</button>
 
 	    </nav>
+	    </div>
 
 	    <div class="sidebar-footer">
-
-	        <div class="sidebar-footer-mark">
-	            ✓
-	        </div>
 
 	        <p>
 	            Better Test Data.<br>
 	            Better Quality.
 	        </p>
+
+	        <button
+	            type="button"
+	            id="sidebarToggleButton"
+	            class="sidebar-toggle"
+	            aria-controls="appSidebar"
+	            aria-expanded="true"
+	            aria-label="Collapse sidebar"
+	            title="Collapse sidebar">
+	            <i class="fa-solid fa-angles-left" aria-hidden="true"></i>
+	        </button>
 
 	    </div>
 
@@ -139,22 +137,7 @@
 	    <header class="top-bar new-top-bar">
 
 	        <div class="page-heading">
-
-				<div class="header-icon">
-				    <img
-				        src="/images/logo.png"
-				        alt="Test Data Hub logo">
-				</div>
-
-	            <div>
-	                <h1>Find the right test account</h1>
-
-	                <p>
-	                    Search, explore and reserve QA accounts
-	                    for your testing scenarios.
-	                </p>
-	            </div>
-
+	            <h1>QA Account Center</h1>
 	        </div>
 
 	        <div class="header-actions">
@@ -458,7 +441,7 @@
                     onclick="toggleServiceAddon(this)">
 
                     <i class="fa-solid fa-file-lines"></i>
-                    <span>Subscription</span>
+                    <span>Subs</span>
                     <i class="fa-solid fa-check addon-check"></i>
 
                 </button>
@@ -605,7 +588,7 @@
                     onclick="toggleServiceAddon(this)">
 
                     <i class="fa-solid fa-file-lines"></i>
-                    <span>Subscription</span>
+                    <span>Subs</span>
                     <i class="fa-solid fa-check addon-check"></i>
 
                 </button>
@@ -2960,7 +2943,7 @@
     </div>
 
 </div>
-<script src="/js/app.js?v=account-address-20261210"></script>
+<script src="/js/app.js?v=subs-label-20261210"></script>
 </body>
 </html>
 
