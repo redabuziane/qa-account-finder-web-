@@ -2481,15 +2481,13 @@
 	                        </div>
 
 	                        <button
-    type="button"
-    class="field-copy-btn"
-    onclick="copySupportEmail('reda.bouziane@bell.ca', this)">
-
-    Copy
-
-</button>
-
-</button>
+	                            type="button"
+	                            class="support-copy-btn"
+	                            aria-label="Copy Reda Bouziane's email address"
+	                            title="Copy email address"
+	                            onclick="copySupportEmail('reda.bouziane@bell.ca', this)">
+	                            <i class="fa-solid fa-copy support-copy-icon" aria-hidden="true"></i>
+	                        </button>
 
 	                    </div>
 
@@ -2514,14 +2512,14 @@
 
 	                        </div>
 
-							<button
-							type="button"
-							class="field-copy-btn"
-							onclick="copySupportEmail('adam.mahjoubi@bell.ca', this)">
-						
-							Copy
-						
-						</button>
+                            <button
+                                type="button"
+                                class="support-copy-btn"
+                                aria-label="Copy Adam Mahjoubi's email address"
+                                title="Copy email address"
+                                onclick="copySupportEmail('adam.mahjoubi@bell.ca', this)">
+                                <i class="fa-solid fa-copy support-copy-icon" aria-hidden="true"></i>
+                            </button>
 
 	                    </div>
 
@@ -2547,13 +2545,13 @@
 	                        </div>
 
 	                        <button
-    type="button"
-    class="field-copy-btn"
-    onclick="copySupportEmail('amine.ouachy@bell.ca', this)">
-
-    Copy
-
-</button>
+	                            type="button"
+	                            class="support-copy-btn"
+	                            aria-label="Copy Amine Ouachy's email address"
+	                            title="Copy email address"
+	                            onclick="copySupportEmail('amine.ouachy@bell.ca', this)">
+	                            <i class="fa-solid fa-copy support-copy-icon" aria-hidden="true"></i>
+	                        </button>
 
 	                    </div>
 
@@ -2747,8 +2745,10 @@
 					        <button
 					            type="button"
 					            class="field-copy-btn"
+					            aria-label="Copy mobility account number"
+					            title="Copy mobility account number"
 					            onclick="copyDetailValue('detailMobilityAccount', this)">
-					            Copy
+					            <i class="fa-solid fa-copy field-copy-icon" aria-hidden="true"></i>
 					        </button>
 					    </div>
 					</div>
@@ -2841,8 +2841,10 @@
 					        <button
 					            type="button"
 					            class="field-copy-btn"
+					            aria-label="Copy mobile number"
+					            title="Copy mobile number"
 					            onclick="copyDetailValue('detailMobileNumber', this)">
-					            Copy
+					            <i class="fa-solid fa-copy field-copy-icon" aria-hidden="true"></i>
 					        </button>
 					    </div>
 					</div>
@@ -2858,8 +2860,10 @@
 					        <button
 					            type="button"
 					            class="field-copy-btn"
+					            aria-label="Copy phone number"
+					            title="Copy phone number"
 					            onclick="copyDetailValue('detailPhoneNumber', this)">
-					            Copy
+					            <i class="fa-solid fa-copy field-copy-icon" aria-hidden="true"></i>
 					        </button>
 					    </div>
 					</div>
@@ -2874,6 +2878,28 @@
                 <h3>Location and Availability</h3>
 
                 <div class="details-grid">
+
+                    <div class="detail-item detail-item-wide">
+                        <span class="detail-label">
+                            Address
+                        </span>
+
+                        <div class="detail-value-row">
+                            <span id="detailAddress"
+                                  class="detail-value">
+                                Not available
+                            </span>
+
+                            <button
+                                type="button"
+                                class="field-copy-btn"
+                                aria-label="Copy address"
+                                title="Copy address"
+                                onclick="copyDetailValue('detailAddress', this)">
+                                <i class="fa-solid fa-copy field-copy-icon" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
 
                     <div class="detail-item">
                         <span class="detail-label">
@@ -2896,8 +2922,10 @@
 					        <button
 					            type="button"
 					            class="field-copy-btn"
+					            aria-label="Copy postal code"
+					            title="Copy postal code"
 					            onclick="copyDetailValue('detailPostalCode', this)">
-					            Copy
+					            <i class="fa-solid fa-copy field-copy-icon" aria-hidden="true"></i>
 					        </button>
 					    </div>
 					</div>
@@ -2915,8 +2943,10 @@
 
             <button type="button"
                     class="modal-copy-button"
+                    aria-label="Copy all account information"
+                    title="Copy all account information"
                     onclick="copyDetailsFromModal()">
-                Copy Account Information
+                <i class="fa-solid fa-copy modal-copy-icon" aria-hidden="true"></i>
             </button>
 
             <button type="button"
@@ -2930,7 +2960,7 @@
     </div>
 
 </div>
-<script src="/js/app.js?v=service-confirm-20261209"></script>
+<script src="/js/app.js?v=account-address-20261210"></script>
 </body>
 </html>
 

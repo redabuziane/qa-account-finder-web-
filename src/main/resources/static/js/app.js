@@ -1610,6 +1610,11 @@ function viewSelectedAccount() {
     );
 
 	setDetailValue(
+	    "detailAddress",
+	    selectedAccount.address
+	);
+
+	setDetailValue(
 	    "detailProvince",
 	    selectedAccount.province
 	);
@@ -1793,13 +1798,34 @@ async function copyDetailValue(elementId, button) {
 
         await navigator.clipboard.writeText(value);
 
-		button.textContent = "✓";
-		button.classList.add("copied");
+        const icon =
+            button.querySelector(".field-copy-icon");
 
-		setTimeout(() => {
-		    button.textContent = "Copy";
-		    button.classList.remove("copied");
-		}, 1200);
+        const originalLabel =
+            button.getAttribute("aria-label");
+
+        const originalTitle =
+            button.title;
+
+        if (icon) {
+            icon.classList.remove("fa-copy");
+            icon.classList.add("fa-check");
+        }
+
+        button.setAttribute("aria-label", "Value copied");
+        button.title = "Copied";
+        button.classList.add("copied");
+
+        setTimeout(() => {
+            if (icon) {
+                icon.classList.remove("fa-check");
+                icon.classList.add("fa-copy");
+            }
+
+            button.setAttribute("aria-label", originalLabel);
+            button.title = originalTitle;
+            button.classList.remove("copied");
+        }, 1200);
 
     } catch (error) {
 
@@ -1809,38 +1835,44 @@ async function copyDetailValue(elementId, button) {
         );
     }
 }
-function copySupportEmail(
+async function copySupportEmail(
     email,
     button
 ) {
 
-    navigator.clipboard.writeText(
-        email
-    );
+    const icon =
+        button.querySelector(".support-copy-icon");
 
-    const originalText =
-        button.textContent;
+    const originalLabel =
+        button.getAttribute("aria-label");
 
-    button.textContent =
-        "Copied";
+    try {
+        await navigator.clipboard.writeText(email);
 
-    button.classList.add(
-        "copied"
-    );
+        if (icon) {
+            icon.classList.remove("fa-copy");
+            icon.classList.add("fa-check");
+        }
 
-    setTimeout(
-        () => {
+        button.setAttribute("aria-label", "Email copied");
+        button.title = "Copied";
+        button.classList.add("copied");
 
-            button.textContent =
-                originalText;
+        setTimeout(() => {
+            if (icon) {
+                icon.classList.remove("fa-check");
+                icon.classList.add("fa-copy");
+            }
 
-            button.classList.remove(
-                "copied"
-            );
-
-        },
-        1500
-    );
+            button.setAttribute("aria-label", originalLabel);
+            button.title = "Copy email address";
+            button.classList.remove("copied");
+        }, 1500);
+    } catch (error) {
+        console.error("Unable to copy support email:", error);
+        button.setAttribute("aria-label", "Unable to copy email address");
+        button.title = "Unable to copy";
+    }
 }
 
 async function copyDetailsFromModal() {
@@ -1864,16 +1896,37 @@ async function copyDetailsFromModal() {
             );
 
         if (copyButton) {
+            const icon =
+                copyButton.querySelector(".modal-copy-icon");
 
-            const originalText =
-                copyButton.textContent;
+            const originalLabel =
+                copyButton.getAttribute("aria-label");
 
-            copyButton.textContent =
-                "Copied successfully";
+            if (icon) {
+                icon.classList.remove("fa-copy");
+                icon.classList.add("fa-check");
+            }
+
+            copyButton.setAttribute(
+                "aria-label",
+                "Account information copied"
+            );
+            copyButton.title = "Copied";
+            copyButton.classList.add("copied");
 
             setTimeout(() => {
-                copyButton.textContent =
-                    originalText;
+                if (icon) {
+                    icon.classList.remove("fa-check");
+                    icon.classList.add("fa-copy");
+                }
+
+                copyButton.setAttribute(
+                    "aria-label",
+                    originalLabel
+                );
+                copyButton.title =
+                    "Copy all account information";
+                copyButton.classList.remove("copied");
             }, 1800);
         }
 
@@ -2074,6 +2127,7 @@ Phone Number: ${a.phoneNumber||""}
 Status: ${a.status||""}
 Services: ${formatServicesForText(a.services)}
 Internet Platform: ${a.internetPlatform||""}
+Address: ${a.address||""}
 Province: ${a.province||""}
 Availability: ${a.availability||""}`;}
 function getFieldValue(id){const el=document.getElementById(id);return el?el.value.trim():"";}

@@ -4448,6 +4448,49 @@ body.light-mode
 
 /* Field copy buttons */
 
+.support-copy-btn {
+    width: 40px;
+    height: 32px;
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    background: #243b57;
+    color: #dce9f6;
+    border: 1px solid #3d5875;
+    border-radius: 6px;
+
+    font-size: 15px;
+}
+
+.support-copy-btn:hover {
+    background: #2f6df6;
+    border-color: #5ba6ff;
+    color: #ffffff;
+}
+
+.support-copy-btn.copied {
+    background: #167c5a;
+    border-color: #26a878;
+    color: #ffffff;
+}
+
+body.light-mode .support-copy-btn {
+    background: #edf3fa;
+    color: #234362;
+    border-color: #b8c8da;
+}
+
+body.light-mode .support-copy-btn:hover {
+    background: #1769e0;
+    color: #ffffff;
+    border-color: #1769e0;
+}
+
 .detail-value-row {
     display: flex;
     align-items: center;
@@ -4457,12 +4500,16 @@ body.light-mode
 }
 
 .field-copy-btn {
-    width: 52px;
+    width: 36px;
     height: 28px;
 
     flex-shrink: 0;
 
     padding: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
     background: #243b57;
 
@@ -4473,7 +4520,7 @@ body.light-mode
 
     border-radius: 5px;
 
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 600;
 
     text-align: center;
@@ -4519,11 +4566,26 @@ body.light-mode
 
 
 .modal-copy-button {
+    width: 40px;
+    height: 38px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
     background: #2f6df6;
+    color: #ffffff;
+    font-size: 15px;
 }
 
 .modal-copy-button:hover {
     background: #245fd6;
+}
+
+.modal-copy-button.copied {
+    background: #167c5a;
 }
 
 .modal-close-secondary {
