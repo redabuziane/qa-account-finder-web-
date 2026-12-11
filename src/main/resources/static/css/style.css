@@ -4698,14 +4698,14 @@ body.modal-open {
    ===================================================== */
 
 body.light-mode {
-    --bg: #f4f7fb;
+    --bg: #e9eef5;
 
-    --panel: #ffffff;
-    --panel-soft: #f5f8fc;
-    --panel-border: #cfdaea;
+    --panel: #f8fafd;
+    --panel-soft: #edf2f8;
+    --panel-border: #c9d5e3;
 
-    --input: #ffffff;
-    --input-border: #b5c7dc;
+    --input: #f7f9fc;
+    --input-border: #afc0d3;
 
     --text: #132b49;
     --muted: #5e7691;
@@ -4713,10 +4713,10 @@ body.light-mode {
     --primary: #1769e0;
     --primary-hover: #0f57bd;
 
-    --table-head: #e2edf9;
-    --table-row: #ffffff;
-    --table-row-hover: #edf5fd;
-    --table-border: #d9e3ee;
+    --table-head: #dce7f3;
+    --table-row: #e9eff6;
+    --table-row-hover: #d6e5f5;
+    --table-border: #d0dbe7;
 
     --switch-track: #d2dce8;
 }
@@ -5838,6 +5838,115 @@ body.light-mode .about-footer-motto {
     color: #607994;
 }
 
+/* Softer light-mode surfaces */
+body.light-mode {
+    background:
+        linear-gradient(
+            135deg,
+            #e9eef5,
+            #e5ebf3
+        );
+}
+
+body.light-mode
+.required-services,
+body.light-mode
+.filters-panel {
+    background:
+        linear-gradient(
+            145deg,
+            #f9fbfe,
+            #edf3f9
+        );
+
+    border-color: #c7d4e3;
+
+    box-shadow:
+        0 10px 26px
+        rgba(37, 61, 91, 0.10),
+        0 2px 6px
+        rgba(37, 61, 91, 0.05);
+}
+
+body.light-mode
+.service-config-panel {
+    background:
+        linear-gradient(
+            145deg,
+            #f9fbff,
+            #edf3fa
+        );
+
+    box-shadow:
+        0 14px 30px
+        rgba(37, 61, 91, 0.14),
+        0 3px 8px
+        rgba(37, 61, 91, 0.06);
+}
+
+body.light-mode
+.service-card,
+body.light-mode
+.service-primary-card {
+    background: #f7f9fc;
+
+    box-shadow:
+        0 2px 7px
+        rgba(37, 61, 91, 0.06);
+}
+
+body.light-mode
+.service-mode-option,
+body.light-mode
+.service-addon-option {
+    background: #f1f5fa;
+}
+
+body.light-mode
+.results-table-container {
+    background: #e3eaf3;
+
+    box-shadow:
+        0 8px 22px
+        rgba(37, 61, 91, 0.10),
+        0 2px 6px
+        rgba(37, 61, 91, 0.05);
+}
+
+body.light-mode
+.results-table tbody
+tr:not(.selected-account) td {
+    background: #e9eff6;
+}
+
+body.light-mode
+.results-table tbody
+tr:nth-child(even):not(.selected-account) td {
+    background: #e3eaf3;
+}
+
+body.light-mode
+.results-table tbody
+tr:not(.selected-account):hover td {
+    background: #d6e5f5;
+}
+
+body.light-mode
+.account-modal-content {
+    background:
+        linear-gradient(
+            145deg,
+            #fbfcfe,
+            #eff4f9
+        );
+
+    box-shadow:
+        0 24px 70px
+        rgba(31, 48, 70, 0.24),
+        0 4px 14px
+        rgba(31, 48, 70, 0.08);
+}
+
 /* =====================================================
    RESPONSIVE
    ===================================================== */
@@ -6906,5 +7015,68 @@ body.light-mode .switch-knob {
 }
 
 .results-table-container {
-    max-height: clamp(120px, calc(100vh - 530px), 430px);
+    max-height: clamp(120px, calc(100vh - 500px), 430px);
+}
+
+.search-footer {
+    margin-bottom: 6px;
+}
+
+.results-header {
+    margin-bottom: 4px;
+}
+
+.result-actions {
+    margin-top: 4px;
+}
+
+@media (min-width: 981px) and (min-height: 560px) {
+    .app-layout {
+        height: 100vh;
+        min-height: 0;
+    }
+
+    .app-content {
+        height: 100vh;
+        min-height: 0;
+    }
+
+    .new-top-bar {
+        flex-shrink: 0;
+    }
+
+    .main-container {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-height: 0;
+        padding-bottom: 10px;
+    }
+
+    .search-section,
+    .search-footer {
+        flex-shrink: 0;
+    }
+
+    .results-section {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .results-header,
+    .result-actions {
+        flex-shrink: 0;
+    }
+
+    .results-table-container {
+        flex: 1 1 auto;
+        min-height: 120px;
+        max-height: none;
+    }
+
+    .result-actions {
+        margin: 6px 0 0;
+    }
 }

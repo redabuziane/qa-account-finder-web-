@@ -2253,10 +2253,6 @@ if (sidebarToggleButton) {
 const themeButton=document.getElementById("themeToggle");
 const themeIcon=document.getElementById("themeIcon");
 if(themeButton){themeButton.addEventListener("click",()=>{document.body.classList.toggle("light-mode");if(themeIcon){themeIcon.innerHTML=document.body.classList.contains("light-mode")?'<circle cx="12" cy="12" r="4" stroke="white" stroke-width="2" fill="none"/><line x1="12" y1="2" x2="12" y2="5" stroke="white" stroke-width="2"/><line x1="12" y1="19" x2="12" y2="22" stroke="white" stroke-width="2"/><line x1="2" y1="12" x2="5" y2="12" stroke="white" stroke-width="2"/><line x1="19" y1="12" x2="22" y2="12" stroke="white" stroke-width="2"/>':'<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';}});}
-const refreshButton=document.getElementById("refreshDataButton");
-if(refreshButton)refreshButton.addEventListener("click",searchAccount);
-
-
 /* Close custom dropdowns when clicking elsewhere */
 
 document.addEventListener(
