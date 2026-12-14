@@ -142,7 +142,7 @@ if (selectedIconContainer) {
 
     document
         .querySelectorAll(
-            ".brand-dropdown-option"
+            "#brandDropdownMenu .brand-dropdown-option"
         )
         .forEach(item => {
 
@@ -184,7 +184,7 @@ function resetBrandDropdown() {
 
     const options =
         document.querySelectorAll(
-            ".brand-dropdown-option"
+            "#brandDropdownMenu .brand-dropdown-option"
         );
 
 
@@ -1427,6 +1427,78 @@ function openRequestAccountModal() {
     );
 }
 
+function toggleRequestAccountDropdown(trigger) {
+    const dropdown =
+        trigger.closest(".request-account-dropdown");
+
+    if (!dropdown) {
+        return;
+    }
+
+    const shouldOpen = !dropdown.classList.contains("open");
+    closeRequestAccountDropdowns();
+
+    if (shouldOpen) {
+        dropdown.classList.add("open");
+        trigger.setAttribute("aria-expanded", "true");
+    }
+}
+
+function closeRequestAccountDropdowns() {
+    document
+        .querySelectorAll(".request-account-dropdown.open")
+        .forEach(dropdown => {
+            dropdown.classList.remove("open");
+            dropdown
+                .querySelector(".brand-dropdown-trigger")
+                .setAttribute("aria-expanded", "false");
+        });
+}
+
+function selectRequestAccountDropdownOption(option) {
+    if (!option) {
+        return;
+    }
+
+    const dropdown =
+        option.closest(".request-account-dropdown");
+    const field =
+        document.getElementById(dropdown.dataset.fieldId);
+    const selectedText =
+        document.getElementById(dropdown.dataset.selectedTextId);
+    const selectedIcon =
+        dropdown.querySelector(".request-dropdown-selected-icon");
+
+    field.value = option.dataset.value || "";
+    selectedText.textContent = option.dataset.label || "";
+
+    if (option.dataset.logo) {
+        const logo = document.createElement("img");
+        logo.className = "brand-selected-logo";
+        logo.src = option.dataset.logo;
+        logo.alt = "";
+        logo.setAttribute("aria-hidden", "true");
+        selectedIcon.replaceChildren(logo);
+    } else {
+        const icon = document.createElement("i");
+        icon.className =
+            `fa-solid ${option.dataset.icon || "fa-list"}`;
+        icon.setAttribute("aria-hidden", "true");
+        selectedIcon.replaceChildren(icon);
+    }
+
+    dropdown
+        .querySelectorAll(".brand-dropdown-option")
+        .forEach(item => {
+            const selected = item === option;
+            item.classList.toggle("selected", selected);
+            item.setAttribute("aria-selected", String(selected));
+        });
+
+    closeRequestAccountDropdowns();
+    dropdown.querySelector(".brand-dropdown-trigger").focus();
+}
+
 function submitAccountRequest() {
 
     const brand =
@@ -1553,6 +1625,474 @@ function closeRequestAccountModal() {
     document.body.classList.remove(
         "modal-open"
     );
+    closeRequestAccountDropdowns();
+}
+
+function openVoidPaymentModal() {
+    const modal = document.getElementById("voidPaymentModal");
+    if (!modal) {
+        return;
+    }
+
+    modal.classList.add("modal-visible");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    document.getElementById("voidPaymentAccountNumber")?.focus();
+}
+
+function closeVoidPaymentModal() {
+    const modal = document.getElementById("voidPaymentModal");
+    if (!modal) {
+        return;
+    }
+
+    modal.classList.remove("modal-visible");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    document.getElementById("voidPaymentCardNumber").value = "";
+}
+
+function submitVoidPaymentRequest() {
+    const accountNumber = document
+        .getElementById("voidPaymentAccountNumber")
+        .value
+        .trim();
+    const cardNumber = document
+        .getElementById("voidPaymentCardNumber")
+        .value;
+
+    if (!accountNumber) {
+        alert("Please enter the Account Number.");
+        return;
+    }
+
+    if (!/^\d{16}$/.test(cardNumber)) {
+        document.getElementById("voidPaymentCardNumber").reportValidity();
+        return;
+    }
+
+    alert("Void payment request is ready to be submitted.");
+    closeVoidPaymentModal();
+}
+
+function openAppointmentModal() {
+    const modal = document.getElementById("appointmentModal");
+    if (!modal) {
+        return;
+    }
+
+    const selectedDate = parseAppointmentDate(
+        document.getElementById("appointmentDate").dataset.date
+    );
+    appointmentCalendarMonth = selectedDate
+        ? new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1)
+        : new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    renderAppointmentCalendar();
+
+    modal.classList.add("modal-visible");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    modal.querySelector('input[name="appointmentBrand"]').focus();
+}
+
+function closeAppointmentModal() {
+    const modal = document.getElementById("appointmentModal");
+    if (!modal) {
+        return;
+    }
+
+    modal.classList.remove("modal-visible");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    closeAppointmentCalendar();
+    closeAppointmentTypeDropdown();
+}
+
+function submitAppointmentRequest() {
+    const selectedBrand = document.querySelector(
+        'input[name="appointmentBrand"]:checked'
+    );
+    const typeField = document.getElementById("appointmentType");
+    const dateField = document.getElementById("appointmentDate");
+    const selectedDate = dateField.dataset.date;
+
+    if (!selectedBrand) {
+        document.querySelector('input[name="appointmentBrand"]').reportValidity();
+        return;
+    }
+
+    if (!typeField.value) {
+        alert("Please select an appointment type.");
+        document.getElementById("appointmentTypeDropdownTrigger").focus();
+        return;
+    }
+
+    if (!selectedDate) {
+        alert("Please select an appointment date.");
+        return;
+    }
+
+    alert("Appointment request is ready to be submitted.");
+    closeAppointmentModal();
+}
+
+function toggleAppointmentTypeDropdown() {
+    const dropdown =
+        document.getElementById("appointmentTypeDropdown");
+    const trigger =
+        document.getElementById("appointmentTypeDropdownTrigger");
+
+    if (!dropdown || !trigger) {
+        return;
+    }
+
+    const isOpen = dropdown.classList.toggle("open");
+    trigger.setAttribute("aria-expanded", String(isOpen));
+}
+
+function closeAppointmentTypeDropdown() {
+    const dropdown =
+        document.getElementById("appointmentTypeDropdown");
+    const trigger =
+        document.getElementById("appointmentTypeDropdownTrigger");
+
+    if (dropdown) {
+        dropdown.classList.remove("open");
+    }
+
+    if (trigger) {
+        trigger.setAttribute("aria-expanded", "false");
+    }
+}
+
+function selectAppointmentTypeOption(option) {
+    if (!option) {
+        return;
+    }
+
+    const typeField =
+        document.getElementById("appointmentType");
+    const selectedText =
+        document.getElementById("appointmentTypeSelectedText");
+    const options =
+        document.querySelectorAll(
+            "#appointmentTypeDropdownMenu .brand-dropdown-option"
+        );
+
+    typeField.value = option.dataset.value || "";
+    selectedText.textContent = option.dataset.label || "Select type";
+
+    options.forEach(item => {
+        const selected = item === option;
+        item.classList.toggle("selected", selected);
+        item.setAttribute("aria-selected", String(selected));
+    });
+
+    closeAppointmentTypeDropdown();
+    document.getElementById("appointmentTypeDropdownTrigger").focus();
+}
+
+let appointmentCalendarMonth =
+    new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+
+function formatAppointmentDate(date) {
+    return date.toLocaleDateString(undefined, {
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+    });
+}
+
+function formatAppointmentDateValue(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+}
+
+function parseAppointmentDate(value) {
+    if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+        return null;
+    }
+
+    const [year, month, day] = value.split("-").map(Number);
+    return new Date(year, month - 1, day);
+}
+
+function renderAppointmentCalendar() {
+    const monthHeading =
+        document.getElementById("appointmentCalendarMonth");
+    const daysContainer =
+        document.getElementById("appointmentCalendarDays");
+
+    if (!monthHeading || !daysContainer) {
+        return;
+    }
+
+    const selectedDate =
+        document.getElementById("appointmentDate").dataset.date;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const firstOfMonth = new Date(
+        appointmentCalendarMonth.getFullYear(),
+        appointmentCalendarMonth.getMonth(),
+        1
+    );
+    const gridStart = new Date(firstOfMonth);
+    gridStart.setDate(gridStart.getDate() - firstOfMonth.getDay());
+    const daysInMonth = new Date(
+        appointmentCalendarMonth.getFullYear(),
+        appointmentCalendarMonth.getMonth() + 1,
+        0
+    ).getDate();
+    const visibleDayCount =
+        Math.ceil((firstOfMonth.getDay() + daysInMonth) / 7) * 7;
+
+    monthHeading.textContent =
+        appointmentCalendarMonth.toLocaleDateString(undefined, {
+            month: "long",
+            year: "numeric"
+        });
+    document.querySelectorAll("[data-calendar-shift]").forEach(button => {
+        button.disabled =
+            Number(button.dataset.calendarShift) < 0
+            && appointmentCalendarMonth.getFullYear() === today.getFullYear()
+            && appointmentCalendarMonth.getMonth() === today.getMonth();
+    });
+
+    daysContainer.replaceChildren();
+
+    for (let index = 0; index < visibleDayCount; index++) {
+        const date = new Date(gridStart);
+        date.setDate(gridStart.getDate() + index);
+        date.setHours(0, 0, 0, 0);
+
+        const dateValue = formatAppointmentDateValue(date);
+        const dayButton = document.createElement("button");
+        dayButton.type = "button";
+        dayButton.className = "appointment-calendar-day";
+        dayButton.setAttribute("role", "gridcell");
+        dayButton.setAttribute(
+            "aria-label",
+            formatAppointmentDate(date)
+        );
+        dayButton.dataset.calendarDate = dateValue;
+        dayButton.textContent = String(date.getDate());
+
+        if (date.getMonth() !== appointmentCalendarMonth.getMonth()) {
+            dayButton.classList.add("is-outside-month");
+        }
+
+        if (dateValue === selectedDate) {
+            dayButton.classList.add("is-selected");
+            dayButton.setAttribute("aria-pressed", "true");
+        }
+
+        if (dateValue === formatAppointmentDateValue(today)) {
+            dayButton.classList.add("is-today");
+        }
+
+        if (date < today) {
+            dayButton.disabled = true;
+        }
+
+        daysContainer.appendChild(dayButton);
+    }
+}
+
+function openAppointmentCalendar() {
+    const calendar =
+        document.getElementById("appointmentCalendar");
+    const dateField =
+        document.getElementById("appointmentDate");
+    const toggle =
+        document.getElementById("appointmentCalendarToggle");
+
+    if (!calendar || !dateField || !toggle) {
+        return;
+    }
+
+    calendar.classList.add("is-open");
+    calendar.setAttribute("aria-hidden", "false");
+    dateField.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-expanded", "true");
+    renderAppointmentCalendar();
+    positionAppointmentCalendar();
+}
+
+function closeAppointmentCalendar() {
+    const calendar =
+        document.getElementById("appointmentCalendar");
+    const dateField =
+        document.getElementById("appointmentDate");
+    const toggle =
+        document.getElementById("appointmentCalendarToggle");
+
+    if (!calendar || !dateField || !toggle) {
+        return;
+    }
+
+    calendar.classList.remove("is-open");
+    calendar.setAttribute("aria-hidden", "true");
+    dateField.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-expanded", "false");
+}
+
+function toggleAppointmentCalendar() {
+    const calendar =
+        document.getElementById("appointmentCalendar");
+
+    if (calendar?.classList.contains("is-open")) {
+        closeAppointmentCalendar();
+    } else {
+        openAppointmentCalendar();
+    }
+}
+
+function positionAppointmentCalendar() {
+    const calendar =
+        document.getElementById("appointmentCalendar");
+
+    if (!calendar?.classList.contains("is-open")) {
+        return;
+    }
+
+    const dateField =
+        document.getElementById("appointmentDate");
+    const picker =
+        dateField.closest(".appointment-date-picker");
+    const modalBody =
+        calendar.closest(".account-modal-body");
+    const fieldRect = dateField.getBoundingClientRect();
+    const pickerRect = picker.getBoundingClientRect();
+    const bodyRect = modalBody.getBoundingClientRect();
+    const calendarWidth = calendar.offsetWidth;
+    const calendarHeight = calendar.offsetHeight;
+    const minimumTop = bodyRect.top + 8;
+    const maximumTop = bodyRect.bottom - calendarHeight - 8;
+    const desiredTop = fieldRect.bottom + 8;
+    const top = maximumTop < minimumTop
+        ? minimumTop
+        : Math.min(Math.max(desiredTop, minimumTop), maximumTop);
+    const viewportLeft = Math.min(
+        Math.max(8, fieldRect.right - calendarWidth),
+        window.innerWidth - calendarWidth - 8
+    );
+
+    calendar.style.top = `${top - pickerRect.top}px`;
+    calendar.style.left = `${viewportLeft - pickerRect.left}px`;
+}
+
+function selectAppointmentDate(value) {
+    const date = parseAppointmentDate(value);
+    const dateField = document.getElementById("appointmentDate");
+
+    if (!date || date < new Date(
+        new Date().getFullYear(),
+        new Date().getMonth(),
+        new Date().getDate()
+    )) {
+        return;
+    }
+
+    dateField.dataset.date = value;
+    dateField.value = formatAppointmentDate(date);
+    closeAppointmentCalendar();
+}
+
+const appointmentCalendarToggle =
+    document.getElementById("appointmentCalendarToggle");
+
+if (appointmentCalendarToggle) {
+    appointmentCalendarToggle.addEventListener(
+        "click",
+        toggleAppointmentCalendar
+    );
+}
+
+const appointmentDateField =
+    document.getElementById("appointmentDate");
+
+if (appointmentDateField) {
+    appointmentDateField.addEventListener(
+        "click",
+        toggleAppointmentCalendar
+    );
+    appointmentDateField.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            toggleAppointmentCalendar();
+        }
+    });
+    window.addEventListener("resize", positionAppointmentCalendar);
+    window.addEventListener("scroll", positionAppointmentCalendar, true);
+}
+
+const appointmentModalBody =
+    document.querySelector("#appointmentModal .account-modal-body");
+
+if (appointmentModalBody) {
+    appointmentModalBody.addEventListener(
+        "scroll",
+        positionAppointmentCalendar
+    );
+}
+
+const appointmentCalendarDays =
+    document.getElementById("appointmentCalendarDays");
+
+if (appointmentCalendarDays) {
+    appointmentCalendarDays.addEventListener("click", event => {
+        const dayButton =
+            event.target.closest("[data-calendar-date]");
+        if (dayButton && !dayButton.disabled) {
+            selectAppointmentDate(dayButton.dataset.calendarDate);
+        }
+    });
+}
+
+document.querySelectorAll("[data-calendar-shift]").forEach(button => {
+    button.addEventListener("click", () => {
+        appointmentCalendarMonth = new Date(
+            appointmentCalendarMonth.getFullYear(),
+            appointmentCalendarMonth.getMonth()
+                + Number(button.dataset.calendarShift),
+            1
+        );
+        renderAppointmentCalendar();
+    });
+});
+
+const appointmentCalendarToday =
+    document.getElementById("appointmentCalendarToday");
+
+if (appointmentCalendarToday) {
+    appointmentCalendarToday.addEventListener("click", () => {
+        const today = new Date();
+        selectAppointmentDate(formatAppointmentDateValue(today));
+    });
+}
+
+document.addEventListener("click", event => {
+    const calendar =
+        document.getElementById("appointmentCalendar");
+
+    if (
+        calendar?.classList.contains("is-open")
+        && !event.target.closest(".appointment-date-picker")
+    ) {
+        closeAppointmentCalendar();
+    }
+});
+
+const voidPaymentCardNumber =
+    document.getElementById("voidPaymentCardNumber");
+
+if (voidPaymentCardNumber) {
+    voidPaymentCardNumber.addEventListener("input", () => {
+        voidPaymentCardNumber.value =
+            voidPaymentCardNumber.value.replace(/\D/g, "").slice(0, 16);
+    });
 }
 
 function viewSelectedAccount() {
@@ -2288,6 +2828,44 @@ document.addEventListener(
         if (event.key === "Escape") {
             closeBrandDropdown();
             closeAllQaDropdowns();
+            const voidPaymentModal =
+                document.getElementById("voidPaymentModal");
+            const appointmentModal =
+                document.getElementById("appointmentModal");
+            const requestAccountModal =
+                document.getElementById("requestAccountModal");
+            const openRequestDropdown =
+                document.querySelector(
+                    "#requestAccountModal .request-account-dropdown.open"
+                );
+
+            if (
+                requestAccountModal?.classList.contains("modal-visible")
+                && openRequestDropdown
+            ) {
+                closeRequestAccountDropdowns();
+                openRequestDropdown
+                    .querySelector(".brand-dropdown-trigger")
+                    .focus();
+            } else if (voidPaymentModal?.classList.contains("modal-visible")) {
+                closeVoidPaymentModal();
+            } else if (appointmentModal?.classList.contains("modal-visible")) {
+                const typeDropdown =
+                    document.getElementById("appointmentTypeDropdown");
+                const calendar =
+                    document.getElementById("appointmentCalendar");
+
+                if (typeDropdown?.classList.contains("open")) {
+                    closeAppointmentTypeDropdown();
+                    document.getElementById(
+                        "appointmentTypeDropdownTrigger"
+                    ).focus();
+                } else if (calendar?.classList.contains("is-open")) {
+                    closeAppointmentCalendar();
+                } else {
+                    closeAppointmentModal();
+                }
+            }
         }
     }
 );
@@ -2302,6 +2880,21 @@ if (requestAccountButton) {
         openRequestAccountModal
     );
 }
+
+const voidPaymentButton =
+    document.getElementById("voidPaymentButton");
+
+if (voidPaymentButton) {
+    voidPaymentButton.addEventListener("click", openVoidPaymentModal);
+}
+
+const appointmentButton =
+    document.getElementById("appointmentButton");
+
+if (appointmentButton) {
+    appointmentButton.addEventListener("click", openAppointmentModal);
+}
+
 const reportChangeButton =
     document.getElementById(
         "reportChangeButton"
@@ -2359,6 +2952,27 @@ document.addEventListener(
         ) {
             closeBrandDropdown();
         }
+
+        const appointmentTypeDropdown =
+            document.getElementById("appointmentTypeDropdown");
+
+        if (
+            appointmentTypeDropdown
+            && !appointmentTypeDropdown.contains(event.target)
+        ) {
+            closeAppointmentTypeDropdown();
+        }
+
+        document
+            .querySelectorAll(".request-account-dropdown")
+            .forEach(dropdown => {
+                if (!dropdown.contains(event.target)) {
+                    dropdown.classList.remove("open");
+                    dropdown
+                        .querySelector(".brand-dropdown-trigger")
+                        .setAttribute("aria-expanded", "false");
+                }
+            });
     }
 );
 

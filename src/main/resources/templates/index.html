@@ -71,6 +71,26 @@
 			    <span>Request New Account</span>
 
 			</button>
+			<button type="button"
+			        id="voidPaymentButton"
+			        class="sidebar-link"
+			        aria-label="Void Payment"
+			        title="Void Payment">
+					<span class="sidebar-icon">
+						<i class="fa-solid fa-credit-card" aria-hidden="true"></i>
+					</span>
+			    <span>Void Payment</span>
+			</button>
+			<button type="button"
+			        id="appointmentButton"
+			        class="sidebar-link"
+			        aria-label="Appointment"
+			        title="Appointment">
+					<span class="sidebar-icon">
+						<i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+					</span>
+			    <span>Appointment</span>
+			</button>
 	    </nav>
 
 	    <div class="sidebar-divider"></div>
@@ -1774,27 +1794,81 @@
 
 	                    <div class="request-field">
 
-	                        <label for="requestBrand">
-	                            Brand
-	                        </label>
-
-	                        <select id="requestBrand">
-								<option value="" selected disabled hidden>
-								    Select Brand
-								</option>
-
-	                            <option value="Bell">
-	                                Bell
-	                            </option>
-
-	                            <option value="Virgin Plus">
-	                                Virgin Plus
-	                            </option>
-
-	                            <option value="Lucky Mobile">
-	                                Lucky Mobile
-	                            </option>
-	                        </select>
+	                        <label id="requestBrandLabel">Brand</label>
+	                        <input type="hidden" id="requestBrand" value="">
+	                        <div id="requestBrandDropdown"
+	                             class="brand-dropdown request-account-dropdown"
+	                             data-field-id="requestBrand"
+	                             data-selected-text-id="requestBrandSelectedText">
+	                            <button type="button"
+	                                    class="brand-dropdown-trigger"
+	                                    aria-haspopup="listbox"
+	                                    aria-expanded="false"
+	                                    aria-labelledby="requestBrandLabel requestBrandSelectedText"
+	                                    aria-controls="requestBrandDropdownMenu"
+	                                    onclick="toggleRequestAccountDropdown(this)">
+	                                <span class="brand-trigger-content">
+	                                    <span class="brand-trigger-icon request-dropdown-selected-icon">
+	                                        <i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i>
+	                                    </span>
+	                                    <span id="requestBrandSelectedText">Select Brand</span>
+	                                </span>
+	                                <i class="fa-solid fa-chevron-down brand-dropdown-arrow" aria-hidden="true"></i>
+	                            </button>
+	                            <div id="requestBrandDropdownMenu"
+	                                 class="brand-dropdown-menu"
+	                                 role="listbox"
+	                                 aria-labelledby="requestBrandLabel">
+	                                <button type="button"
+	                                        class="brand-dropdown-option"
+	                                        role="option"
+	                                        aria-selected="false"
+	                                        data-value="Bell"
+	                                        data-label="Bell"
+	                                        data-logo="/images/brands/bell-logo.png"
+	                                        onclick="selectRequestAccountDropdownOption(this)">
+	                                    <span class="brand-option-content">
+	                                        <span class="brand-option-icon brand-logo-icon">
+	                                            <img src="/images/brands/bell-logo.png" alt="" aria-hidden="true">
+	                                        </span>
+	                                        <span>Bell</span>
+	                                    </span>
+	                                    <i class="fa-solid fa-check brand-option-check" aria-hidden="true"></i>
+	                                </button>
+	                                <button type="button"
+	                                        class="brand-dropdown-option"
+	                                        role="option"
+	                                        aria-selected="false"
+	                                        data-value="Virgin Plus"
+	                                        data-label="Virgin Plus"
+	                                        data-logo="/images/brands/virgin-plus-logo.png"
+	                                        onclick="selectRequestAccountDropdownOption(this)">
+	                                    <span class="brand-option-content">
+	                                        <span class="brand-option-icon brand-logo-icon">
+	                                            <img src="/images/brands/virgin-plus-logo.png" alt="" aria-hidden="true">
+	                                        </span>
+	                                        <span>Virgin Plus</span>
+	                                    </span>
+	                                    <i class="fa-solid fa-check brand-option-check" aria-hidden="true"></i>
+	                                </button>
+	                                <button type="button"
+	                                        class="brand-dropdown-option"
+	                                        role="option"
+	                                        aria-selected="false"
+	                                        data-value="Lucky Mobile"
+	                                        data-label="Lucky Mobile"
+	                                        data-logo="/images/brands/lucky-mobile-logo.png"
+	                                        onclick="selectRequestAccountDropdownOption(this)">
+	                                    <span class="brand-option-content">
+	                                        <span class="brand-option-icon brand-logo-icon">
+	                                            <img src="/images/brands/lucky-mobile-logo.png" alt="" aria-hidden="true">
+	                                        </span>
+	                                        <span>Lucky Mobile</span>
+	                                    </span>
+	                                    <i class="fa-solid fa-check brand-option-check" aria-hidden="true"></i>
+	                                </button>
+	                            </div>
+	                        </div>
 
 	                    </div>
 
@@ -1803,23 +1877,61 @@
 
 	                    <div class="request-field">
 
-	                        <label for="requestAccountState">
-	                            Account State
-	                        </label>
-
-	                        <select id="requestAccountState">
-								<option value="" selected disabled hidden>
-								    Select State
-								</option>
-
-	                            <option value="ACTIVE">
-	                                Active
-	                            </option>
-
-	                            <option value="SUSPENDED">
-	                                Suspended
-	                            </option>
-	                        </select>
+	                        <label id="requestAccountStateLabel">Account State</label>
+	                        <input type="hidden" id="requestAccountState" value="">
+	                        <div id="requestAccountStateDropdown"
+	                             class="brand-dropdown request-account-dropdown"
+	                             data-field-id="requestAccountState"
+	                             data-selected-text-id="requestAccountStateSelectedText">
+	                            <button type="button"
+	                                    class="brand-dropdown-trigger"
+	                                    aria-haspopup="listbox"
+	                                    aria-expanded="false"
+	                                    aria-labelledby="requestAccountStateLabel requestAccountStateSelectedText"
+	                                    aria-controls="requestAccountStateDropdownMenu"
+	                                    onclick="toggleRequestAccountDropdown(this)">
+	                                <span class="brand-trigger-content">
+	                                    <span class="brand-trigger-icon request-dropdown-selected-icon">
+	                                        <i class="fa-solid fa-circle-dot" aria-hidden="true"></i>
+	                                    </span>
+	                                    <span id="requestAccountStateSelectedText">Select State</span>
+	                                </span>
+	                                <i class="fa-solid fa-chevron-down brand-dropdown-arrow" aria-hidden="true"></i>
+	                            </button>
+	                            <div id="requestAccountStateDropdownMenu"
+	                                 class="brand-dropdown-menu"
+	                                 role="listbox"
+	                                 aria-labelledby="requestAccountStateLabel">
+	                                <button type="button"
+	                                        class="brand-dropdown-option"
+	                                        role="option"
+	                                        aria-selected="false"
+	                                        data-value="ACTIVE"
+	                                        data-label="Active"
+	                                        data-icon="fa-circle-check"
+	                                        onclick="selectRequestAccountDropdownOption(this)">
+	                                    <span class="brand-option-content">
+	                                        <span class="brand-option-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+	                                        <span>Active</span>
+	                                    </span>
+	                                    <i class="fa-solid fa-check brand-option-check" aria-hidden="true"></i>
+	                                </button>
+	                                <button type="button"
+	                                        class="brand-dropdown-option"
+	                                        role="option"
+	                                        aria-selected="false"
+	                                        data-value="SUSPENDED"
+	                                        data-label="Suspended"
+	                                        data-icon="fa-circle-pause"
+	                                        onclick="selectRequestAccountDropdownOption(this)">
+	                                    <span class="brand-option-content">
+	                                        <span class="brand-option-icon"><i class="fa-solid fa-circle-pause" aria-hidden="true"></i></span>
+	                                        <span>Suspended</span>
+	                                    </span>
+	                                    <i class="fa-solid fa-check brand-option-check" aria-hidden="true"></i>
+	                                </button>
+	                            </div>
+	                        </div>
 
 	                    </div>
 
@@ -1828,33 +1940,89 @@
 
 	                    <div class="request-field">
 
-	                        <label for="requestCustomerType">
-	                            Customer Type
-	                        </label>
-
-	                        <select id="requestCustomerType">
-
-								<option value="" selected disabled hidden>
-								    Select Customer Type
-								</option>
-
-	                            <option value="Consumer Personal">
-	                                Consumer Personal
-	                            </option>
-
-	                            <option value="Small Business">
-	                                Small Business
-	                            </option>
-
-	                            <option value="Personal Prepaid">
-	                                Personal Prepaid
-	                            </option>
-
-	                            <option value="Corporate-EPP">
-	                                Corporate-EPP
-	                            </option>
-
-	                        </select>
+	                        <label id="requestCustomerTypeLabel">Customer Type</label>
+	                        <input type="hidden" id="requestCustomerType" value="">
+	                        <div id="requestCustomerTypeDropdown"
+	                             class="brand-dropdown request-account-dropdown"
+	                             data-field-id="requestCustomerType"
+	                             data-selected-text-id="requestCustomerTypeSelectedText">
+	                            <button type="button"
+	                                    class="brand-dropdown-trigger"
+	                                    aria-haspopup="listbox"
+	                                    aria-expanded="false"
+	                                    aria-labelledby="requestCustomerTypeLabel requestCustomerTypeSelectedText"
+	                                    aria-controls="requestCustomerTypeDropdownMenu"
+	                                    onclick="toggleRequestAccountDropdown(this)">
+	                                <span class="brand-trigger-content">
+	                                    <span class="brand-trigger-icon request-dropdown-selected-icon">
+	                                        <i class="fa-solid fa-user-group" aria-hidden="true"></i>
+	                                    </span>
+	                                    <span id="requestCustomerTypeSelectedText">Select Customer Type</span>
+	                                </span>
+	                                <i class="fa-solid fa-chevron-down brand-dropdown-arrow" aria-hidden="true"></i>
+	                            </button>
+	                            <div id="requestCustomerTypeDropdownMenu"
+	                                 class="brand-dropdown-menu"
+	                                 role="listbox"
+	                                 aria-labelledby="requestCustomerTypeLabel">
+	                                <button type="button"
+	                                        class="brand-dropdown-option"
+	                                        role="option"
+	                                        aria-selected="false"
+	                                        data-value="Consumer Personal"
+	                                        data-label="Consumer Personal"
+	                                        data-icon="fa-user"
+	                                        onclick="selectRequestAccountDropdownOption(this)">
+	                                    <span class="brand-option-content">
+	                                        <span class="brand-option-icon"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
+	                                        <span>Consumer Personal</span>
+	                                    </span>
+	                                    <i class="fa-solid fa-check brand-option-check" aria-hidden="true"></i>
+	                                </button>
+	                                <button type="button"
+	                                        class="brand-dropdown-option"
+	                                        role="option"
+	                                        aria-selected="false"
+	                                        data-value="Small Business"
+	                                        data-label="Small Business"
+	                                        data-icon="fa-briefcase"
+	                                        onclick="selectRequestAccountDropdownOption(this)">
+	                                    <span class="brand-option-content">
+	                                        <span class="brand-option-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+	                                        <span>Small Business</span>
+	                                    </span>
+	                                    <i class="fa-solid fa-check brand-option-check" aria-hidden="true"></i>
+	                                </button>
+	                                <button type="button"
+	                                        class="brand-dropdown-option"
+	                                        role="option"
+	                                        aria-selected="false"
+	                                        data-value="Personal Prepaid"
+	                                        data-label="Personal Prepaid"
+	                                        data-icon="fa-mobile-screen-button"
+	                                        onclick="selectRequestAccountDropdownOption(this)">
+	                                    <span class="brand-option-content">
+	                                        <span class="brand-option-icon"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></span>
+	                                        <span>Personal Prepaid</span>
+	                                    </span>
+	                                    <i class="fa-solid fa-check brand-option-check" aria-hidden="true"></i>
+	                                </button>
+	                                <button type="button"
+	                                        class="brand-dropdown-option"
+	                                        role="option"
+	                                        aria-selected="false"
+	                                        data-value="Corporate-EPP"
+	                                        data-label="Corporate-EPP"
+	                                        data-icon="fa-building"
+	                                        onclick="selectRequestAccountDropdownOption(this)">
+	                                    <span class="brand-option-content">
+	                                        <span class="brand-option-icon"><i class="fa-solid fa-building" aria-hidden="true"></i></span>
+	                                        <span>Corporate-EPP</span>
+	                                    </span>
+	                                    <i class="fa-solid fa-check brand-option-check" aria-hidden="true"></i>
+	                                </button>
+	                            </div>
+	                        </div>
 
 	                    </div>
 
@@ -1863,78 +2031,110 @@
 
 	                    <div class="request-field">
 
-	                        <label for="requestProvince">
-	                            Province
-	                        </label>
-
-	                        <select id="requestProvince">
-
-								<option value="" selected disabled hidden>
-								    Select Province
-								</option>
-
-	                            <option value="QUEBEC">
-	                                QUEBEC
-	                            </option>
-
-	                            <option value="ONTARIO">
-	                                ONTARIO
-	                            </option>
-
-	                            <option value="MANITOBA">
-	                                MANITOBA
-	                            </option>
-
-	                            <option value="BRITISH COLUMBIA">
-	                                BRITISH COLUMBIA
-	                            </option>
-
-	                            <option value="NEW BRUNSWICK">
-	                                NEW BRUNSWICK
-	                            </option>
-
-	                            <option value="SASKATCHEWAN">
-	                                SASKATCHEWAN
-	                            </option>
-
-	                        </select>
+	                        <label id="requestProvinceLabel">Province</label>
+	                        <input type="hidden" id="requestProvince" value="">
+	                        <div id="requestProvinceDropdown"
+	                             class="brand-dropdown request-account-dropdown"
+	                             data-field-id="requestProvince"
+	                             data-selected-text-id="requestProvinceSelectedText">
+	                            <button type="button"
+	                                    class="brand-dropdown-trigger"
+	                                    aria-haspopup="listbox"
+	                                    aria-expanded="false"
+	                                    aria-labelledby="requestProvinceLabel requestProvinceSelectedText"
+	                                    aria-controls="requestProvinceDropdownMenu"
+	                                    onclick="toggleRequestAccountDropdown(this)">
+	                                <span class="brand-trigger-content">
+	                                    <span class="brand-trigger-icon request-dropdown-selected-icon">
+	                                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+	                                    </span>
+	                                    <span id="requestProvinceSelectedText">Select Province</span>
+	                                </span>
+	                                <i class="fa-solid fa-chevron-down brand-dropdown-arrow" aria-hidden="true"></i>
+	                            </button>
+	                            <div id="requestProvinceDropdownMenu"
+	                                 class="brand-dropdown-menu"
+	                                 role="listbox"
+	                                 aria-labelledby="requestProvinceLabel">
+	                                <button type="button" class="brand-dropdown-option" role="option" aria-selected="false" data-value="QUEBEC" data-label="QUEBEC" data-icon="fa-location-dot" onclick="selectRequestAccountDropdownOption(this)">
+	                                    <span class="brand-option-content"><span class="brand-option-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><span>QUEBEC</span></span>
+	                                    <i class="fa-solid fa-check brand-option-check" aria-hidden="true"></i>
+	                                </button>
+	                                <button type="button" class="brand-dropdown-option" role="option" aria-selected="false" data-value="ONTARIO" data-label="ONTARIO" data-icon="fa-location-dot" onclick="selectRequestAccountDropdownOption(this)">
+	                                    <span class="brand-option-content"><span class="brand-option-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><span>ONTARIO</span></span>
+	                                    <i class="fa-solid fa-check brand-option-check" aria-hidden="true"></i>
+	                                </button>
+	                                <button type="button" class="brand-dropdown-option" role="option" aria-selected="false" data-value="MANITOBA" data-label="MANITOBA" data-icon="fa-location-dot" onclick="selectRequestAccountDropdownOption(this)">
+	                                    <span class="brand-option-content"><span class="brand-option-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><span>MANITOBA</span></span>
+	                                    <i class="fa-solid fa-check brand-option-check" aria-hidden="true"></i>
+	                                </button>
+	                                <button type="button" class="brand-dropdown-option" role="option" aria-selected="false" data-value="BRITISH COLUMBIA" data-label="BRITISH COLUMBIA" data-icon="fa-location-dot" onclick="selectRequestAccountDropdownOption(this)">
+	                                    <span class="brand-option-content"><span class="brand-option-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><span>BRITISH COLUMBIA</span></span>
+	                                    <i class="fa-solid fa-check brand-option-check" aria-hidden="true"></i>
+	                                </button>
+	                                <button type="button" class="brand-dropdown-option" role="option" aria-selected="false" data-value="NEW BRUNSWICK" data-label="NEW BRUNSWICK" data-icon="fa-location-dot" onclick="selectRequestAccountDropdownOption(this)">
+	                                    <span class="brand-option-content"><span class="brand-option-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><span>NEW BRUNSWICK</span></span>
+	                                    <i class="fa-solid fa-check brand-option-check" aria-hidden="true"></i>
+	                                </button>
+	                                <button type="button" class="brand-dropdown-option" role="option" aria-selected="false" data-value="SASKATCHEWAN" data-label="SASKATCHEWAN" data-icon="fa-location-dot" onclick="selectRequestAccountDropdownOption(this)">
+	                                    <span class="brand-option-content"><span class="brand-option-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><span>SASKATCHEWAN</span></span>
+	                                    <i class="fa-solid fa-check brand-option-check" aria-hidden="true"></i>
+	                                </button>
+	                            </div>
+	                        </div>
 
 	                    </div>
 						<!-- ACCOUNT TYPE -->
 
 						<div class="request-field">
 
-						    <label for="requestAccountType">
-						        Account Type
-						    </label>
-
-						    <select id="requestAccountType">
-
-								<option value="" selected disabled hidden>
-								    Select Account Type
-								</option>
-
-						        <option value="OMF">
-						            OMF
-						        </option>
-
-						        <option value="ACUT">
-						            ACUT
-						        </option>
-
-						        <option value="CLP">
-						            CLP
-						        </option>
-
-						        <option value="CRP">
-						            CRP
-						        </option>
-
-						        <option value="AUL">
-						            AUL
-						        </option>
-
-						    </select>
+						    <label id="requestAccountTypeLabel">Account Type</label>
+						    <input type="hidden" id="requestAccountType" value="">
+						    <div id="requestAccountTypeDropdown"
+						         class="brand-dropdown request-account-dropdown"
+						         data-field-id="requestAccountType"
+						         data-selected-text-id="requestAccountTypeSelectedText">
+						        <button type="button"
+						                class="brand-dropdown-trigger"
+						                aria-haspopup="listbox"
+						                aria-expanded="false"
+						                aria-labelledby="requestAccountTypeLabel requestAccountTypeSelectedText"
+						                aria-controls="requestAccountTypeDropdownMenu"
+						                onclick="toggleRequestAccountDropdown(this)">
+						            <span class="brand-trigger-content">
+						                <span class="brand-trigger-icon request-dropdown-selected-icon">
+						                    <i class="fa-solid fa-ticket-simple" aria-hidden="true"></i>
+						                </span>
+						                <span id="requestAccountTypeSelectedText">Select Account Type</span>
+						            </span>
+						            <i class="fa-solid fa-chevron-down brand-dropdown-arrow" aria-hidden="true"></i>
+						        </button>
+						        <div id="requestAccountTypeDropdownMenu"
+						             class="brand-dropdown-menu"
+						             role="listbox"
+						             aria-labelledby="requestAccountTypeLabel">
+						            <button type="button" class="brand-dropdown-option" role="option" aria-selected="false" data-value="OMF" data-label="OMF" data-icon="fa-ticket-simple" onclick="selectRequestAccountDropdownOption(this)">
+						                <span class="brand-option-content"><span class="brand-option-icon"><i class="fa-solid fa-ticket-simple" aria-hidden="true"></i></span><span>OMF</span></span>
+						                <i class="fa-solid fa-check brand-option-check" aria-hidden="true"></i>
+						            </button>
+						            <button type="button" class="brand-dropdown-option" role="option" aria-selected="false" data-value="ACUT" data-label="ACUT" data-icon="fa-ticket-simple" onclick="selectRequestAccountDropdownOption(this)">
+						                <span class="brand-option-content"><span class="brand-option-icon"><i class="fa-solid fa-ticket-simple" aria-hidden="true"></i></span><span>ACUT</span></span>
+						                <i class="fa-solid fa-check brand-option-check" aria-hidden="true"></i>
+						            </button>
+						            <button type="button" class="brand-dropdown-option" role="option" aria-selected="false" data-value="CLP" data-label="CLP" data-icon="fa-ticket-simple" onclick="selectRequestAccountDropdownOption(this)">
+						                <span class="brand-option-content"><span class="brand-option-icon"><i class="fa-solid fa-ticket-simple" aria-hidden="true"></i></span><span>CLP</span></span>
+						                <i class="fa-solid fa-check brand-option-check" aria-hidden="true"></i>
+						            </button>
+						            <button type="button" class="brand-dropdown-option" role="option" aria-selected="false" data-value="CRP" data-label="CRP" data-icon="fa-ticket-simple" onclick="selectRequestAccountDropdownOption(this)">
+						                <span class="brand-option-content"><span class="brand-option-icon"><i class="fa-solid fa-ticket-simple" aria-hidden="true"></i></span><span>CRP</span></span>
+						                <i class="fa-solid fa-check brand-option-check" aria-hidden="true"></i>
+						            </button>
+						            <button type="button" class="brand-dropdown-option" role="option" aria-selected="false" data-value="AUL" data-label="AUL" data-icon="fa-ticket-simple" onclick="selectRequestAccountDropdownOption(this)">
+						                <span class="brand-option-content"><span class="brand-option-icon"><i class="fa-solid fa-ticket-simple" aria-hidden="true"></i></span><span>AUL</span></span>
+						                <i class="fa-solid fa-check brand-option-check" aria-hidden="true"></i>
+						            </button>
+						        </div>
+						    </div>
 
 						</div>
 	                </div>
@@ -2083,6 +2283,276 @@
 
 	</div>
 	
+	<!-- =====================================================
+	     VOID PAYMENT MODAL
+	     ===================================================== -->
+
+	<div id="voidPaymentModal"
+	     class="account-modal"
+	     aria-hidden="true">
+
+	    <div class="account-modal-overlay"
+	         onclick="closeVoidPaymentModal()">
+	    </div>
+
+	    <section class="account-modal-content service-request-modal-content"
+	             role="dialog"
+	             aria-modal="true"
+	             aria-labelledby="voidPaymentTitle">
+
+	        <div class="account-modal-header">
+	            <div>
+	                <p class="modal-eyebrow">PAYMENT REQUEST</p>
+	                <h2 id="voidPaymentTitle">Void Payment</h2>
+	            </div>
+	            <button type="button"
+	                    class="modal-close-button"
+	                    aria-label="Close void payment form"
+	                    onclick="closeVoidPaymentModal()">×</button>
+	        </div>
+
+	        <div class="account-modal-body">
+	            <p class="service-request-intro">
+	                Enter the account and card details for the payment you want to void.
+	            </p>
+	            <div class="request-form-grid">
+	                <div class="request-field">
+	                    <label for="voidPaymentAccountNumber">Account number <span aria-hidden="true">*</span></label>
+	                    <input id="voidPaymentAccountNumber"
+	                           name="accountNumber"
+	                           type="text"
+	                           autocomplete="off"
+	                           required>
+	                </div>
+	                <div class="request-field">
+	                    <label for="voidPaymentCardNumber">Credit card number <span aria-hidden="true">*</span></label>
+	                    <input id="voidPaymentCardNumber"
+	                           name="cardNumber"
+	                           type="text"
+	                           inputmode="numeric"
+	                           autocomplete="cc-number"
+	                           maxlength="16"
+	                           minlength="16"
+	                           pattern="[0-9]{16}"
+	                           aria-describedby="voidPaymentCardHelp"
+	                           required>
+	                    <small id="voidPaymentCardHelp" class="request-comment-helper">
+	                        Enter exactly 16 digits. Expiration date and security code are not needed.
+	                    </small>
+	                </div>
+	            </div>
+	        </div>
+
+	        <div class="account-modal-footer">
+	            <button type="button"
+	                    class="modal-close-secondary"
+	                    onclick="closeVoidPaymentModal()">Cancel</button>
+	            <button type="button"
+	                    class="request-submit-button"
+	                    onclick="submitVoidPaymentRequest()">Submit Request</button>
+	        </div>
+	    </section>
+	</div>
+
+	<!-- =====================================================
+	     APPOINTMENT MODAL
+	     ===================================================== -->
+
+	<div id="appointmentModal"
+	     class="account-modal"
+	     aria-hidden="true">
+
+	    <div class="account-modal-overlay"
+	         onclick="closeAppointmentModal()">
+	    </div>
+
+	    <section class="account-modal-content service-request-modal-content appointment-modal-content"
+	             role="dialog"
+	             aria-modal="true"
+	             aria-labelledby="appointmentTitle">
+
+	        <div class="account-modal-header">
+	            <div>
+	                <p class="modal-eyebrow">TICKET REQUEST</p>
+	                <h2 id="appointmentTitle">Request an Appointment</h2>
+	            </div>
+	            <button type="button"
+	                    class="modal-close-button"
+	                    aria-label="Close appointment form"
+	                    onclick="closeAppointmentModal()">×</button>
+	        </div>
+
+	        <div class="account-modal-body">
+	            <p class="service-request-intro">
+	                Choose a brand, ticket type, and preferred appointment date.
+	            </p>
+
+	            <fieldset class="appointment-brand-fieldset">
+	                <legend>Brand <span aria-hidden="true">*</span></legend>
+	                <div class="appointment-brand-options">
+	                    <label class="appointment-brand-option">
+	                        <input type="radio" name="appointmentBrand" value="Bell" required>
+	                        <span class="appointment-brand-card">
+	                            <img src="/images/brands/bell-logo.png" alt="">
+	                            <span>Bell</span>
+	                        </span>
+	                    </label>
+	                    <label class="appointment-brand-option">
+	                        <input type="radio" name="appointmentBrand" value="Virgin" required>
+	                        <span class="appointment-brand-card">
+	                            <img src="/images/brands/virgin-plus-logo.png" alt="">
+	                            <span>Virgin</span>
+	                        </span>
+	                    </label>
+	                </div>
+	            </fieldset>
+
+	            <div class="request-form-grid appointment-form-grid">
+	                <div class="request-field">
+	                    <label id="appointmentTypeLabel">Type <span aria-hidden="true">*</span></label>
+	                    <input id="appointmentType" type="hidden" value="">
+	                    <div id="appointmentTypeDropdown"
+	                         class="brand-dropdown appointment-type-dropdown">
+	                        <button type="button"
+	                                id="appointmentTypeDropdownTrigger"
+	                                class="brand-dropdown-trigger"
+	                                aria-haspopup="listbox"
+	                                aria-expanded="false"
+	                                aria-labelledby="appointmentTypeLabel appointmentTypeSelectedText"
+	                                aria-controls="appointmentTypeDropdownMenu"
+	                                onclick="toggleAppointmentTypeDropdown()">
+	                            <span class="brand-trigger-content">
+	                                <span class="brand-trigger-icon">
+	                                    <i class="fa-solid fa-ticket-simple" aria-hidden="true"></i>
+	                                </span>
+	                                <span id="appointmentTypeSelectedText">Select type</span>
+	                            </span>
+	                            <i class="fa-solid fa-chevron-down brand-dropdown-arrow"
+	                               aria-hidden="true"></i>
+	                        </button>
+	                        <div id="appointmentTypeDropdownMenu"
+	                             class="brand-dropdown-menu"
+	                             role="listbox"
+	                             aria-labelledby="appointmentTypeLabel">
+	                            <button type="button"
+	                                    class="brand-dropdown-option"
+	                                    role="option"
+	                                    aria-selected="false"
+	                                    data-value="OMF"
+	                                    data-label="OMF"
+	                                    onclick="selectAppointmentTypeOption(this)">
+	                                <span class="brand-option-content">
+	                                    <span class="brand-option-icon brand-icon-all">
+	                                        <i class="fa-solid fa-ticket-simple" aria-hidden="true"></i>
+	                                    </span>
+	                                    <span>OMF</span>
+	                                </span>
+	                                <i class="fa-solid fa-check brand-option-check"
+	                                   aria-hidden="true"></i>
+	                            </button>
+	                            <button type="button"
+	                                    class="brand-dropdown-option"
+	                                    role="option"
+	                                    aria-selected="false"
+	                                    data-value="ACUT"
+	                                    data-label="ACUT"
+	                                    onclick="selectAppointmentTypeOption(this)">
+	                                <span class="brand-option-content">
+	                                    <span class="brand-option-icon brand-icon-all">
+	                                        <i class="fa-solid fa-ticket-simple" aria-hidden="true"></i>
+	                                    </span>
+	                                    <span>ACUT</span>
+	                                </span>
+	                                <i class="fa-solid fa-check brand-option-check"
+	                                   aria-hidden="true"></i>
+	                            </button>
+	                        </div>
+	                    </div>
+	                </div>
+	                <div class="request-field">
+	                    <label for="appointmentDate">Appointment date <span aria-hidden="true">*</span></label>
+	                    <div class="appointment-date-picker">
+	                        <div class="appointment-date-input-wrap">
+	                            <input id="appointmentDate"
+	                                   type="text"
+	                                   placeholder="Choose a date"
+	                                   autocomplete="off"
+	                                   aria-haspopup="dialog"
+	                                   aria-expanded="false"
+	                                   aria-controls="appointmentCalendar"
+	                                   readonly
+	                                   required>
+	                            <button type="button"
+	                                    id="appointmentCalendarToggle"
+	                                    class="appointment-calendar-toggle"
+	                                    aria-label="Open appointment calendar"
+	                                    aria-controls="appointmentCalendar"
+	                                    aria-expanded="false">
+	                                <i class="fa-regular fa-calendar-days" aria-hidden="true"></i>
+	                            </button>
+	                        </div>
+	                        <div id="appointmentCalendar"
+	                             class="appointment-calendar"
+	                             role="dialog"
+	                             aria-label="Choose appointment date"
+	                             aria-hidden="true">
+	                            <div class="appointment-calendar-header">
+	                                <button type="button"
+	                                        class="appointment-calendar-nav"
+	                                        data-calendar-shift="-1"
+	                                        aria-label="Previous month">
+	                                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+	                                </button>
+	                                <h3 id="appointmentCalendarMonth" aria-live="polite"></h3>
+	                                <button type="button"
+	                                        class="appointment-calendar-nav"
+	                                        data-calendar-shift="1"
+	                                        aria-label="Next month">
+	                                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+	                                </button>
+	                            </div>
+	                            <div class="appointment-calendar-weekdays" aria-hidden="true">
+	                                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span>
+	                                <span>Th</span><span>Fr</span><span>Sa</span>
+	                            </div>
+	                            <div id="appointmentCalendarDays"
+	                                 class="appointment-calendar-days"
+	                                 role="grid"
+	                                 aria-labelledby="appointmentCalendarMonth"></div>
+	                            <div class="appointment-calendar-footer">
+	                                <button type="button" id="appointmentCalendarToday">Today</button>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>
+	                <div class="request-field request-field-full">
+	                    <label for="appointmentAccountNumber">Account number <span class="optional-label">(optional)</span></label>
+	                    <input id="appointmentAccountNumber"
+	                           type="text"
+	                           autocomplete="off"
+	                           placeholder="Add an account number if this appointment is account-specific">
+	                </div>
+	                <div class="request-field request-field-full">
+	                    <label for="appointmentDetails">Additional details</label>
+	                    <textarea id="appointmentDetails"
+	                              rows="4"
+	                              maxlength="1000"
+	                              placeholder="Tell us anything else we should know about your appointment."></textarea>
+	                </div>
+	            </div>
+	        </div>
+
+	        <div class="account-modal-footer">
+	            <button type="button"
+	                    class="modal-close-secondary"
+	                    onclick="closeAppointmentModal()">Cancel</button>
+	            <button type="button"
+	                    class="request-submit-button"
+	                    onclick="submitAppointmentRequest()">Submit Request</button>
+	        </div>
+	    </section>
+	</div>
+
 	<!-- =====================================================
 	     ABOUT MODAL
 	     ===================================================== -->
