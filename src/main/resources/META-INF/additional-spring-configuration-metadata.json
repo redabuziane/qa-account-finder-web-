@@ -1,0 +1,9 @@
+{
+  "properties": [
+    {
+      "name": "app.account-source",
+      "type": "java.lang.String",
+      "description": "Selects the account data source: excel or postgresql."
+    }
+  ]
+}

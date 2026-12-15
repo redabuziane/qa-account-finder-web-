@@ -9,44 +9,87 @@ import java.util.Locale;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import com.team.accountfinder.repository.PostgresAccountRepository;
+
 
 import com.team.accountfinder.model.Account;
 import com.team.accountfinder.model.SearchCriteria;
 import com.team.accountfinder.repository.ExcelAccountRepository;
 
 @Service
+@ConfigurationProperties(prefix = "app")
 public class AccountService {
 
     private static final Logger LOGGER =
             LoggerFactory.getLogger(AccountService.class);
 
-    private final ExcelAccountRepository accountRepository;
-    private final ExcelFileService excelFileService;
-    private List<Account> accounts = new ArrayList<>();
+private final ExcelAccountRepository accountRepository;
+private final ExcelFileService excelFileService;
+private final PostgresAccountRepository postgresRepository;
+private String accountSource = "excel";
+
+private List<Account> accounts = new ArrayList<>();
 
 
     /*
      * The repository is created here because this matches
      * the current structure of the application.
      */
-    public AccountService() {
-        this.accountRepository = new ExcelAccountRepository();
-        this.excelFileService = new ExcelFileService();
-    }
+public AccountService(
+        ObjectProvider<PostgresAccountRepository> postgresProvider) {
+
+    this.accountRepository = new ExcelAccountRepository();
+    this.excelFileService = new ExcelFileService();
+
+    this.postgresRepository = postgresProvider.getIfAvailable();
+}
+
+public String getAccountSource() {
+    return accountSource;
+}
+
+public void setAccountSource(String accountSource) {
+    this.accountSource = accountSource == null
+            ? "excel"
+            : accountSource.trim().toLowerCase(Locale.ROOT);
+}
     @PostConstruct
-    public void initializeAccounts() {
+public void initializeAccounts() {
+
+    if ("postgresql".equals(accountSource)) {
+
+        LOGGER.info("Initializing accounts from PostgreSQL...");
+
+        if (postgresRepository == null) {
+            throw new IllegalStateException(
+                    "PostgreSQL repository is not available."
+            );
+        }
+
+        accounts = postgresRepository.findAllAccounts();
+
+    } else if ("excel".equals(accountSource)) {
 
         LOGGER.info("Initializing accounts from Excel...");
 
         Path excelFile = excelFileService.getAccountFile();
-
         loadAccounts(excelFile);
 
-        LOGGER.info(
-                "Account initialization completed. {} account(s) available.",
-                accounts.size()
+    } else {
+
+        throw new IllegalArgumentException(
+                "Unsupported account source: " + accountSource
         );
     }
+
+    LOGGER.info(
+            "Account initialization completed from {}. {} account(s) loaded.",
+            accountSource,
+            accounts.size()
+    );
+}
 
     /*
      * Load accounts from the Excel workbook.
@@ -78,6 +121,11 @@ public class AccountService {
     public void updateAccount(
             Path excelFile,
             Account account) {
+        if ("postgresql".equals(accountSource)) {
+            throw new IllegalStateException(
+                    "Excel updates are disabled in PostgreSQL mode."
+            );
+        }
 
         accountRepository.updateAccount(
                 excelFile,
@@ -93,6 +141,17 @@ public class AccountService {
      */
     public List<Account> searchAccounts(
             SearchCriteria criteria) {
+
+        if ("postgresql".equals(accountSource)) {
+            if (postgresRepository == null) {
+                throw new IllegalStateException(
+                        "PostgreSQL repository is not available."
+                );
+            }
+            return postgresRepository.searchAccounts(
+                    criteria == null ? new SearchCriteria() : criteria
+            );
+        }
 
         if (criteria == null) {
             return getAllAccounts();
@@ -667,24 +726,6 @@ private String normalizeServiceSeparators(
     }
 
 
-    private boolean containsAny(
-            String value,
-            String... expectedValues) {
-
-        for (String expectedValue : expectedValues) {
-
-            if (value.contains(
-                    normalize(expectedValue)
-            )) {
-
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-
     private boolean isEmpty(
             String value) {
 
@@ -754,6 +795,25 @@ private String normalizeServiceSeparators(
             throw new IllegalArgumentException(
                     "Availability must be AVAILABLE or RESERVED."
             );
+        }
+
+        if ("postgresql".equals(accountSource)) {
+            if (postgresRepository == null) {
+                throw new IllegalStateException(
+                        "PostgreSQL repository is not available."
+                );
+            }
+            Account updated = postgresRepository.updateAvailability(
+                    accountId.trim(),
+                    normalizedAvailability
+            );
+            accounts = accounts.stream()
+                    .map(existing -> existing.getAccountId()
+                            .equalsIgnoreCase(updated.getAccountId())
+                                    ? updated
+                                    : existing)
+                    .toList();
+            return updated;
         }
 
         Account account = accounts.stream()
