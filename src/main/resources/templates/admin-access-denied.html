@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Access Restricted | Prod Data</title>
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body data-theme="dark">
+    <main class="admin-denied-page">
+        <section class="admin-denied-card" aria-labelledby="accessDeniedTitle">
+            <div class="admin-denied-brand">
+                <img src="/images/logo.png" alt="">
+                <span>Prod Data Admin</span>
+            </div>
+            <span class="admin-denied-icon" aria-hidden="true">
+                <i class="fa-solid fa-lock"></i>
+            </span>
+            <p class="admin-denied-status">Access restricted</p>
+            <h1 id="accessDeniedTitle">Admin access isn't available yet</h1>
+            <p>
+                Administrator sign-in has not been configured, so the live admin
+                route remains protected. You can still explore the read-only UI
+                preview; it contains no live request data or admin actions.
+            </p>
+            <div class="admin-denied-actions">
+                <a class="admin-denied-link" href="/admin/preview">
+                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                    Open UI preview
+                </a>
+                <a class="admin-denied-link admin-denied-link-secondary" href="/">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    Return to QA dashboard
+                </a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

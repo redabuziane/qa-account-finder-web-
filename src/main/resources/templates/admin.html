@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Dashboard | Prod Data</title>
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <script src="/js/admin.js" defer></script>
+</head>
+<body data-theme="dark">
+    <div class="admin-app">
+        <div id="adminSidebarOverlay" class="admin-sidebar-overlay" hidden></div>
+
+        <aside id="adminSidebar"
+               class="admin-sidebar"
+               aria-label="Admin sidebar"
+               tabindex="-1">
+            <a class="admin-brand" href="/" aria-label="Prod Data QA Account Center">
+                <span class="admin-brand-logo">
+                    <img src="/images/logo.png" alt="">
+                </span>
+                <span class="admin-brand-copy">
+                    <strong>Prod Data</strong>
+                    <small>Admin Console</small>
+                </span>
+            </a>
+
+            <div class="admin-sidebar-label">WORKSPACE</div>
+            <nav class="admin-navigation" aria-label="Admin sections">
+                <button class="admin-nav-item is-active"
+                        type="button"
+                        data-admin-section="overview"
+                        aria-current="page">
+                    <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+                    <span>Overview</span>
+                </button>
+                <button class="admin-nav-item"
+                        type="button"
+                        data-admin-section="account-requests">
+                    <i class="fa-solid fa-inbox" aria-hidden="true"></i>
+                    <span>Account Requests</span>
+                </button>
+                <button class="admin-nav-item"
+                        type="button"
+                        data-admin-section="void-payments">
+                    <i class="fa-solid fa-credit-card" aria-hidden="true"></i>
+                    <span>Void Payments</span>
+                </button>
+                <button class="admin-nav-item"
+                        type="button"
+                        data-admin-section="account-changes">
+                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                    <span>Account Changes</span>
+                </button>
+                <button class="admin-nav-item"
+                        type="button"
+                        data-admin-section="appointments">
+                    <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                    <span>Appointments</span>
+                </button>
+                <button class="admin-nav-item"
+                        type="button"
+                        data-admin-section="activity-history">
+                    <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                    <span>Activity History</span>
+                </button>
+            </nav>
+
+            <details class="admin-tutorials">
+                <summary class="admin-tutorial-toggle"
+                     title="Tutorials"
+                     aria-label="Toggle tutorials">
+                    <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                    <span>Tutorials</span>
+                    <i class="fa-solid fa-chevron-down admin-tutorial-chevron"
+                       aria-hidden="true"></i>
+                </summary>
+                <nav class="admin-tutorial-links" aria-label="Tutorial links">
+                    <a href="https://confluence.bell.corp.bce.ca/x/f6qGe"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       title="How to create Mobility Test account">
+                    <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+                    <span>How to create Mobility Test account</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"
+                       aria-hidden="true"></i>
+                    </a>
+                    <a href="https://confluence.bell.corp.bce.ca/x/xKqGe"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       title="How to Create an ACUT Appointment">
+                    <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                    <span>How to Create an ACUT Appointment</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"
+                       aria-hidden="true"></i>
+                    </a>
+                    <a href="https://confluence.bell.corp.bce.ca/x/GKyGe"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       title="How to Create an OMF Appointment">
+                    <i class="fa-solid fa-ticket" aria-hidden="true"></i>
+                    <span>How to Create an OMF Appointment</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"
+                       aria-hidden="true"></i>
+                    </a>
+                    <a href="https://confluence.bell.corp.bce.ca/x/Z6yGe"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       title="How to set Credit Limit/Spending limit/Security Deposit">
+                    <i class="fa-solid fa-money-bill-transfer" aria-hidden="true"></i>
+                    <span>How to set Credit Limit/Spending limit/Security Deposit</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"
+                       aria-hidden="true"></i>
+                    </a>
+                </nav>
+            </details>
+
+            <div class="admin-sidebar-bottom">
+                <a class="admin-bottom-link" href="/">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    <span>Back to QA Dashboard</span>
+                </a>
+                <button class="admin-bottom-link"
+                        type="button"
+                        data-open-info="help">
+                    <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                    <span>Help &amp; Support</span>
+                </button>
+                <button class="admin-bottom-link"
+                        type="button"
+                        data-open-info="about">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <span>About</span>
+                </button>
+            </div>
+
+            <button id="adminSidebarToggle"
+                    class="admin-sidebar-toggle"
+                    type="button"
+                    aria-label="Collapse sidebar"
+                    aria-expanded="true">
+                <i class="fa-solid fa-angles-left" aria-hidden="true"></i>
+            </button>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-header">
+                <div class="admin-heading-group">
+                    <button id="adminMobileMenu"
+                            class="admin-icon-button admin-mobile-menu"
+                            type="button"
+                            aria-label="Open navigation"
+                            aria-expanded="false">
+                        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                    </button>
+                    <div>
+                        <p class="admin-eyebrow">PROD DATA / ADMIN</p>
+                        <h1 id="adminPageTitle">Overview</h1>
+                    </div>
+                </div>
+                <div class="admin-header-actions">
+                    <span class="admin-preview-badge"
+                          title="Read-only preview; no live request data"
+                          aria-label="Read-only UI preview; no live request data">
+                        <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                        <span>UI Preview</span>
+                    </span>
+                    <button id="adminThemeToggle"
+                            class="admin-theme-toggle"
+                            type="button"
+                            aria-label="Switch to light mode"
+                            aria-pressed="false">
+                        <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                        <span>Light mode</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="admin-page-content">
+                <section id="section-overview"
+                         class="admin-section"
+                         aria-labelledby="overviewHeading">
+                    <div class="admin-section-intro">
+                        <div>
+                            <p class="admin-eyebrow">REQUEST OPERATIONS</p>
+                            <h2 id="overviewHeading">Admin Overview</h2>
+                            <p>Monitor incoming QA requests and review their current status.</p>
+                        </div>
+                        <span class="admin-connection-badge">
+                            <span class="admin-connection-dot"></span>
+                            Request data not connected
+                        </span>
+                    </div>
+
+                    <div class="admin-notice" role="status">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <p>
+                            This is a read-only UI preview. Request forms do not save
+                            submissions yet, so live totals, request records, and admin
+                            actions are not available.
+                        </p>
+                    </div>
+
+                    <div class="admin-metric-grid" aria-label="Request status summary">
+                        <article class="admin-metric-card"
+                                 title="Live total unavailable until request data is connected">
+                            <span class="admin-metric-icon icon-blue">
+                                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                            </span>
+                            <span class="admin-metric-label">Total Requests</span>
+                            <strong class="admin-metric-value">--</strong>
+                            <span class="admin-metric-footnote">Waiting for request data</span>
+                        </article>
+                        <article class="admin-metric-card"
+                                 title="Live pending count unavailable until request data is connected">
+                            <span class="admin-metric-icon icon-amber">
+                                <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>
+                            </span>
+                            <span class="admin-metric-label">Pending</span>
+                            <strong class="admin-metric-value">--</strong>
+                            <span class="admin-metric-footnote">Waiting for request data</span>
+                        </article>
+                        <article class="admin-metric-card"
+                                 title="Live in-progress count unavailable until request data is connected">
+                            <span class="admin-metric-icon icon-cyan">
+                                <i class="fa-solid fa-spinner" aria-hidden="true"></i>
+                            </span>
+                            <span class="admin-metric-label">In Progress</span>
+                            <strong class="admin-metric-value">--</strong>
+                            <span class="admin-metric-footnote">Waiting for request data</span>
+                        </article>
+                        <article class="admin-metric-card"
+                                 title="Live completed count unavailable until request data is connected">
+                            <span class="admin-metric-icon icon-green">
+                                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            </span>
+                            <span class="admin-metric-label">Completed</span>
+                            <strong class="admin-metric-value">--</strong>
+                            <span class="admin-metric-footnote">Waiting for request data</span>
+                        </article>
+                        <article class="admin-metric-card"
+                                 title="Live rejected count unavailable until request data is connected">
+                            <span class="admin-metric-icon icon-red">
+                                <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
+                            </span>
+                            <span class="admin-metric-label">Rejected</span>
+                            <strong class="admin-metric-value">--</strong>
+                            <span class="admin-metric-footnote">Waiting for request data</span>
+                        </article>
+                    </div>
+
+                    <div class="admin-type-grid" aria-label="Requests by type">
+                        <button class="admin-type-card"
+                                type="button"
+                                data-admin-section="account-requests"
+                                aria-label="View new account requests">
+                            <span class="admin-type-icon"><i class="fa-solid fa-user-plus" aria-hidden="true"></i></span>
+                            <span><strong>New Account Requests</strong><small>Live count unavailable</small></span>
+                            <b>--</b>
+                        </button>
+                        <button class="admin-type-card"
+                                type="button"
+                                data-admin-section="void-payments"
+                                aria-label="View void payment requests">
+                            <span class="admin-type-icon"><i class="fa-solid fa-credit-card" aria-hidden="true"></i></span>
+                            <span><strong>Void Payment Requests</strong><small>Live count unavailable</small></span>
+                            <b>--</b>
+                        </button>
+                        <button class="admin-type-card"
+                                type="button"
+                                data-admin-section="account-changes"
+                                aria-label="View account change reports">
+                            <span class="admin-type-icon"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></span>
+                            <span><strong>Account Change Reports</strong><small>Live count unavailable</small></span>
+                            <b>--</b>
+                        </button>
+                        <button class="admin-type-card"
+                                type="button"
+                                data-admin-section="appointments"
+                                aria-label="View appointment requests">
+                            <span class="admin-type-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+                            <span><strong>Appointment Requests</strong><small>Live count unavailable</small></span>
+                            <b>--</b>
+                        </button>
+                    </div>
+
+                    <section class="admin-panel" aria-labelledby="recentRequestsHeading">
+                        <div class="admin-panel-heading">
+                            <div>
+                                <h2 id="recentRequestsHeading">Recent Requests</h2>
+                                <p>Latest submissions across all request categories.</p>
+                            </div>
+                        </div>
+                        <div class="admin-table-scroll">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Request ID</th>
+                                        <th scope="col">Request Type</th>
+                                        <th scope="col">Submitted By</th>
+                                        <th scope="col">Submission Date</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Assigned Admin</th>
+                                        <th scope="col">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="admin-empty-cell" colspan="7">
+                                            <span class="admin-empty-icon"><i class="fa-regular fa-folder-open" aria-hidden="true"></i></span>
+                                            <strong>No request records available</strong>
+                                            <span>Request storage has not been connected yet.</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+
+                <section id="section-account-requests"
+                         class="admin-section"
+                         aria-labelledby="accountRequestsHeading"
+                         hidden>
+                    <div class="admin-section-intro">
+                        <div>
+                            <p class="admin-eyebrow">REQUEST QUEUE</p>
+                            <h2 id="accountRequestsHeading">Account Requests</h2>
+                            <p>Review new account requests submitted by QA users.</p>
+                        </div>
+                    </div>
+                    <div class="admin-notice" role="status">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <p>Request management will be enabled after persistent storage and QA request submission are implemented.</p>
+                    </div>
+                    <div class="admin-filter-bar">
+                        <label class="admin-search-field">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <input type="search" placeholder="Search request ID or account" disabled>
+                        </label>
+                        <label class="admin-filter-field">
+                            <span>Status</span>
+                            <select disabled><option>All statuses</option></select>
+                        </label>
+                        <span class="admin-filter-note">Filters activate when request data is available.</span>
+                    </div>
+                    <section class="admin-panel">
+                        <div class="admin-table-scroll">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Request ID</th>
+                                        <th scope="col">QA Name</th>
+                                        <th scope="col">Brand</th>
+                                        <th scope="col">Account State</th>
+                                        <th scope="col">Customer Type</th>
+                                        <th scope="col">Account Type</th>
+                                        <th scope="col">Services</th>
+                                        <th scope="col">Province</th>
+                                        <th scope="col">Submission Date</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody><tr><td class="admin-empty-cell" colspan="11"><span class="admin-empty-icon"><i class="fa-regular fa-folder-open" aria-hidden="true"></i></span><strong>No account requests available</strong><span>There are no stored requests to display.</span></td></tr></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+
+                <section id="section-void-payments"
+                         class="admin-section"
+                         aria-labelledby="voidPaymentsHeading"
+                         hidden>
+                    <div class="admin-section-intro">
+                        <div>
+                            <p class="admin-eyebrow">PAYMENT REQUEST QUEUE</p>
+                            <h2 id="voidPaymentsHeading">Void Payments</h2>
+                            <p>Track void-payment requests without executing payment operations.</p>
+                        </div>
+                    </div>
+                    <div class="admin-notice" role="status">
+                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                        <p>The existing QA form collects an account number and card number but does not save either. Full card numbers must not be stored or displayed in this dashboard.</p>
+                    </div>
+                    <div class="admin-filter-bar">
+                        <label class="admin-search-field">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <input type="search" placeholder="Search request ID or account" disabled>
+                        </label>
+                        <label class="admin-filter-field">
+                            <span>Status</span>
+                            <select disabled><option>All statuses</option></select>
+                        </label>
+                        <span class="admin-filter-note">Filters activate when request data is available.</span>
+                    </div>
+                    <section class="admin-panel">
+                        <div class="admin-table-scroll">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Request ID</th>
+                                        <th scope="col">Submitted By</th>
+                                        <th scope="col">Account Number</th>
+                                        <th scope="col">Submitted At</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Assigned Admin</th>
+                                        <th scope="col">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody><tr><td class="admin-empty-cell" colspan="7"><span class="admin-empty-icon"><i class="fa-regular fa-folder-open" aria-hidden="true"></i></span><strong>No void-payment requests available</strong><span>There are no stored requests to display.</span></td></tr></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+
+                <section id="section-account-changes"
+                         class="admin-section"
+                         aria-labelledby="accountChangesHeading"
+                         hidden>
+                    <div class="admin-section-intro">
+                        <div>
+                            <p class="admin-eyebrow">ACCOUNT REVIEW QUEUE</p>
+                            <h2 id="accountChangesHeading">Account Changes</h2>
+                            <p>Review reported account changes without modifying account records.</p>
+                        </div>
+                    </div>
+                    <div class="admin-notice" role="status">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <p>The current change-report form collects an account number, optional MDN, and a description. It does not submit or store reports yet.</p>
+                    </div>
+                    <div class="admin-filter-bar">
+                        <label class="admin-search-field">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <input type="search" placeholder="Search request ID or account" disabled>
+                        </label>
+                        <label class="admin-filter-field">
+                            <span>Status</span>
+                            <select disabled><option>All statuses</option></select>
+                        </label>
+                        <span class="admin-filter-note">Filters activate when request data is available.</span>
+                    </div>
+                    <section class="admin-panel">
+                        <div class="admin-table-scroll">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Request ID</th>
+                                        <th scope="col">Submitted By</th>
+                                        <th scope="col">Account Number</th>
+                                        <th scope="col">MDN</th>
+                                        <th scope="col">Change Description</th>
+                                        <th scope="col">Submission Date</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Assigned Admin</th>
+                                        <th scope="col">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody><tr><td class="admin-empty-cell" colspan="9"><span class="admin-empty-icon"><i class="fa-regular fa-folder-open" aria-hidden="true"></i></span><strong>No account change reports available</strong><span>There are no stored reports to display.</span></td></tr></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+
+                <section id="section-appointments"
+                         class="admin-section"
+                         aria-labelledby="appointmentsHeading"
+                         hidden>
+                    <div class="admin-section-intro">
+                        <div>
+                            <p class="admin-eyebrow">SCHEDULING QUEUE</p>
+                            <h2 id="appointmentsHeading">Appointments</h2>
+                            <p>Review requested appointment dates and ticket types.</p>
+                        </div>
+                    </div>
+                    <div class="admin-notice" role="status">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <p>The current appointment form collects a brand, ticket type, date, optional account number, and details. It does not collect a time or save requests.</p>
+                    </div>
+                    <div class="admin-filter-bar">
+                        <label class="admin-search-field">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <input type="search" placeholder="Search request ID or account" disabled>
+                        </label>
+                        <label class="admin-filter-field">
+                            <span>Status</span>
+                            <select disabled><option>All statuses</option></select>
+                        </label>
+                        <span class="admin-filter-note">Filters activate when request data is available.</span>
+                    </div>
+                    <section class="admin-panel">
+                        <div class="admin-table-scroll">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Request ID</th>
+                                        <th scope="col">Brand</th>
+                                        <th scope="col">Type</th>
+                                        <th scope="col">Requested Date</th>
+                                        <th scope="col">Account Number</th>
+                                        <th scope="col">Additional Details</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Assigned Admin</th>
+                                        <th scope="col">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody><tr><td class="admin-empty-cell" colspan="9"><span class="admin-empty-icon"><i class="fa-regular fa-folder-open" aria-hidden="true"></i></span><strong>No appointments available</strong><span>There are no stored appointment requests to display.</span></td></tr></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+
+                <section id="section-activity-history"
+                         class="admin-section"
+                         aria-labelledby="activityHistoryHeading"
+                         hidden>
+                    <div class="admin-section-intro">
+                        <div>
+                            <p class="admin-eyebrow">AUDIT TRAIL</p>
+                            <h2 id="activityHistoryHeading">Activity History</h2>
+                            <p>Read-only history of request and administrator actions.</p>
+                        </div>
+                    </div>
+                    <div class="admin-notice" role="status">
+                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                        <p>Audit entries will be generated after request persistence and administrator actions are connected.</p>
+                    </div>
+                    <div class="admin-filter-bar">
+                        <label class="admin-search-field">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <input type="search" placeholder="Search request or action" disabled>
+                        </label>
+                        <span class="admin-filter-note">Activity history is read-only.</span>
+                    </div>
+                    <section class="admin-panel">
+                        <div class="admin-table-scroll">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Request ID</th>
+                                        <th scope="col">Action Type</th>
+                                        <th scope="col">Previous Status</th>
+                                        <th scope="col">New Status</th>
+                                        <th scope="col">Administrator</th>
+                                        <th scope="col">Timestamp</th>
+                                        <th scope="col">Comments / Reason</th>
+                                    </tr>
+                                </thead>
+                                <tbody><tr><td class="admin-empty-cell" colspan="7"><span class="admin-empty-icon"><i class="fa-regular fa-clipboard" aria-hidden="true"></i></span><strong>No activity records available</strong><span>Activity history will be available after the audit service is implemented.</span></td></tr></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <dialog id="adminInfoDialog" class="admin-dialog" aria-labelledby="adminInfoTitle">
+        <form method="dialog">
+            <button class="admin-dialog-close" type="submit" aria-label="Close dialog">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </form>
+        <p id="adminInfoEyebrow" class="admin-eyebrow">PROD DATA</p>
+        <h2 id="adminInfoTitle">Information</h2>
+        <p id="adminInfoMessage"></p>
+    </dialog>
+</body>
+</html>
