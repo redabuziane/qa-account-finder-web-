@@ -14,7 +14,7 @@ import com.team.accountfinder.model.Account;
 import com.team.accountfinder.model.SearchCriteria;
 
 @Repository
-@Profile("postgres")
+@Profile("!test")
 public class PostgresAccountRepository {
 
     private final JdbcTemplate jdbcTemplate;
