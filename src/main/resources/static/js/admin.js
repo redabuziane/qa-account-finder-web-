@@ -22,7 +22,8 @@ const sectionTitles = {
     "void-payments": "Void Payments",
     "account-changes": "Account Changes",
     appointments: "Appointments",
-    "activity-history": "Activity History"
+    "activity-history": "Activity History",
+    "registration-requests": "Registration Requests"
 };
 
 const infoContent = {

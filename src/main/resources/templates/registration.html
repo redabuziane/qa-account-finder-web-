@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Request Access | QA Account Center</title>
+
+    <link rel="stylesheet" th:href="@{/css/registration.css}">
+    <script th:src="@{/js/registration.js}" defer></script>
+</head>
+
+<body>
+
+    <main class="registration-container">
+
+        <section class="registration-card">
+
+            <!-- Brand -->
+            <div class="brand">
+                <span class="brand-icon">✦</span>
+                QA ACCOUNT CENTER
+            </div>
+
+            <!-- Header -->
+            <div class="welcome-section">
+                <h1>Request Access</h1>
+                <p>
+                    Join your QA workspace.
+                    Submit your details for administrator approval.
+                </p>
+            </div>
+
+            <!-- Registration form -->
+            <form
+                id="registrationForm"
+                th:action="@{/register}"
+                method="post"
+            >
+
+                <!-- Spring Security CSRF token -->
+                <input
+                    type="hidden"
+                    th:name="${_csrf.parameterName}"
+                    th:value="${_csrf.token}"
+                >
+
+                <!-- First Name -->
+                <div class="form-group">
+
+                    <label for="firstName">
+                        First Name
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="firstName"
+                        name="firstName"
+                        placeholder="Enter your first name"
+                        autocomplete="given-name"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+                <!-- Last Name -->
+                <div class="form-group">
+
+                    <label for="lastName">
+                        Last Name
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="lastName"
+                        name="lastName"
+                        placeholder="Enter your last name"
+                        autocomplete="family-name"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+                <!-- Bell Email -->
+                <div class="form-group">
+
+                    <label for="email">
+                        Bell Email
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="firstname.lastname@bell.ca"
+                        autocomplete="email"
+                        maxlength="254"
+                        required
+                    >
+
+                    <small
+                        class="field-error"
+                        id="emailError"
+                        aria-live="polite"
+                    ></small>
+
+                </div>
+
+                <!-- Team -->
+                <div class="form-group">
+
+                    <label for="team">
+                        Team / Department
+                        <span class="optional">(Optional)</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="team"
+                        name="team"
+                        placeholder="e.g. Conversational AI QA"
+                        maxlength="150"
+                    >
+
+                </div>
+
+                <!-- Reason -->
+                <div class="form-group">
+
+                    <label for="reason">
+                        Reason for Access
+                        <span class="optional">(Optional)</span>
+                    </label>
+
+                    <textarea
+                        id="reason"
+                        name="reason"
+                        rows="3"
+                        maxlength="500"
+                        placeholder="Briefly explain why you need access..."
+                    ></textarea>
+
+                </div>
+
+                <!-- Server feedback -->
+                <div
+                    class="alert error-alert"
+                    th:if="${errorMessage}"
+                    th:text="${errorMessage}"
+                    role="alert"
+                ></div>
+
+                <div
+                    class="alert success-alert"
+                    th:if="${successMessage}"
+                    th:text="${successMessage}"
+                    role="status"
+                ></div>
+
+                <!-- Submit -->
+                <button
+                    type="submit"
+                    id="registerButton"
+                    class="register-button"
+                >
+                    <span class="button-text">
+                        Submit Request
+                    </span>
+
+                    <span
+                        class="spinner"
+                        aria-hidden="true"
+                    ></span>
+                </button>
+
+            </form>
+
+            <!-- Back to login -->
+            <div class="back-section">
+                <p>
+                    Already have an account?
+                    <a th:href="@{/login}">
+                        Back to Sign In
+                    </a>
+                </p>
+            </div>
+
+            <!-- Footer -->
+            <div class="registration-footer">
+                <span class="status-dot"></span>
+                Access requests are reviewed by an administrator
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

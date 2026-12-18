@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | QA Account Center</title>
+
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+    <script th:src="@{/js/login.js}" defer></script>
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <div class="login-card">
+
+            <div class="brand">
+                <span class="brand-icon">✦</span>
+                QA ACCOUNT CENTER
+            </div>
+
+            <div class="welcome-section">
+                <h1>Welcome back<span class="wave"> 👋</span></h1>
+                <p>Sign in to access your workspace</p>
+            </div>
+
+            <form
+                id="loginForm"
+                th:action="@{/login}"
+                method="post"
+            >
+
+                <!-- Spring Security CSRF token -->
+                <input
+                    type="hidden"
+                    th:name="${_csrf.parameterName}"
+                    th:value="${_csrf.token}"
+                >
+
+                <!-- Bell Email -->
+                <div class="form-group">
+
+                    <label for="username">
+                        Bell Email
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="email"
+                            id="username"
+                            name="username"
+                            placeholder="firstname.lastname@bell.ca"
+                            autocomplete="username"
+                            maxlength="254"
+                            required
+                        >
+
+                    </div>
+
+                    <small class="field-error" id="emailError"></small>
+
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="password-toggle"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Login errors -->
+                <div
+                    class="alert error-alert"
+                    th:if="${param.error}"
+                    role="alert"
+                >
+                    Incorrect email or password. Please try again.
+                </div>
+
+                <div
+                    class="alert success-alert"
+                    th:if="${param.logout}"
+                    role="status"
+                >
+                    You've successfully signed out.
+                </div>
+
+                <!-- Sign In -->
+                <button
+                    type="submit"
+                    id="loginButton"
+                    class="login-button"
+                >
+                    <span class="button-text">Sign in</span>
+                    <span class="spinner" aria-hidden="true"></span>
+                </button>
+
+            </form>
+<div class="register-section">
+    <p>
+        New to QA Account Center?
+        <a th:href="@{/register}" class="register-link">
+            Request Access
+        </a>
+    </p>
+</div>
+            <div class="login-footer">
+                <span class="status-dot"></span>
+                Your QA workspace is ready
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

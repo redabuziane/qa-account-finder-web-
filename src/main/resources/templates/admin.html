@@ -44,6 +44,8 @@
                     <i class="fa-solid fa-inbox" aria-hidden="true"></i>
                     <span>Account Requests</span>
                 </button>
+               
+
                 <button class="admin-nav-item"
                         type="button"
                         data-admin-section="void-payments">
@@ -68,6 +70,12 @@
                     <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
                     <span>Activity History</span>
                 </button>
+                 <button class="admin-nav-item"
+        type="button"
+        data-admin-section="registration-requests">
+    <i class="fa-solid fa-users-gear" aria-hidden="true"></i>
+    <span>Registration Requests</span>
+</button>
             </nav>
 
             <details class="admin-tutorials">
@@ -514,6 +522,79 @@
                     </section>
                 </section>
 
+                    <!-- ==========================================
+     REGISTRATION REQUESTS
+========================================== -->
+
+<section id="section-registration-requests"
+         class="admin-section"
+         aria-labelledby="registrationRequestsHeading"
+         hidden>
+
+    <div class="admin-section-intro">
+        <div>
+            <p class="admin-eyebrow">USER MANAGEMENT</p>
+            <h2 id="registrationRequestsHeading">
+                Registration Requests
+            </h2>
+            <p>
+                Review QA users requesting access to
+                the QA Account Center.
+            </p>
+        </div>
+    </div>
+
+    <section class="admin-panel">
+
+        <div class="admin-panel-heading">
+            <div>
+                <h2>Pending Registrations</h2>
+                <p>
+                    Requests awaiting administrator review.
+                </p>
+            </div>
+
+            <span id="registrationCount"
+                  class="admin-connection-badge">
+                Loading...
+            </span>
+        </div>
+
+        <div class="admin-table-scroll">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Name</th>
+                        <th>Bell Email</th>
+                        <th>Team</th>
+                        <th>Reason</th>
+                        <th>Submitted</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="registrationRequestsBody">
+
+                    <tr>
+                        <td colspan="8"
+                            class="admin-empty-cell">
+                            Loading registration requests...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</section>
                 <section id="section-activity-history"
                          class="admin-section"
                          aria-labelledby="activityHistoryHeading"

@@ -1,23 +1,24 @@
 package com.team.accountfinder.controller;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.servlet.ModelAndView;
+
+import org.springframework.security.access.prepost.PreAuthorize;
 
 @Controller
 public class AdminController {
 
-    @GetMapping("/admin/preview")
-    public String adminPreview() {
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/admin")
+    public String adminDashboard() {
+
         return "admin";
     }
 
-    @GetMapping("/admin")
-    public ModelAndView adminDashboard() {
-        ModelAndView deniedPage =
-                new ModelAndView("admin-access-denied");
-        deniedPage.setStatus(HttpStatus.FORBIDDEN);
-        return deniedPage;
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/admin/preview")
+    public String adminPreview() {
+
+        return "admin";
     }
 }
